@@ -17,4 +17,4 @@
 
 # **UXF diagram to png**
 
-![Διάγραμμα σε uxf μορφή to png](/Diagram_PNG.png)
+![Διάγραμμα σε uxf μορφή to png](docs/markdown/uml/Diagram_PNG.png)

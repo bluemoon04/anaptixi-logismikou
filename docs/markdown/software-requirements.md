@@ -124,6 +124,14 @@
 
 # Υποστηρικτικό υλικό
 
+# Activity Diagrams
+
+![Portfolio](uml/activity-Diagram-portofolio.png)
+
+![Πορτοφόλι](uml/activity-Diagram-wallet.png)
+
+![Sign in](uml/activity-Diagram-signin.png)
+
 ## Μοντέλο πεδίου
 
 ![μοντέλο πεδίου](uml/domain-model.png)
@@ -149,6 +157,7 @@
 #### Ανάληψη από το πορτοφόλι
 
 ![Διάγραμμα ακολουθίας - Ανάληψη](uml/sequence-make-withdrawal.png)
+
 
 ## Άλλα μοντέλα
 ------------
