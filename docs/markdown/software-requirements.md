@@ -126,11 +126,12 @@
 
 # Activity Diagrams
 
-![Portfolio](uml/activity-Diagram-portofolio.png)
+![Portfolio - Διαχείριση Χαρτοφυλακίου](uml/activity-Diagram-portofolio.png)
 
-![Πορτοφόλι](uml/activity-Diagram-wallet.png)
 
-![Sign in](uml/activity-Diagram-signin.png)
+![Wallet - Διαχείριση Πορτοφολιού](uml/activity-Diagram-wallet.png)
+
+![Sign in - Σύνδεση Χρήστη](uml/activity-Diagram-signin.png)
 
 ## Μοντέλο πεδίου
 
@@ -152,11 +153,11 @@
 
 #### Εγγραφη χρηστη
 
-![Διάγραμμα ακολουθίας - Άνοιγμα Λογαριασμού](uml/sequence-create-account.png)
+![Διάγραμμα ακολουθίας - Άνοιγμα Λογαριασμού](uml/sequence_signin.png)
 
 #### Ανάληψη από το πορτοφόλι
 
-![Διάγραμμα ακολουθίας - Ανάληψη](uml/sequence-make-withdrawal.png)
+![Διάγραμμα ακολουθίας - Ανάληψη](uml/sequence_make_withdraw.png)
 
 
 ## Άλλα μοντέλα
