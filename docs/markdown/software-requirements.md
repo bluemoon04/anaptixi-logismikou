@@ -128,7 +128,6 @@
 
 ![Portfolio - Διαχείριση Χαρτοφυλακίου](uml/activity-Diagram-portofolio.png)
 
-
 ![Wallet - Διαχείριση Πορτοφολιού](uml/activity-Diagram-wallet.png)
 
 ![Sign in - Σύνδεση Χρήστη](uml/activity-Diagram-signin.png)
