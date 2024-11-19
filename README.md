@@ -18,3 +18,6 @@
 # **UXF diagram to png**
 
 ![Διάγραμμα σε uxf μορφή to png](docs/markdown/uml/Diagram_PNG.png)
+
+#### Software Requirements
+![Software Requirements](docs/markdown/software-requirements.md)

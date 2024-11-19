@@ -124,11 +124,17 @@
 
 # Υποστηρικτικό υλικό
 
-# Activity Diagrams
+## Activity Diagrams
+
+#### Διαχείριση Χαρτοφυλακίου
 
 ![Portfolio - Διαχείριση Χαρτοφυλακίου](uml/activity-Diagram-portofolio.png)
 
+#### Διαχείριση Πορτοφολιού
+
 ![Wallet - Διαχείριση Πορτοφολιού](uml/activity-Diagram-wallet.png)
+
+#### Σύνδεση Χρήστη
 
 ![Sign in - Σύνδεση Χρήστη](uml/activity-Diagram-signin.png)
 
