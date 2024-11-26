@@ -1,90 +1,90 @@
-<diagram program="umletino" version="15.1"><zoom_level>8</zoom_level><help_text>Space for diagram notes</help_text><element><id>UMLClass</id><coordinates><x>312</x><y>320</y><w>168</w><h>48</h></coordinates><panel_attributes>Register/Sign in
+<diagram program="umletino" version="15.1"><zoom_level>7</zoom_level><help_text>Space for diagram notes</help_text><element><id>UMLClass</id><coordinates><x>0</x><y>413</y><w>147</w><h>42</h></coordinates><panel_attributes>Register/Sign in
 -
 Username,Email
 Password
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>920</x><y>184</y><w>168</w><h>48</h></coordinates><panel_attributes>Dashboard
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>483</x><y>210</y><w>147</w><h>42</h></coordinates><panel_attributes>Dashboard
 -
 30 day P&amp;L Report
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>856</x><y>304</y><w>168</w><h>56</h></coordinates><panel_attributes>Portfolio Management
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>476</x><y>483</y><w>147</w><h>49</h></coordinates><panel_attributes>Portfolio Management
 --
 AssetList
-TotalValue</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>808</x><y>424</y><w>168</w><h>80</h></coordinates><panel_attributes>Automatic Buy/Sell
+TotalValue</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>427</x><y>588</y><w>147</w><h>70</h></coordinates><panel_attributes>Automatic Buy/Sell
 --
 Stock ID
 BuyLimit
 TakeProfit
-StopLoss</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>312</x><y>24</y><w>168</w><h>56</h></coordinates><panel_attributes>Buy/Sell 
+StopLoss</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>518</x><y>315</y><w>147</w><h>49</h></coordinates><panel_attributes>Transaction
 --
 StockID
 TransactionAmount
-TransactionDate</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>864</x><y>72</y><w>168</w><h>56</h></coordinates><panel_attributes>Client Portfolio Management
+TransactionDate</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>287</x><y>91</y><w>147</w><h>49</h></coordinates><panel_attributes>Client Portfolio Management
 --
 ClientID
 AssetList
 TotalValue
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>0</x><y>344</y><w>168</w><h>88</h></coordinates><panel_attributes>Update Stock Prices
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>777</x><y>434</y><w>147</w><h>49</h></coordinates><panel_attributes>Update Stock Prices
 --
-StockID
-StockName
-CurrentPrice
 PriceChange
-LastUpdated</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>312</x><y>416</y><w>168</w><h>56</h></coordinates><panel_attributes>Execute Automated Transactions
+LastUpdated</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>0</x><y>497</y><w>147</w><h>49</h></coordinates><panel_attributes>Execute Automated Transactions
 --
 ExecutionID
 ExecutionDate
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>592</x><y>112</y><w>168</w><h>72</h></coordinates><panel_attributes>Broker
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>245</x><y>231</y><w>147</w><h>63</h></coordinates><panel_attributes>Broker
 --
 BrokerID
 CommisionRate
 MinimumAmount
-ManagedClients</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>592</x><y>280</y><w>168</w><h>48</h></coordinates><panel_attributes>Investor
+ManagedClients</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>245</x><y>378</y><w>147</w><h>42</h></coordinates><panel_attributes>Investor
 --
 InvestorID
 AutomaticTransactions
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>576</x><y>408</y><w>168</w><h>56</h></coordinates><panel_attributes>Calendar
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>231</x><y>490</y><w>147</w><h>49</h></coordinates><panel_attributes>Calendar
 --
-Transactions</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>0</x><y>192</y><w>168</w><h>56</h></coordinates><panel_attributes>System
+Transactions</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>777</x><y>315</y><w>147</w><h>49</h></coordinates><panel_attributes>Stock
 --
 StockID
 StockName
-CurrentPrice</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>312</x><y>184</y><w>168</w><h>56</h></coordinates><panel_attributes>General Account
+CurrentPrice</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>0</x><y>294</y><w>147</w><h>49</h></coordinates><panel_attributes>General Account
 --
 Username
 Password
-AccountTyp</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>472</x><y>128</y><w>136</w><h>80</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;80;150;10</additional_attributes></element><element><id>Relation</id><coordinates><x>472</x><y>232</y><w>136</w><h>80</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;150;80</additional_attributes></element><element><id>Relation</id><coordinates><x>360</x><y>232</y><w>32</w><h>104</h></coordinates><panel_attributes>lt=-
+AccountType</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>140</x><y>245</y><w>119</w><h>70</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;80;150;10</additional_attributes></element><element><id>Relation</id><coordinates><x>140</x><y>336</y><w>119</w><h>70</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;150;80</additional_attributes></element><element><id>Relation</id><coordinates><x>42</x><y>336</y><w>28</w><h>91</h></coordinates><panel_attributes>lt=-
 m1=1
 m2=*
-</panel_attributes><additional_attributes>10;10;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>736</x><y>320</y><w>88</w><h>120</h></coordinates><panel_attributes>lt=-
+</panel_attributes><additional_attributes>10;10;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>371</x><y>413</y><w>70</w><h>189</h></coordinates><panel_attributes>lt=-
 m1=*
 m2=*
-</panel_attributes><additional_attributes>10;10;90;130</additional_attributes></element><element><id>Relation</id><coordinates><x>744</x><y>80</y><w>136</w><h>48</h></coordinates><panel_attributes>lt=-
+</panel_attributes><additional_attributes>10;10;80;250</additional_attributes></element><element><id>Relation</id><coordinates><x>322</x><y>133</y><w>28</w><h>112</h></coordinates><panel_attributes>lt=-
 m1=*
 m2=*
-</panel_attributes><additional_attributes>10;40;150;10</additional_attributes></element><element><id>Relation</id><coordinates><x>752</x><y>216</y><w>184</w><h>88</h></coordinates><panel_attributes>lt=-
+</panel_attributes><additional_attributes>10;140;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>385</x><y>238</y><w>112</w><h>161</h></coordinates><panel_attributes>lt=-
 m1=1
 m2=*
-</panel_attributes><additional_attributes>210;10;10;90</additional_attributes></element><element><id>Relation</id><coordinates><x>752</x><y>136</y><w>184</w><h>72</h></coordinates><panel_attributes>lt=-
+</panel_attributes><additional_attributes>140;10;10;210</additional_attributes></element><element><id>Relation</id><coordinates><x>385</x><y>210</y><w>112</w><h>63</h></coordinates><panel_attributes>lt=-
 m1=*
 m2=*
-</panel_attributes><additional_attributes>210;70;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>752</x><y>296</y><w>120</w><h>48</h></coordinates><panel_attributes>lt=-
+</panel_attributes><additional_attributes>140;10;10;70</additional_attributes></element><element><id>Relation</id><coordinates><x>385</x><y>399</y><w>105</w><h>112</h></coordinates><panel_attributes>lt=-
 m1=*
 m2=1
-</panel_attributes><additional_attributes>10;20;130;30</additional_attributes></element><element><id>Relation</id><coordinates><x>640</x><y>176</y><w>136</w><h>120</h></coordinates><panel_attributes>lt=-
+</panel_attributes><additional_attributes>10;10;130;140</additional_attributes></element><element><id>Relation</id><coordinates><x>287</x><y>287</y><w>119</w><h>105</h></coordinates><panel_attributes>lt=-
 m1=*
 m2=1..*
-transfer money,assets &gt;</panel_attributes><additional_attributes>10;130;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>368</x><y>72</y><w>32</w><h>128</h></coordinates><panel_attributes>lt=-
+transfer money,assets &gt;</panel_attributes><additional_attributes>10;130;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>385</x><y>273</y><w>147</w><h>56</h></coordinates><panel_attributes>lt=-
 m1=*
 m2=*
-</panel_attributes><additional_attributes>10;10;10;140</additional_attributes></element><element><id>Relation</id><coordinates><x>648</x><y>320</y><w>32</w><h>104</h></coordinates><panel_attributes>lt=-
+</panel_attributes><additional_attributes>10;10;190;60</additional_attributes></element><element><id>Relation</id><coordinates><x>294</x><y>413</y><w>28</w><h>91</h></coordinates><panel_attributes>lt=-
 m1=1
 m2=*
-</panel_attributes><additional_attributes>10;110;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>472</x><y>408</y><w>120</w><h>48</h></coordinates><panel_attributes>lt=-
+</panel_attributes><additional_attributes>10;110;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>140</x><y>490</y><w>105</w><h>42</h></coordinates><panel_attributes>lt=-
 m1=*
 m2=1
-</panel_attributes><additional_attributes>10;30;130;10</additional_attributes></element><element><id>Relation</id><coordinates><x>64</x><y>240</y><w>32</w><h>120</h></coordinates><panel_attributes>lt=-
+</panel_attributes><additional_attributes>10;30;130;10</additional_attributes></element><element><id>Relation</id><coordinates><x>868</x><y>357</y><w>28</w><h>91</h></coordinates><panel_attributes>lt=-
 m1=1
 m2=*
-</panel_attributes><additional_attributes>10;10;10;130</additional_attributes></element><element><id>Relation</id><coordinates><x>160</x><y>184</y><w>168</w><h>48</h></coordinates><panel_attributes>lt=-
-m1=1
+</panel_attributes><additional_attributes>10;10;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>385</x><y>357</y><w>147</w><h>49</h></coordinates><panel_attributes>lt=-
+m1=*
 m2=*
-Informs &gt;</panel_attributes><additional_attributes>10;30;190;20</additional_attributes></element></diagram>
+</panel_attributes><additional_attributes>10;50;190;10</additional_attributes></element><element><id>Relation</id><coordinates><x>525</x><y>357</y><w>56</w><h>70</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes><additional_attributes>60;10;10;80</additional_attributes></element><element><id>Relation</id><coordinates><x>602</x><y>357</y><w>49</w><h>70</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;50;80</additional_attributes></element><element><id>UMLClass</id><coordinates><x>490</x><y>413</y><w>70</w><h>21</h></coordinates><panel_attributes>Buy</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>602</x><y>413</y><w>70</w><h>21</h></coordinates><panel_attributes>Sell</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>658</x><y>329</y><w>133</w><h>35</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=*
+</panel_attributes><additional_attributes>170;20;10;20</additional_attributes></element></diagram>
