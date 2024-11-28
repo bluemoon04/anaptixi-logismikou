@@ -1,28 +1,28 @@
 import java.util.*;
 public class Portofolio {
 
-    private  Map<stock ,Integer>aa;
+    private  Map<stock ,Integer> Stocks;
     private double totalvalue;
 
     public Portofolio(){
-        this.aa= new HashMap<>();
+        this.Stocks= new HashMap<>();
         this.totalvalue=0.0;
     }
     
 
     public void addStock(Stock stock,int quantity){
-        aa.put(stock,aa.getOrDefault(stock,0)+quantity);
+        Stocks.put(stock,Stocks.getOrDefault(stock,0)+quantity);
         recalculateTotalvalue();
     }
 
     public void removeStock(Stock stock, int quantity){
-        if(aa.containsKey(stock)){
-            int currentquantity=aa.get(stock);
+        if(Stocks.containsKey(stock)){
+            int currentquantity=Stocks.get(stock);
             if(currentquantity>quantity){
-                aa.put(stock, currentquantity-quantity);
+                Stocks.put(stock, currentquantity-quantity);
             }
             else{
-                aa.remove(stock);
+                Stocks.remove(stock);
             }
             recalculateTotalvalue();
         
@@ -30,7 +30,7 @@ public class Portofolio {
     }
     public void recalculateTotalvalue(){
         totalvalue=0.0;
-        for(Map.Entry<stock,Integer>entry:aa.entrySet()){
+        for(Map.Entry<stock,Integer>entry:Stocks.entrySet()){
             Stock stock =entry.getKey();
             int quantityy=entry.getValue();
             totalvalue+=stock.getprice()*quantityy;

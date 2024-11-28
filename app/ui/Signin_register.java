@@ -1,6 +1,6 @@
 import java.util.*;
 public class Signin_register {
-    private Map<Strin,GeneralAccount> register;
+    private Map<String,GeneralAccount> register;
 
     public Signin_register(){
         this.register=new HashMap<>();
@@ -13,6 +13,7 @@ public class Signin_register {
         }
 
         GeneralAccount newAccount = new GeneralAccount(username,password,Tyrpe,id,mail);
+        this.register.put(username,newAccount);
         System.out.println("Register");
         return true;
 
