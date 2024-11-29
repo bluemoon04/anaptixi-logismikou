@@ -33,7 +33,7 @@ public class wallet{
         }
         }
     public void addtransaction(Tranasaction a){
-        transaction.add(a);
+        this.transaction.add(a);
     }
 }
     
