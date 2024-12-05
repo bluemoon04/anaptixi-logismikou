@@ -18,4 +18,12 @@ public class signin_registerTest{
         Assertions.assertEquals(1,System.register.size());
 
     }
+    @Test
+    public void sighin(){
+        System = new Signin_register();
+        Assertions.assertTrue(register("blefeggari","louros1234","Investor",1,"than.vas2004@gmail.com"));
+        Assertions.assertEquals(1,System.register.size());
+        Assertions.assertTrue(sighin("blefeggari","louros1234"));
+        Assertions.assertFalse(sighin("blefeggari","louros123"));
+    }
 }
