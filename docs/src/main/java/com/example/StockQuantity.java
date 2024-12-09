@@ -3,11 +3,11 @@ package com.example;
 import java.util.HashMap;
 import java.util.Map;
 
-public class Portofolio {
+public class StockQuantity {
     private Map<Stock, Integer> stocks = new HashMap<>();
     private double totalValue;
 
-    Portofolio(){
+    StockQuantity(){
         this.totalValue = 0.0;
         this.stocks = new HashMap<>();
     }
@@ -24,7 +24,7 @@ public class Portofolio {
         }
     }
 
-    /**
+    /*
      * Αφαίρεση μετοχών από το χαρτοφυλάκιο μέσω συναλλαγής.
      *
      * @param transaction Το αντικείμενο συναλλαγής που περιέχει τη μετοχή και την ποσότητα.
