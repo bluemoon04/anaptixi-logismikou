@@ -7,7 +7,7 @@ public class PortofolioTest {
         Newportofolio = new Portofolio();
         NewStock = new Stock("DOT", 6.78);
         Newportofolio.addStock(NewStock,3);
-        Assertions.assertEquals(6.78 *3,Newportofolio.totalvalue);
+        Assertions.assertEquals(6.78 *3,Newportofolio.totalvalue)
     }
     @Test
     public void addStock_Stocks_size(){
