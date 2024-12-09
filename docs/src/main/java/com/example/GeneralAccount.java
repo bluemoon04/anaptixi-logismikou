@@ -1,6 +1,6 @@
 import java.util.*;
 import java.time.*;
-public class Generalacount {
+public class GeneralAccount {
     private String username;
     private String password;
     private String Type;
@@ -9,7 +9,7 @@ public class Generalacount {
     private boolean verified;
     private String mail;
 
-    Generalacount(String username,String password,String Tyrpe,int id,String mail){
+    GeneralAccount(String username,String password,String Type,int id,String mail){
         this.username=username;
         this.password=password;
         this.Type=Type;
@@ -44,12 +44,12 @@ public class Generalacount {
         this.password=pass;
     }
 
-    public Stirng getType(){
+    public String getType(){
         return Type;
     }
 
-    public Stirng getid(){
-        return id;
+    public String getId() {
+        return String.valueOf(id);
     }
 
     public String tostring(){

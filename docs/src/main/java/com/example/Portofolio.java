@@ -1,47 +1,51 @@
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
+
 public class Portofolio {
+    private Map<Stock, Integer> stocks; // Μετοχές και ποσότητες
+    private double totalValue;
 
-    private  Map<stock ,Integer> Stocks;
-    private double totalvalue;
-
-    public Portofolio(){
-        this.Stocks= new HashMap<>();
-        this.totalvalue=0.0;
-    }
-    
-
-    public void addStock(Stock stock,int quantity){
-        Stocks.put(stock,Stocks.getOrDefault(stock,0)+quantity);
-        recalculateTotalvalue();
+    public Portofolio() {
+        this.stocks = new HashMap<>();
+        this.totalValue = 0.0;
     }
 
-    public void removeStock(Stock stock, int quantity){
-        if(Stocks.containsKey(stock)){
-            int currentquantity=Stocks.get(stock);
-            if(currentquantity>quantity){
-                Stocks.put(stock, currentquantity-quantity);
+    public void updatePortfolio(Transaction transaction) {
+        Stock stock = transaction.getStock();
+        int quantity = transaction.getQuantity();
+        String type = transaction.getTransactionType();
+
+        if (type.equalsIgnoreCase("BUY")) {
+            stocks.put(stock, stocks.getOrDefault(stock, 0) + quantity);
+        } else if (type.equalsIgnoreCase("SELL")) {
+            if (stocks.containsKey(stock)) {
+                int currentQuantity = stocks.get(stock);
+                if (currentQuantity > quantity) {
+                    stocks.put(stock, currentQuantity - quantity);
+                } else {
+                    stocks.remove(stock);
+                }
             }
-            else{
-                Stocks.remove(stock);
-            }
-            recalculateTotalvalue();
-        
+        }
+        recalculateTotalValue();
+    }
+
+    private void recalculateTotalValue() {
+        totalValue = 0.0;
+        for (Map.Entry<Stock, Integer> entry : stocks.entrySet()) {
+            Stock stock = entry.getKey();
+            int quantity = entry.getValue();
+            totalValue += stock.getprice() * quantity;
         }
     }
-    public void recalculateTotalvalue(){
-        totalvalue=0.0;
-        for(Map.Entry<stock,Integer>entry:Stocks.entrySet()){
-            Stock stock =entry.getKey();
-            int quantityy=entry.getValue();
-            totalvalue+=stock.getprice()*quantityy;
-        }
-    
-    }
-    public Double calculateTotalValuee(){
-        return totalvalue;
+
+    public double getTotalValue() {
+        return totalValue;
     }
 
-    public String tostring(){
-        return "Total value:"+ totalvalue;
+    public Map<Stock, Integer> getStocks() {
+        return stocks;
     }
+
+
 }

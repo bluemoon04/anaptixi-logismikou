@@ -1,11 +1,12 @@
 import java.util.ArrayList;
 import java.util.List;
+import com.example.Transaction;
 
-public class wallet{
+public class Wallet{
     private double balance;
     private List<Transaction> transaction;
 
-    public wallet(){
+    public Wallet(){
         this.balance=0.0;
         this.transaction=new ArrayList<>();
         }
@@ -32,7 +33,7 @@ public class wallet{
             this.balance-=amount;
         }
         }
-    public void addtransaction(Tranasaction a){
+    public void addtransaction(Transaction a){
         this.transaction.add(a);
     }
 }

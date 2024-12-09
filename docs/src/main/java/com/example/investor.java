@@ -1,6 +1,8 @@
+import com.example.Transaction;
 public class investor extends GeneralAccount {
+
     
-    private wallet wallet;
+    private Wallet wallet;
     private Portofolio portofolio;
 
     public investor(String username,String password,String Tyrpe,int id,String mail){
@@ -9,12 +11,13 @@ public class investor extends GeneralAccount {
         this.wallet= new Wallet();
     }
 
-    public void transactionn(Tranasaction tx){
-        wallet.withdraw(tx.getAmount());
-        portofolio.upadateportofolio(tx);
+    public void transactionn(Transaction tx){
+        wallet.withdraw(tx.getStock().currentprice*tx.getQuantity());
+        portofolio.upadatePortofolio(tx);
     }
 
-    public addmoney(double amount){
+
+    public void addmoney(double amount){
         wallet.deposit(amount);
     }
 
