@@ -1,6 +1,5 @@
 import java.util.ArrayList;
 import java.util.List;
-import com.example.Transaction;
 
 public class Wallet{
     private double balance;

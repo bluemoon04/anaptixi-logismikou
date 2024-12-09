@@ -1,5 +1,3 @@
-package com.example;
-
 public class Transaction {
     private String transactionType;
     private Stock stock;

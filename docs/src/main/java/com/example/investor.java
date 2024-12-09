@@ -1,5 +1,3 @@
-import com.example.Transaction;
-
 public class investor extends GeneralAccount {
     private Wallet wallet;
     private Portofolio portofolio;

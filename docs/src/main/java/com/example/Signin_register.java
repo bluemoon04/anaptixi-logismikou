@@ -22,7 +22,7 @@ public class Signin_register {
     public boolean sighin(String username,String password){
         GeneralAccount account = register.get(username);
 
-        if(account!=null &&account.getpassword().equals(password)){
+        if(account!=null && account.getPassword().equals(password)){
             System.out.println("Sign in successfull");
             return true;
         }
@@ -30,6 +30,7 @@ public class Signin_register {
             System.out.println("Invalid username or password");
             return false;
         }
+
     }
 
     
