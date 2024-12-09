@@ -21,10 +21,10 @@ public class investor extends GeneralAccount {
         int quantity = transaction.getQuantity();
 
         if (type.equalsIgnoreCase("BUY")) {
-            StockQuantity.addStock(transaction); // Χρήση της μεθόδου addStock που διαχειρίζεται συναλλαγές τύπου BUY
+            StockQuantity.addStock(transaction);
             System.out.println("Bought " + quantity + " shares of " + stock.getName() + ".");
         } else if (type.equalsIgnoreCase("SELL")) {
-            StockQuantity.removeStock(transaction); // Χρήση της μεθόδου removeStock που διαχειρίζεται συναλλαγές τύπου SELL
+            StockQuantity.removeStock(transaction);
             System.out.println("Sold " + quantity + " shares of " + stock.getName() + ".");
         } else {
             System.out.println("Invalid transaction type. Must be 'BUY' or 'SELL'.");

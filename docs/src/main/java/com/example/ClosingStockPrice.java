@@ -35,11 +35,7 @@ public class ClosingStockPrice {
     }
 
     public String toString() {
-        return "ClosingStockPrice{" +
-                "stock=" + stock.getName() +
-                ", date=" + date +
-                ", closingPrice=" + closingPrice +
-                '}';
+        return "ClosingStockPrice{" + "stock=" + stock.getName() + ", date=" + date + ", closingPrice=" + closingPrice + '}';
     }
 
         public void addPrice(double closingPrice){

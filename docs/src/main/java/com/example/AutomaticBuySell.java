@@ -94,13 +94,6 @@ public class AutomaticBuySell {
 
     @Override
     public String toString() {
-        return "AutomaticBuySell{" +
-                "buyLimit=" + buyLimit +
-                ", LimitAmount=" + LimitAmount +
-                ", takeProfit=" + takeProfit +
-                ", stopLoss=" + stopLoss +
-                ", stock=" + stock.getName() +
-                ", Investor=" + Investor +
-                '}';
+        return "AutomaticBuySell{" + "buyLimit=" + buyLimit + ", LimitAmount=" + LimitAmount + ", takeProfit=" + takeProfit + ", stopLoss=" + stopLoss + ", stock=" + stock.getName() + ", Investor=" + Investor + '}';
     }
 }

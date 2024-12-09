@@ -28,8 +28,8 @@ public class BrokerTransaction extends Transaction {
 
     // Setters
     public void setTransactionType(String transactionType) {
-        if (!transactionType.equalsIgnoreCase("BUY") && !transactionType.equalsIgnoreCase("SELL")) {
-            throw new IllegalArgumentException("Invalid transaction type. Must be 'BUY' or 'SELL'.");
+        if (!transactionType.equals("BUY") && !transactionType.equals("SELL")) {
+            System.out.println("Invalid transaction type. Must be 'BUY' or 'SELL'.");
         }
         super.setTransactionType(transactionType);
     }
@@ -39,7 +39,7 @@ public class BrokerTransaction extends Transaction {
 
     public void setQuantity(int quantity) {
         if (quantity < 0) {
-            throw new IllegalArgumentException("Quantity cannot be negative.");
+            System.out.println("Quantity cannot be negative.");
         }
         super.setQuantity(quantity);
     }

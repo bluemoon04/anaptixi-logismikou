@@ -13,10 +13,16 @@ public class StockQuantity {
     }
 
     public void addStock(Transaction transaction) {
-        if (transaction.getTransactionType().equalsIgnoreCase("BUY")) {
+        if (transaction.getTransactionType().equals("BUY")) {
             Stock stock = transaction.getStock();
             int quantity = transaction.getQuantity();
-            stocks.put(stock, stocks.getOrDefault(stock, 0) + quantity);
+            int quantityy;
+            if (stocks.containsKey(stock)) {
+                quantityy = stocks.get(stock);
+            } else {
+                quantityy = 0;
+            }
+            stocks.put(stock, quantityy + quantity);
             recalculateTotalValue();
             System.out.println("Added " + quantity + " shares of " + stock.getName() + ".");
         } else {
@@ -24,11 +30,6 @@ public class StockQuantity {
         }
     }
 
-    /*
-     * Αφαίρεση μετοχών από το χαρτοφυλάκιο μέσω συναλλαγής.
-     *
-     * @param transaction Το αντικείμενο συναλλαγής που περιέχει τη μετοχή και την ποσότητα.
-     */
     public void removeStock(Transaction transaction) {
         if (transaction.getTransactionType().equalsIgnoreCase("SELL")) {
             Stock stock = transaction.getStock();
@@ -54,9 +55,6 @@ public class StockQuantity {
         }
     }
 
-    /**
-     * Υπολογίζει ξανά τη συνολική αξία του χαρτοφυλακίου.
-     */
     private void recalculateTotalValue() {
         totalValue = 0;
         for (Map.Entry<Stock, Integer> entry : stocks.entrySet()) {

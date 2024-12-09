@@ -5,8 +5,8 @@ public class Transaction {
     private int quantity;
 
     public Transaction(String transactionType, Stock stock, int quantity) {
-        if (!transactionType.equalsIgnoreCase("BUY") && !transactionType.equalsIgnoreCase("SELL")) {
-            throw new IllegalArgumentException("Invalid transaction type. Must be 'BUY' or 'SELL'.");
+        if (!transactionType.equals("BUY") && !transactionType.equals("SELL")) {
+            System.out.println("Invalid transaction type. Must be 'BUY' or 'SELL'.");
         }
         this.transactionType = transactionType;
         this.stock = stock;
@@ -30,8 +30,8 @@ public class Transaction {
 
     // Setters
     public void setTransactionType(String transactionType) {
-        if (!transactionType.equalsIgnoreCase("BUY") && !transactionType.equalsIgnoreCase("SELL")) {
-            throw new IllegalArgumentException("Invalid transaction type. Must be 'BUY' or 'SELL'.");
+        if (!transactionType.equals("BUY") && !transactionType.equals("SELL")) {
+            System.out.println("Invalid transaction type. Must be 'BUY' or 'SELL'.");
         }
         this.transactionType = transactionType;
     }
@@ -42,17 +42,13 @@ public class Transaction {
 
     public void setQuantity(int quantity) {
         if (quantity < 0) {
-            throw new IllegalArgumentException("Quantity cannot be negative.");
+            System.out.println("Quantity cannot be negative.");
         }
         this.quantity = quantity;
     }
 
     @Override
     public String toString() {
-        return "Transaction{" +
-                "transactionType='" + transactionType + '\'' +
-                ", stock=" + stock.getName() +
-                ", quantity=" + quantity +
-                '}';
+        return "Transaction{" + "transactionType='" + transactionType + '\'' + ", stock=" + stock.getName() + ", quantity=" + quantity + '}';
     }
 }
