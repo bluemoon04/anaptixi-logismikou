@@ -1,3 +1,4 @@
+package com.example;
 import java.util.*;
 public class Signin_register {
     private Map<String,GeneralAccount> register;
