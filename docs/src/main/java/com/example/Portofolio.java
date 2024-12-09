@@ -4,14 +4,12 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Portofolio {
+
+
     private Map<Stock, Integer> stocks = new HashMap<>();
     private double totalValue;
 
-    /**
-     * Προσθήκη μετοχών στο χαρτοφυλάκιο μέσω συναλλαγής.
-     *
-     * @param transaction Το αντικείμενο συναλλαγής που περιέχει τη μετοχή και την ποσότητα.
-     */
+
     public void addStock(Transaction transaction) {
         if (transaction.getTransactionType().equalsIgnoreCase("BUY")) {
             Stock stock = transaction.getStock();
@@ -24,11 +22,7 @@ public class Portofolio {
         }
     }
 
-    /**
-     * Αφαίρεση μετοχών από το χαρτοφυλάκιο μέσω συναλλαγής.
-     *
-     * @param transaction Το αντικείμενο συναλλαγής που περιέχει τη μετοχή και την ποσότητα.
-     */
+
     public void removeStock(Transaction transaction) {
         if (transaction.getTransactionType().equalsIgnoreCase("SELL")) {
             Stock stock = transaction.getStock();
@@ -54,9 +48,7 @@ public class Portofolio {
         }
     }
 
-    /**
-     * Υπολογίζει ξανά τη συνολική αξία του χαρτοφυλακίου.
-     */
+
     private void recalculateTotalValue() {
         totalValue = 0;
         for (Map.Entry<Stock, Integer> entry : stocks.entrySet()) {
