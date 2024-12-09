@@ -1,5 +1,6 @@
 import java.util.*;
 import java.time.*;
+
 public class GeneralAccount {
     private String username;
     private String password;
@@ -9,42 +10,40 @@ public class GeneralAccount {
     private boolean verified;
     private String mail;
 
-    GeneralAccount(String username,String password,String Type,int id,String mail){
-        this.username=username;
-        this.password=password;
-        this.Type=Type;
-        this.id=id;
-        this.mail=mail;
-        this.verified=false;
-        
+    GeneralAccount(String username, String password, String Type, int id, String mail) {
+        this.username = username;
+        this.password = password;
+        this.Type = Type;
+        this.id = id;
+        this.mail = mail;
+        this.verified = false;
     }
 
-    public String getusername(){
+    public String getUsername() {
         return username;
     }
 
-    public void setusername(String userna){
-        this.username=userna;
-
+    public void setUsername(String username) {
+        this.username = username;
     }
-    public String getmail(){
+
+    public String getMail() {
         return mail;
     }
 
-    public void setmail(String userna){
-        this.mail=userna;
-
+    public void setMail(String mail) {
+        this.mail = mail;
     }
 
-    public String getpassword(){
+    public String getPassword() {
         return this.password;
     }
 
-    public void setpassword(String pass){
-        this.password=pass;
+    public void setPassword(String password) {
+        this.password = password;
     }
 
-    public String getType(){
+    public String getType() {
         return Type;
     }
 
@@ -52,12 +51,11 @@ public class GeneralAccount {
         return String.valueOf(id);
     }
 
-    public String tostring(){
-        return "username:"+username + "\n"+"password:"+password+"\n"+"Type:"+Type+"\n"+"Id:"+id;
+    public String toString() {
+        return "username:" + username + "\n" + "password:" + password + "\n" + "Type:" + Type + "\n" + "Id:" + id;
     }
 
-    public void verifiedAccount(){
-        this.verified=true;
+    public void verifiedAccount() {
+        this.verified = true;
     }
-    
 }

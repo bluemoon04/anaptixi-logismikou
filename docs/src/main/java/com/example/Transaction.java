@@ -1,11 +1,10 @@
 package com.example;
 
 public class Transaction {
-    private String transactionType; // Τύπος συναλλαγής: "BUY" ή "SELL"
-    private Stock stock; // Μετοχή που αφορά η συναλλαγή
-    private int quantity; // Ποσότητα μετοχών
+    private String transactionType;
+    private Stock stock;
+    private int quantity;
 
-    // Constructor
     public Transaction(String transactionType, Stock stock, int quantity) {
         if (!transactionType.equalsIgnoreCase("BUY") && !transactionType.equalsIgnoreCase("SELL")) {
             throw new IllegalArgumentException("Invalid transaction type. Must be 'BUY' or 'SELL'.");
@@ -15,7 +14,6 @@ public class Transaction {
         this.quantity = quantity;
     }
 
-    // Getters
     public String getTransactionType() {
         return transactionType;
     }
@@ -27,6 +25,7 @@ public class Transaction {
     public int getQuantity() {
         return quantity;
     }
+
 
 
 

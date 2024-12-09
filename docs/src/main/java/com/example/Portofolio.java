@@ -35,7 +35,7 @@ public class Portofolio {
         for (Map.Entry<Stock, Integer> entry : stocks.entrySet()) {
             Stock stock = entry.getKey();
             int quantity = entry.getValue();
-            totalValue += stock.getprice() * quantity;
+            totalValue += stock.getPrice() * quantity;
         }
     }
 
@@ -46,6 +46,4 @@ public class Portofolio {
     public Map<Stock, Integer> getStocks() {
         return stocks;
     }
-
-
 }
