@@ -5,13 +5,13 @@ import org.junit.jupiter.api.Assertions;
 public class StockTest {
     @Test
     public void updatePrice(){
-        Stocka = new Stock("DOT", 6.89);
+        Stock Stocka = new Stock("DOT", 6.89);
         Stocka.updatePrice(7.01);
         Assertions.assertEquals(7.01,Stocka.currentprice);
     }
     @Test
     public void updatePrice_listTest(){
-        Stocka = new Stock("DOT", 6.89);
+        Stock Stocka = new Stock("DOT", 6.89);
         Assertions.assertEquals(1,Stocka.latestsprices.size());
         Stocka.updatePrice(7.01);
         Assertions.assertEquals(2,Stocka.latestsprices.size());
