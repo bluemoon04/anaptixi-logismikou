@@ -22,7 +22,7 @@ public class Broker extends GeneralAccount {
         }
     }
 
-    public void processStockTransfer(StockTransfer stockTransfer) {
+    public void processMoneyTransfer(StockTransfer stockTransfer) {
         double transactionFee = stockTransfer.getMoney() * commissionRate;
         if (transactionFee < minimumAmount) {
             transactionFee = minimumAmount;

@@ -4,6 +4,7 @@ public class StockTransfer {
     private investor sender;
     private Broker receiver;
     private double money;
+    private double minimumAmount;
 
     public StockTransfer(investor sender, Broker receiver, double money) {
         this.sender = sender;
