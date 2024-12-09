@@ -48,6 +48,9 @@ public class investor extends GeneralAccount {
         wallet.withdraw(amount);
     }
 
+    public Wallet getWallet() {
+        return wallet;
+    }
 
     @Override
     public String toString() {

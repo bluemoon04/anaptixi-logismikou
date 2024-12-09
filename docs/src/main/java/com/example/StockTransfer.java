@@ -13,12 +13,20 @@ public class StockTransfer {
     }
 
     public void executeTransfer() {
-        sender.withdrawMoney(money);
-        receiver.addMoney(money);
+        if (sender.getWallet().getBalance() >= money) {
+            sender.withdrawMoney(money);
+            receiver.addMoney(money);
+        } else {
+            System.out.println("Insufficient funds in sender's wallet.");
+        }
     }
     public void executeTransferbroker() {
-        receiver.withdrawMoney(money);
-        sender.addMoney(money);
+        if (receiver.getWallet().getBalance() >= money) {
+            receiver.withdrawMoney(money);
+            sender.addMoney(money);
+        } else {
+            System.out.println("Insufficient funds in receiver's wallet.");
+        }
     }
 
     public investor getSender() {

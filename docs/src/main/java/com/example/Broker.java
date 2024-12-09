@@ -14,6 +14,7 @@ public class Broker extends GeneralAccount {
         this.commissionRate = commissionRate;
         this.minimumAmount = minimumAmount;
         this.managedClients = new ArrayList<>();
+        this.wallet = new Wallet();
     }
 
     public void addInvestor(investor investor) {
@@ -52,6 +53,9 @@ public class Broker extends GeneralAccount {
         wallet.deposit(amount);
     }
 
+    public Wallet getWallet() {
+        return wallet;
+    }
 
     public void withdrawMoney(double amount) {
         wallet.withdraw(amount);
