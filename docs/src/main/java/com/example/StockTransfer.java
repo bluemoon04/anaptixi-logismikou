@@ -2,10 +2,10 @@ package com.example;
 
 public class StockTransfer {
     private investor sender;
-    private investor receiver;
+    private Broker receiver;
     private double money;
 
-    public StockTransfer(investor sender, investor receiver, double money) {
+    public StockTransfer(investor sender, Broker receiver, double money) {
         this.sender = sender;
         this.receiver = receiver;
         this.money = money;
@@ -24,11 +24,11 @@ public class StockTransfer {
         this.sender = sender;
     }
 
-    public investor getReceiver() {
+    public Broker getReceiver() {
         return receiver;
     }
 
-    public void setReceiver(investor receiver) {
+    public void setReceiver(Broker receiver) {
         this.receiver = receiver;
     }
 

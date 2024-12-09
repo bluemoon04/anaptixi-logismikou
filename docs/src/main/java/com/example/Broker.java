@@ -51,6 +51,15 @@ public class Broker extends GeneralAccount {
         return managedClients;
     }
 
+    public void addMoney(double amount) {
+        wallet.deposit(amount);
+    }
+
+
+    public void withdrawMoney(double amount) {
+        wallet.withdraw(amount);
+    }
+
     @Override
     public String toString() {
         return super.toString() + ", Commission Rate: " + commissionRate + ", Minimum Amount: " + minimumAmount;
