@@ -36,6 +36,10 @@ public class Wallet{
     public void addtransaction(Transaction a){
         this.transaction.add(a);
     }
+
+    public List<Transaction> getTransaction(){
+        return transaction;
+    }
 }
     
 

@@ -7,11 +7,11 @@ public class Portofolio {
     private Map<Stock, Integer> stocks = new HashMap<>();
     private double totalValue;
 
-    /**
-     * Προσθήκη μετοχών στο χαρτοφυλάκιο μέσω συναλλαγής.
-     *
-     * @param transaction Το αντικείμενο συναλλαγής που περιέχει τη μετοχή και την ποσότητα.
-     */
+    Portofolio(){
+        this.totalValue = 0.0;
+        this.stocks = new HashMap<>();
+    }
+
     public void addStock(Transaction transaction) {
         if (transaction.getTransactionType().equalsIgnoreCase("BUY")) {
             Stock stock = transaction.getStock();
