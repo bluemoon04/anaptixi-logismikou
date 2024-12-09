@@ -53,4 +53,4 @@ public class investor extends GeneralAccount {
     public String toString() {
         return super.toString();
     }
-}s
+}
