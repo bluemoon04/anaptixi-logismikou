@@ -1,8 +1,13 @@
-public class broker extends GeneralAccount {
+package com.example;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Broker extends GeneralAccount {
     private Wallet wallet;
-    private double CommisionRate;
+    private double commissionRate;
     private double minimumAmount;
-    private List<Investor> managedClients;
+    private List<investor> managedClients;
 
     public Broker(String username, String password, String type, int id, String mail, double commissionRate, double minimumAmount) {
         super(username, password, type, id, mail);
@@ -11,7 +16,7 @@ public class broker extends GeneralAccount {
         this.managedClients = new ArrayList<>();
     }
 
-    public void addInvestor(Investor investor) {
+    public void addInvestor(investor investor) {
         if (!managedClients.contains(investor)) {
             managedClients.add(investor);
         }
@@ -22,7 +27,7 @@ public class broker extends GeneralAccount {
         if (transactionFee < minimumAmount) {
             transactionFee = minimumAmount;
         }
-        stockTransfer.getSender().addMoney(-transactionFee);
+        stockTransfer.getSender().withdrawMoney(transactionFee);
         stockTransfer.executeTransfer();
     }
 
@@ -42,7 +47,7 @@ public class broker extends GeneralAccount {
         this.minimumAmount = minimumAmount;
     }
 
-    public List<Investor> getManagedClients() {
+    public List<investor> getManagedClients() {
         return managedClients;
     }
 

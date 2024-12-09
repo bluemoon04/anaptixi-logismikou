@@ -14,11 +14,7 @@ public class investor extends GeneralAccount {
         return portofolio;
     }
 
-    /**
-     * Εκτελεί μια συναλλαγή, αγορά ή πώληση μετοχών.
-     *
-     * @param transaction Το αντικείμενο συναλλαγής που περιλαμβάνει τη μετοχή, την ποσότητα και τον τύπο.
-     */
+
     public void executeTransaction(Transaction transaction) {
         String type = transaction.getTransactionType();
         Stock stock = transaction.getStock();
@@ -35,20 +31,12 @@ public class investor extends GeneralAccount {
         }
     }
 
-    /**
-     * Προσθέτει χρήματα στο πορτοφόλι.
-     *
-     * @param amount Το ποσό που κατατίθεται.
-     */
+
     public void addMoney(double amount) {
         wallet.deposit(amount);
     }
 
-    /**
-     * Αφαιρεί χρήματα από το πορτοφόλι.
-     *
-     * @param amount Το ποσό που αφαιρείται.
-     */
+
     public void withdrawMoney(double amount) {
         wallet.withdraw(amount);
     }

@@ -1,33 +1,34 @@
+package com.example;
+
 public class StockTransfer {
-    private Investor sender;
-    private Investor receiver;
+    private investor sender;
+    private investor receiver;
     private double money;
 
-
-    public StockTransfer(Investor sender, Investor receiver, double money, int assets) {
+    public StockTransfer(investor sender, investor receiver, double money) {
         this.sender = sender;
         this.receiver = receiver;
         this.money = money;
     }
 
     public void executeTransfer() {
-        sender.addMoney(-money);
+        sender.withdrawMoney(money);
         receiver.addMoney(money);
     }
 
-    public Investor getSender() {
+    public investor getSender() {
         return sender;
     }
 
-    public void setSender(Investor sender) {
+    public void setSender(investor sender) {
         this.sender = sender;
     }
 
-    public Investor getReceiver() {
+    public investor getReceiver() {
         return receiver;
     }
 
-    public void setReceiver(Investor receiver) {
+    public void setReceiver(investor receiver) {
         this.receiver = receiver;
     }
 
@@ -41,6 +42,6 @@ public class StockTransfer {
 
     @Override
     public String toString() {
-        return "StockTransfer [Sender: " + sender + ", Receiver: " + receiver + ", Money: " + money + ", Assets: " + assets + "]";
+        return "StockTransfer [Sender: " + sender + ", Receiver: " + receiver + ", Money: " + money + "]";
     }
 }
