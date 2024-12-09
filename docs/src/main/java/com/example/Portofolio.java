@@ -1,41 +1,66 @@
+package com.example;
+
 import java.util.HashMap;
 import java.util.Map;
 
 public class Portofolio {
-    private Map<Stock, Integer> stocks; // Μετοχές και ποσότητες
+    private Map<Stock, Integer> stocks = new HashMap<>();
     private double totalValue;
 
-    public Portofolio() {
-        this.stocks = new HashMap<>();
-        this.totalValue = 0.0;
+    /**
+     * Προσθήκη μετοχών στο χαρτοφυλάκιο μέσω συναλλαγής.
+     *
+     * @param transaction Το αντικείμενο συναλλαγής που περιέχει τη μετοχή και την ποσότητα.
+     */
+    public void addStock(Transaction transaction) {
+        if (transaction.getTransactionType().equalsIgnoreCase("BUY")) {
+            Stock stock = transaction.getStock();
+            int quantity = transaction.getQuantity();
+            stocks.put(stock, stocks.getOrDefault(stock, 0) + quantity);
+            recalculateTotalValue();
+            System.out.println("Added " + quantity + " shares of " + stock.getName() + ".");
+        } else {
+            System.out.println("Transaction type must be 'BUY' to add stock.");
+        }
     }
 
-    public void updatePortfolio(Transaction transaction) {
-        Stock stock = transaction.getStock();
-        int quantity = transaction.getQuantity();
-        String type = transaction.getTransactionType();
+    /**
+     * Αφαίρεση μετοχών από το χαρτοφυλάκιο μέσω συναλλαγής.
+     *
+     * @param transaction Το αντικείμενο συναλλαγής που περιέχει τη μετοχή και την ποσότητα.
+     */
+    public void removeStock(Transaction transaction) {
+        if (transaction.getTransactionType().equalsIgnoreCase("SELL")) {
+            Stock stock = transaction.getStock();
+            int quantity = transaction.getQuantity();
 
-        if (type.equalsIgnoreCase("BUY")) {
-            stocks.put(stock, stocks.getOrDefault(stock, 0) + quantity);
-        } else if (type.equalsIgnoreCase("SELL")) {
             if (stocks.containsKey(stock)) {
                 int currentQuantity = stocks.get(stock);
                 if (currentQuantity > quantity) {
                     stocks.put(stock, currentQuantity - quantity);
-                } else {
+                    System.out.println("Removed " + quantity + " shares of " + stock.getName() + ".");
+                } else if (currentQuantity == quantity) {
                     stocks.remove(stock);
+                    System.out.println("Removed all shares of " + stock.getName() + ".");
+                } else {
+                    System.out.println("Not enough shares to sell.");
                 }
+                recalculateTotalValue();
+            } else {
+                System.out.println("Stock not found in portfolio.");
             }
+        } else {
+            System.out.println("Transaction type must be 'SELL' to remove stock.");
         }
-        recalculateTotalValue();
     }
 
+    /**
+     * Υπολογίζει ξανά τη συνολική αξία του χαρτοφυλακίου.
+     */
     private void recalculateTotalValue() {
-        totalValue = 0.0;
+        totalValue = 0;
         for (Map.Entry<Stock, Integer> entry : stocks.entrySet()) {
-            Stock stock = entry.getKey();
-            int quantity = entry.getValue();
-            totalValue += stock.getPrice() * quantity;
+            totalValue += entry.getKey().getPrice() * entry.getValue();
         }
     }
 
