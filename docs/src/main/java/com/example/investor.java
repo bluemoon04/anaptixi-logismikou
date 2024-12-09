@@ -32,8 +32,11 @@ public class investor extends GeneralAccount {
     }
     public void processMoneyTransfer(StockTransfer stockTransfer) {
         double transactionFee = stockTransfer.getMoney();
-        stockTransfer.getReceiver().withdrawMoney(transactionFee);
-        stockTransfer.executeTransfer();
+        if(stockTransfer.getReceiver().getMinimumAmount()>transactionFee){
+            System.out.println("Invalid transaction");
+        }else {
+            stockTransfer.executeTransfer();
+        }
     }
 
     public void addMoney(double amount) {
@@ -50,4 +53,4 @@ public class investor extends GeneralAccount {
     public String toString() {
         return super.toString();
     }
-}
+}s

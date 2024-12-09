@@ -16,6 +16,10 @@ public class StockTransfer {
         sender.withdrawMoney(money);
         receiver.addMoney(money);
     }
+    public void executeTransferbroker() {
+        receiver.withdrawMoney(money);
+        sender.addMoney(money);
+    }
 
     public investor getSender() {
         return sender;
