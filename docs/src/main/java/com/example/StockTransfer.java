@@ -55,6 +55,6 @@ public class StockTransfer {
 
     @Override
     public String toString() {
-        return "StockTransfer [Sender: " + sender + ", Receiver: " + receiver + ", Money: " + money + "]";
+        return "StockTransfer Sender: " + sender + ", Receiver: " + receiver + ", Money: " + money;
     }
 }

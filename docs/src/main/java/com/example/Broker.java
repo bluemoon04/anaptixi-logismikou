@@ -84,7 +84,7 @@ public class Broker extends GeneralAccount {
         wallet.withdraw(amount);
     }
 
-    @Override
+   
     public String toString() {
         return super.toString() + ", Commission Rate: " + commissionRate + ", Minimum Amount: " + minimumAmount;
     }
