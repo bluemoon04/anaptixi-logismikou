@@ -8,15 +8,20 @@ public class Broker extends GeneralAccount {
     private double commissionRate;
     private double minimumAmount;
     private List<investor> managedClients;
+    private StockQuantity StockQuantity;
 
     public Broker(String username, String password, String type, int id, String mail, double commissionRate, double minimumAmount) {
         super(username, password, type, id, mail);
         this.commissionRate = commissionRate;
         this.minimumAmount = minimumAmount;
         this.managedClients = new ArrayList<>();
+        this.StockQuantity = new StockQuantity();
         this.wallet = new Wallet();
     }
 
+    public StockQuantity getStockQuantity() {
+        return StockQuantity;
+    }
     public void addInvestor(investor investor) {
         if (!managedClients.contains(investor)) {
             managedClients.add(investor);
@@ -29,6 +34,24 @@ public class Broker extends GeneralAccount {
         stockTransfer.executeTransferbroker();
     }
 
+    public void executeTransaction(Transaction transaction) {
+        String type = transaction.getTransactionType();
+        Stock stock = transaction.getStock();
+        int quantity = transaction.getQuantity();
+
+        if (type.equalsIgnoreCase("BUY")) {
+            if (stock.getPrice()*quantity <= wallet.getBalance()){
+                wallet.withdraw(stock.getPrice()*quantity);
+                StockQuantity.addStock(transaction);
+                System.out.println("Bought " + quantity + " shares of " + stock.getName() + ".");}
+        } else if (type.equalsIgnoreCase("SELL")) {
+            if(StockQuantity.removeStock(transaction)) {
+                wallet.deposit(stock.getPrice()*quantity);
+                System.out.println("Sold " + quantity + " shares of " + stock.getName() + ".");}
+        } else {
+            System.out.println("Invalid transaction type. Must be 'BUY' or 'SELL'.");
+        }
+    }
     public double getCommissionRate() {
         return commissionRate;
     }

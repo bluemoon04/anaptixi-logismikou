@@ -39,7 +39,7 @@ public class StockQuantityTest {
         Transaction tras = new Transaction("BUY",NewStock,3);
         NewStockQuantity.addStock(tras);
         Transaction tras1 = new Transaction("SELL",NewStock,3);
-        NewStockQuantity.removeStock(tras1);
+        boolean flag= NewStockQuantity.removeStock(tras1);
         Assertions.assertEquals(0,NewStockQuantity.getStocks().size());
         Assertions.assertEquals(0,NewStockQuantity.getTotalValue());
     }
@@ -51,7 +51,7 @@ public class StockQuantityTest {
         NewStockQuantity.addStock(tras);
         Assertions.assertEquals(6.78 *6,NewStockQuantity.getTotalValue());
         Transaction tras1 = new Transaction("SELL",NewStock,3);
-        NewStockQuantity.removeStock(tras1);
+        boolean flag = NewStockQuantity.removeStock(tras1);
         Assertions.assertEquals(6.78 *3,NewStockQuantity.getTotalValue());
         Assertions.assertEquals(1,NewStockQuantity.getStocks().size());
 

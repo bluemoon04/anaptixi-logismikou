@@ -52,5 +52,16 @@ public class investorTest {
 
 
     }
+    @Test
+    public void invalidaddstocks(){
+        investor john = new investor("John", "louros56778","Investor",4,"denpefto@gmail.com");
+        john.addMoney(500.0);
+        Stock stock = new Stock("hgf",7.0);
+        Transaction transaction = new Transaction("bUY", stock, 10);
+        john.executeTransaction(transaction);
+
+        Assertions.assertNull(john.getStockQuantity().getStocks().get(stock), "The method should return null.");
+    }
+
 
 }

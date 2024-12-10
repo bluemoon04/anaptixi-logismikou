@@ -21,11 +21,14 @@ public class investor extends GeneralAccount {
         int quantity = transaction.getQuantity();
 
         if (type.equalsIgnoreCase("BUY")) {
-            StockQuantity.addStock(transaction);
-            System.out.println("Bought " + quantity + " shares of " + stock.getName() + ".");
+            if (stock.getPrice()*quantity <= wallet.getBalance()){
+                wallet.withdraw(stock.getPrice()*quantity);
+                StockQuantity.addStock(transaction);
+                System.out.println("Bought " + quantity + " shares of " + stock.getName() + ".");}
         } else if (type.equalsIgnoreCase("SELL")) {
-            StockQuantity.removeStock(transaction);
-            System.out.println("Sold " + quantity + " shares of " + stock.getName() + ".");
+            if(StockQuantity.removeStock(transaction)) {
+                wallet.deposit(stock.getPrice()*quantity);
+                System.out.println("Sold " + quantity + " shares of " + stock.getName() + ".");}
         } else {
             System.out.println("Invalid transaction type. Must be 'BUY' or 'SELL'.");
         }
