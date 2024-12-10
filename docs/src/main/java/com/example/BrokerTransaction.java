@@ -28,10 +28,16 @@ public class BrokerTransaction extends Transaction {
 
     
     public void setTransactionType(String transactionType) {
-        if (!transactionType.equals("BUY") && !transactionType.equals("SELL")) {
+        if (transactionType.equals("BUY") || transactionType.equals("SELL")) {
             System.out.println("Invalid transaction type. Must be 'BUY' or 'SELL'.");
+            super.setTransactionType(transactionType);
+            
         }
-        super.setTransactionType(transactionType);
+        else{
+        System.out.println("Invalid transaction type. Must be 'BUY' or 'SELL'.");
+        }
+
+
     }
 
     public void setStock(Stock stock) {
