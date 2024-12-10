@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GeneralAccount.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Template</a> &gt; <a href="index.source.html" class="el_package">com.example</a> &gt; <span class="el_source">GeneralAccount.java</span></div><h1>GeneralAccount.java</h1><pre class="source lang-java linenums">package com.example;
+
+import java.util.*;
+import java.time.*;
+
+public class GeneralAccount {
+    private String username;
+    private String password;
+    private String Type;
+    private int id;
+    private LocalDateTime time;
+    private boolean verified;
+    private String mail;
+
+<span class="fc" id="L15">    public static Map&lt;String,GeneralAccount&gt; registerlist = new HashMap&lt;&gt;();</span>
+
+<span class="fc" id="L17">    GeneralAccount(String username, String password, String Type, int id, String mail) {</span>
+<span class="fc" id="L18">        this.username = username;</span>
+<span class="fc" id="L19">        this.password = password;</span>
+<span class="fc" id="L20">        this.Type = Type;</span>
+<span class="fc" id="L21">        this.id = id;</span>
+<span class="fc" id="L22">        this.mail = mail;</span>
+<span class="fc" id="L23">        this.verified = false;</span>
+<span class="fc" id="L24">    }</span>
+
+
+
+    public String getUsername() {
+<span class="nc" id="L29">        return username;</span>
+    }
+
+    public void setUsername(String username) {
+<span class="nc" id="L33">        this.username = username;</span>
+<span class="nc" id="L34">    }</span>
+
+    public String getMail() {
+<span class="nc" id="L37">        return mail;</span>
+    }
+
+    public void setMail(String mail) {
+<span class="nc" id="L41">        this.mail = mail;</span>
+<span class="nc" id="L42">    }</span>
+
+    public String getPassword() {
+<span class="fc" id="L45">        return this.password;</span>
+    }
+
+    public void setPassword(String password) {
+<span class="nc" id="L49">        this.password = password;</span>
+<span class="nc" id="L50">    }</span>
+
+    public String getType() {
+<span class="nc" id="L53">        return Type;</span>
+    }
+
+    public String getId() {
+<span class="nc" id="L57">        return String.valueOf(id);</span>
+    }
+
+    public String toString() {
+<span class="nc" id="L61">        return &quot;username:&quot; + username + &quot;\n&quot; + &quot;password:&quot; + password + &quot;\n&quot; + &quot;Type:&quot; + Type + &quot;\n&quot; + &quot;Id:&quot; + id;</span>
+    }
+
+    public void verifiedAccount() {
+<span class="nc" id="L65">        this.verified = true;</span>
+<span class="nc" id="L66">    }</span>
+
+
+    public static boolean register(String username,String password,String Tyrpe,int id,String mail){
+<span class="fc bfc" id="L70" title="All 2 branches covered.">        if(registerlist.containsKey(username)){</span>
+<span class="fc" id="L71">            System.out.println(&quot;Username already exist&quot;);</span>
+<span class="fc" id="L72">            return false;</span>
+        }
+
+<span class="fc" id="L75">        GeneralAccount newAccount = new GeneralAccount(username,password,Tyrpe,id,mail);</span>
+<span class="fc" id="L76">        registerlist.put(username,newAccount);</span>
+<span class="fc" id="L77">        System.out.println(&quot;Register&quot;);</span>
+<span class="fc" id="L78">        return true;</span>
+
+    }
+
+    public boolean sighin(String username,String password){
+<span class="fc" id="L83">        GeneralAccount account = registerlist.get(username);</span>
+
+<span class="pc bpc" id="L85" title="2 of 4 branches missed.">        if(account!=null &amp;&amp; account.getPassword().equals(password)){</span>
+<span class="fc" id="L86">            System.out.println(&quot;Sign in successfull&quot;);</span>
+<span class="fc" id="L87">            return true;</span>
+        }
+        else{
+<span class="nc" id="L90">            System.out.println(&quot;Invalid username or password&quot;);</span>
+<span class="nc" id="L91">            return false;</span>
+        }
+
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span></div></body></html>
