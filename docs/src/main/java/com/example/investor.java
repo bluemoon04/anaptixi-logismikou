@@ -20,10 +20,10 @@ public class investor extends GeneralAccount {
         Stock stock = transaction.getStock();
         int quantity = transaction.getQuantity();
 
-        if (type.equalsIgnoreCase("BUY")) {
+        if (type.equals("BUY")) {
             StockQuantity.addStock(transaction);
             System.out.println("Bought " + quantity + " shares of " + stock.getName() + ".");
-        } else if (type.equalsIgnoreCase("SELL")) {
+        } else if (type.equals("SELL")) {
             StockQuantity.removeStock(transaction);
             System.out.println("Sold " + quantity + " shares of " + stock.getName() + ".");
         } else {
@@ -52,7 +52,7 @@ public class investor extends GeneralAccount {
         return wallet;
     }
 
-    @Override
+    
     public String toString() {
         return super.toString();
     }

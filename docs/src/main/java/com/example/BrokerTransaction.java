@@ -26,7 +26,7 @@ public class BrokerTransaction extends Transaction {
     }
 
 
-    // Setters
+    
     public void setTransactionType(String transactionType) {
         if (!transactionType.equals("BUY") && !transactionType.equals("SELL")) {
             System.out.println("Invalid transaction type. Must be 'BUY' or 'SELL'.");

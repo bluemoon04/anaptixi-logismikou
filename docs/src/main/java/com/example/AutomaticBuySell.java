@@ -8,7 +8,7 @@ public class AutomaticBuySell {
     private Stock stock;
     private investor Investor;
 
-    // Constructor
+    
     public AutomaticBuySell(double buyLimit, int LimitAmount, double takeProfit, double stopLoss, Stock stock, investor Investor) {
         this.buyLimit = buyLimit;
         this.LimitAmount = LimitAmount;
@@ -18,7 +18,7 @@ public class AutomaticBuySell {
         this.Investor = Investor;
     }
 
-    // Evaluate the current stock price and execute transactions if conditions are met
+    
     public void evaluateAndExecute() {
         double currentPrice = stock.getPrice();
 
@@ -31,19 +31,19 @@ public class AutomaticBuySell {
         }
     }
 
-    // Execute a buy transaction
+    
     private void executeBuy() {
         Transaction transaction = new Transaction("BUY", stock, LimitAmount);
         Investor.executeTransaction(transaction);
     }
 
-    // Execute a sell transaction
+    
     private void executeSell() {
         Transaction transaction = new Transaction("SELL", stock, LimitAmount);
         Investor.executeTransaction(transaction);
     }
 
-    // Getters and Setters
+    
     public double getBuyLimit() {
         return buyLimit;
     }
@@ -92,7 +92,7 @@ public class AutomaticBuySell {
         this.Investor = Investor;
     }
 
-    @Override
+    
     public String toString() {
         return "AutomaticBuySell{" + "buyLimit=" + buyLimit + ", LimitAmount=" + LimitAmount + ", takeProfit=" + takeProfit + ", stopLoss=" + stopLoss + ", stock=" + stock.getName() + ", Investor=" + Investor + '}';
     }

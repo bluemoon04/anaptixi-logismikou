@@ -5,12 +5,14 @@ public class Transaction {
     private int quantity;
 
     public Transaction(String transactionType, Stock stock, int quantity) {
-        if (!transactionType.equals("BUY") && !transactionType.equals("SELL")) {
-            System.out.println("Invalid transaction type. Must be 'BUY' or 'SELL'.");
+        if (transactionType.equals("BUY") || transactionType.equals("SELL")) {
+            this.transactionType = transactionType;
+            this.stock = stock;
+            this.quantity = quantity;
         }
-        this.transactionType = transactionType;
-        this.stock = stock;
-        this.quantity = quantity;
+        else{
+        System.out.println("Invalid transaction type. Must be 'BUY' or 'SELL'.");
+        }
     }
 
     public String getTransactionType() {
@@ -28,12 +30,14 @@ public class Transaction {
 
 
 
-    // Setters
+    
     public void setTransactionType(String transactionType) {
-        if (!transactionType.equals("BUY") && !transactionType.equals("SELL")) {
-            System.out.println("Invalid transaction type. Must be 'BUY' or 'SELL'.");
+        if (transactionType.equals("BUY") || transactionType.equals("SELL")) {
+            this.transactionType = transactionType;
         }
-        this.transactionType = transactionType;
+        else{
+        System.out.println("Invalid transaction type. Must be 'BUY' or 'SELL'.");
+        }
     }
 
     public void setStock(Stock stock) {
@@ -47,8 +51,8 @@ public class Transaction {
         this.quantity = quantity;
     }
 
-    @Override
+    
     public String toString() {
-        return "Transaction{" + "transactionType='" + transactionType + '\'' + ", stock=" + stock.getName() + ", quantity=" + quantity + '}';
+        return "Transaction" + "transactionType='" + transactionType + " stock=" + stock.getName() + " quantity=" + quantity;
     }
 }

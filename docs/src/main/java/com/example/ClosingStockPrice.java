@@ -7,14 +7,14 @@ public class ClosingStockPrice {
     private LocalDate date;
     private double closingPrice;
 
-    // Κατασκευαστής
+    
     public ClosingStockPrice(Stock stock, LocalDate date, double closingPrice) {
         this.stock = stock;
         this.date = date;
         this.closingPrice = closingPrice;
     }
 
-    // Getter για Stock
+    
     public Stock getStock() {
         return stock;
     }

@@ -31,7 +31,7 @@ public class StockQuantity {
     }
 
     public void removeStock(Transaction transaction) {
-        if (transaction.getTransactionType().equalsIgnoreCase("SELL")) {
+        if (transaction.getTransactionType().equals("SELL")) {
             Stock stock = transaction.getStock();
             int quantity = transaction.getQuantity();
 
