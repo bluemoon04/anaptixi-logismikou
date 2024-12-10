@@ -13,7 +13,7 @@ public class StockTransfer {
     }
 
     public void executeTransfer() {
-        if (sender.getWallet().getBalance() >= money) {
+        if (sender.getWallet().getBalance() >= this.money) {
             sender.withdrawMoney(money);
             receiver.addMoney(money);
         } else {
@@ -21,7 +21,7 @@ public class StockTransfer {
         }
     }
     public void executeTransferbroker() {
-        if (receiver.getWallet().getBalance() >= money) {
+        if (receiver.getWallet().getBalance() >= this.money) {
             receiver.withdrawMoney(money);
             sender.addMoney(money);
         } else {

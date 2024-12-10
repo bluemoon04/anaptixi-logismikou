@@ -30,8 +30,8 @@ public class StockQuantity {
         }
     }
 
-    public void removeStock(Transaction transaction) {
-        if (transaction.getTransactionType().equals("SELL")) {
+    public boolean removeStock(Transaction transaction) {
+        if (transaction.getTransactionType().equalsIgnoreCase("SELL")) {
             Stock stock = transaction.getStock();
             int quantity = transaction.getQuantity();
 
@@ -40,18 +40,25 @@ public class StockQuantity {
                 if (currentQuantity > quantity) {
                     stocks.put(stock, currentQuantity - quantity);
                     System.out.println("Removed " + quantity + " shares of " + stock.getName() + ".");
+                    recalculateTotalValue();
+                    return  true;
                 } else if (currentQuantity == quantity) {
                     stocks.remove(stock);
                     System.out.println("Removed all shares of " + stock.getName() + ".");
+                    recalculateTotalValue();
+                    return true;
                 } else {
                     System.out.println("Not enough shares to sell.");
+                    recalculateTotalValue();
+                    return false;
                 }
-                recalculateTotalValue();
             } else {
                 System.out.println("Stock not found in portfolio.");
+                return false;
             }
         } else {
             System.out.println("Transaction type must be 'SELL' to remove stock.");
+            return false;
         }
     }
 

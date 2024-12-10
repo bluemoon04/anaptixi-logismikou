@@ -31,7 +31,12 @@ public class ClosingStockPrice {
 
 
     public void setClosingPrice(double closingPrice) {
-        this.closingPrice = closingPrice;
+        if(closingPrice>=0){
+            this.closingPrice = closingPrice;
+        }else{
+            System.out.println("You can not put negative price");
+        }
+
     }
 
     public String toString() {

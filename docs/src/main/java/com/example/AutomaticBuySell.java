@@ -21,13 +21,16 @@ public class AutomaticBuySell {
     
     public void evaluateAndExecute() {
         double currentPrice = stock.getPrice();
-
-        if (currentPrice <= buyLimit) {
-            executeBuy();
-        } else if (currentPrice >= takeProfit) {
-            executeSell();
-        } else if (currentPrice <= stopLoss) {
-            executeSell();
+        if (Investor.getStockQuantity().getStocks().containsKey(stock)){
+            if (currentPrice >= takeProfit) {
+                executeSell();
+            } else if (currentPrice <= stopLoss) {
+                executeSell();
+            }
+        }else{
+            if (currentPrice <= buyLimit) {
+                executeBuy();
+            }
         }
     }
 
