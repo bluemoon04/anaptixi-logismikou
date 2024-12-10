@@ -11,7 +11,10 @@ public class Transaction {
             this.quantity = quantity;
         }
         else{
-        System.out.println("Invalid transaction type. Must be 'BUY' or 'SELL'.");
+            System.out.println("Invalid transaction type. Must be 'BUY' or 'SELL'.");
+            this.transactionType = transactionType;
+            this.stock = stock;
+            this.quantity = quantity;
         }
     }
 
