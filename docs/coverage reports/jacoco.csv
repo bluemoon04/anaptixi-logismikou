@@ -1,0 +1,12 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Template,com.example,GeneralAccount,59,74,2,4,15,21,11,6,9,5
+Template,com.example,Wallet,0,64,0,6,0,18,0,9,0,6
+Template,com.example,ClosingStockPrice,33,29,1,1,4,11,3,5,2,5
+Template,com.example,AutomaticBuySell,80,86,2,6,19,23,15,6,13,4
+Template,com.example,BrokerTransaction,20,43,2,4,3,14,4,8,2,7
+Template,com.example,Transaction,25,67,2,8,3,21,4,9,2,6
+Template,com.example,Broker,35,166,4,6,8,34,9,10,5,9
+Template,com.example,Stock,15,42,0,0,1,12,1,5,1,5
+Template,com.example,StockQuantity,17,195,3,11,7,39,3,10,0,6
+Template,com.example,StockTransfer,34,65,0,4,7,18,5,7,5,5
+Template,com.example,investor,22,126,5,5,7,23,6,7,2,6

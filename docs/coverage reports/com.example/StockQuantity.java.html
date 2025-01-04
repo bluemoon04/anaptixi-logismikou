@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>StockQuantity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Template</a> &gt; <a href="index.source.html" class="el_package">com.example</a> &gt; <span class="el_source">StockQuantity.java</span></div><h1>StockQuantity.java</h1><pre class="source lang-java linenums">package com.example;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class StockQuantity {
+<span class="fc" id="L7">    private Map&lt;Stock, Integer&gt; stocks = new HashMap&lt;&gt;();</span>
+    private double totalValue;
+
+<span class="fc" id="L10">    StockQuantity(){</span>
+<span class="fc" id="L11">        this.totalValue = 0.0;</span>
+<span class="fc" id="L12">        this.stocks = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L13">    }</span>
+
+    public void addStock(Transaction transaction) {
+<span class="fc bfc" id="L16" title="All 2 branches covered.">        if (transaction.getTransactionType().equals(&quot;BUY&quot;)) {</span>
+<span class="fc" id="L17">            Stock stock = transaction.getStock();</span>
+<span class="fc" id="L18">            int quantity = transaction.getQuantity();</span>
+            int quantityy;
+<span class="fc bfc" id="L20" title="All 2 branches covered.">            if (stocks.containsKey(stock)) {</span>
+<span class="fc" id="L21">                quantityy = stocks.get(stock);</span>
+            } else {
+<span class="fc" id="L23">                quantityy = 0;</span>
+            }
+<span class="fc" id="L25">            stocks.put(stock, quantityy + quantity);</span>
+<span class="fc" id="L26">            recalculateTotalValue();</span>
+<span class="fc" id="L27">            System.out.println(&quot;Added &quot; + quantity + &quot; shares of &quot; + stock.getName() + &quot;.&quot;);</span>
+<span class="fc" id="L28">        } else {</span>
+<span class="fc" id="L29">            System.out.println(&quot;Transaction type must be 'BUY' to add stock.&quot;);</span>
+        }
+<span class="fc" id="L31">    }</span>
+
+    public boolean removeStock(Transaction transaction) {
+<span class="pc bpc" id="L34" title="1 of 2 branches missed.">        if (transaction.getTransactionType().equalsIgnoreCase(&quot;SELL&quot;)) {</span>
+<span class="fc" id="L35">            Stock stock = transaction.getStock();</span>
+<span class="fc" id="L36">            int quantity = transaction.getQuantity();</span>
+
+<span class="pc bpc" id="L38" title="1 of 2 branches missed.">            if (stocks.containsKey(stock)) {</span>
+<span class="fc" id="L39">                int currentQuantity = stocks.get(stock);</span>
+<span class="fc bfc" id="L40" title="All 2 branches covered.">                if (currentQuantity &gt; quantity) {</span>
+<span class="fc" id="L41">                    stocks.put(stock, currentQuantity - quantity);</span>
+<span class="fc" id="L42">                    System.out.println(&quot;Removed &quot; + quantity + &quot; shares of &quot; + stock.getName() + &quot;.&quot;);</span>
+<span class="fc" id="L43">                    recalculateTotalValue();</span>
+<span class="fc" id="L44">                    return  true;</span>
+<span class="pc bpc" id="L45" title="1 of 2 branches missed.">                } else if (currentQuantity == quantity) {</span>
+<span class="fc" id="L46">                    stocks.remove(stock);</span>
+<span class="fc" id="L47">                    System.out.println(&quot;Removed all shares of &quot; + stock.getName() + &quot;.&quot;);</span>
+<span class="fc" id="L48">                    recalculateTotalValue();</span>
+<span class="fc" id="L49">                    return true;</span>
+                } else {
+<span class="nc" id="L51">                    System.out.println(&quot;Not enough shares to sell.&quot;);</span>
+<span class="nc" id="L52">                    recalculateTotalValue();</span>
+<span class="nc" id="L53">                    return false;</span>
+                }
+            } else {
+<span class="nc" id="L56">                System.out.println(&quot;Stock not found in portfolio.&quot;);</span>
+<span class="nc" id="L57">                return false;</span>
+            }
+        } else {
+<span class="nc" id="L60">            System.out.println(&quot;Transaction type must be 'SELL' to remove stock.&quot;);</span>
+<span class="nc" id="L61">            return false;</span>
+        }
+    }
+
+    private void recalculateTotalValue() {
+<span class="fc" id="L66">        totalValue = 0;</span>
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        for (Map.Entry&lt;Stock, Integer&gt; entry : stocks.entrySet()) {</span>
+<span class="fc" id="L68">            totalValue += entry.getKey().getPrice() * entry.getValue();</span>
+<span class="fc" id="L69">        }</span>
+<span class="fc" id="L70">    }</span>
+
+    public double getTotalValue() {
+<span class="fc" id="L73">        return totalValue;</span>
+    }
+
+    public Map&lt;Stock, Integer&gt; getStocks() {
+<span class="fc" id="L77">        return stocks;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span></div></body></html>
