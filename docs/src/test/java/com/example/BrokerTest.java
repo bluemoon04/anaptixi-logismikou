@@ -1,7 +1,6 @@
 package com.example;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Assertions;
-
+import org.junit.Assert;
+import org.junit.Test;
 
 public class BrokerTest {
     @Test
@@ -9,7 +8,7 @@ public class BrokerTest {
         Broker broker = new Broker("Olympia","4444","Broker",6,"olympiakopanou@gmail.com",0.5,1000);
         investor client = new investor("Alex","45geiasas54","Investor",7,"alexvas@gmail.com");
         broker.addInvestor(client);
-        Assertions.assertTrue(broker.getManagedClients().contains(client));
+        Assert.assertTrue(broker.getManagedClients().contains(client));
     }
     @Test
     public void MoneyTransferTest(){
@@ -22,17 +21,17 @@ public class BrokerTest {
 
         double expectedBrokerBalance = 6000.0 - (4000.0 - (4000.0 * 0.5));
         double expectedInvestorBalance = 100000 + (4000.0-(4000.0 * 0.5)) ;
-        Assertions.assertEquals(expectedBrokerBalance, broker.getWallet().getBalance());
-        Assertions.assertEquals(expectedInvestorBalance, client.getWallet().getBalance());
+        Assert.assertEquals(expectedBrokerBalance, broker.getWallet().getBalance(), 0.001);
+        Assert.assertEquals(expectedInvestorBalance, client.getWallet().getBalance(),0.001);
 
     }
     @Test
     public void BrokerwalletTest(){
         Broker broker = new Broker("Olympia","4444","Broker",6,"olympiakopanou@gmail.com",0.5,1000);
         broker.addMoney(6000);
-        Assertions.assertEquals(6000, broker.getWallet().getBalance());
+        Assert.assertEquals(6000, broker.getWallet().getBalance(), 0.001);
         broker.withdrawMoney(4000);
-        Assertions.assertEquals(2000, broker.getWallet().getBalance());
+        Assert.assertEquals(2000, broker.getWallet().getBalance(),0.001);
 
     }
     @Test
@@ -44,8 +43,8 @@ public class BrokerTest {
         StockTransfer transfer = new StockTransfer(client,broker,8000);
         broker.processMoneyTransfer(transfer);
 
-        Assertions.assertEquals(6000, broker.getWallet().getBalance());
-        Assertions.assertEquals(100000, client.getWallet().getBalance());
+        Assert.assertEquals(6000, broker.getWallet().getBalance(), 0.001);
+        Assert.assertEquals(100000, client.getWallet().getBalance(),0.001);
 
     }
     @Test
@@ -56,16 +55,16 @@ public class BrokerTest {
         Transaction transaction = new Transaction("BUY", stock, 10);
         john.executeTransaction(transaction);
 
-        Assertions.assertEquals(10, john.getStockQuantity().getStocks().get(stock).intValue());
+        Assert.assertEquals(10, john.getStockQuantity().getStocks().get(stock).intValue());
 
         Transaction transaction1 = new Transaction("SELL", stock, 9);
 
         john.executeTransaction(transaction1);
-        Assertions.assertEquals(1, john.getStockQuantity().getStocks().get(stock).intValue());
+        Assert.assertEquals(1, john.getStockQuantity().getStocks().get(stock).intValue());
 
         Transaction transaction2 = new Transaction("SELL", stock, 1);
         john.executeTransaction(transaction2);
-        Assertions.assertNull(john.getStockQuantity().getStocks().get(stock), "The method should return null.");
+        Assert.assertNull(john.getStockQuantity().getStocks().get(stock));
 
     }
 
@@ -77,7 +76,7 @@ public class BrokerTest {
         Transaction transaction = new Transaction("BUY", stock, 10);
         john.executeTransaction(transaction);
 
-        Assertions.assertEquals(10, john.getStockQuantity().getStocks().get(stock).intValue());
+        Assert.assertEquals(10, john.getStockQuantity().getStocks().get(stock).intValue());
     }
 
 }

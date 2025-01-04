@@ -1,7 +1,7 @@
 package com.example;
 
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Assertions;
+import org.junit.Assert;
+import org.junit.Test;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -10,9 +10,9 @@ public class TransactionTest {
     public void validTransactionCreation() {
         Stock stock = new Stock("DOT", 6.78);
         Transaction transaction = new Transaction("BUY", stock, 3);
-        Assertions.assertEquals("BUY", transaction.getTransactionType());
-        Assertions.assertEquals(stock, transaction.getStock());
-        Assertions.assertEquals(3, transaction.getQuantity());
+        Assert.assertEquals("BUY", transaction.getTransactionType());
+        Assert.assertEquals(stock, transaction.getStock());
+        Assert.assertEquals(3, transaction.getQuantity());
     }
 
     @Test
@@ -24,7 +24,7 @@ public class TransactionTest {
         System.setOut(new PrintStream(outContent));
 
         transaction.setQuantity(-2);
-        Assertions.assertTrue(outContent.toString().contains("Quantity cannot be negative."));
+        Assert.assertTrue(outContent.toString().contains("Quantity cannot be negative."));
 
         System.setOut(System.out); // Επαναφορά της εξόδου στην κονσόλα
     }
@@ -34,7 +34,7 @@ public class TransactionTest {
         Stock stock = new Stock("DOT", 6.78);
         Transaction transaction = new Transaction("BUY", stock, 3);
         transaction.setTransactionType("SELL");
-        Assertions.assertEquals("SELL",transaction.getTransactionType());
+        Assert.assertEquals("SELL",transaction.getTransactionType());
     }
 
 }

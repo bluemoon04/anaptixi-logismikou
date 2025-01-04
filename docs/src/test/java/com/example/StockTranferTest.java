@@ -1,6 +1,6 @@
 package com.example;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Assertions;
+import org.junit.Assert;
+import org.junit.Test;
 
 public class StockTranferTest {
 
@@ -15,8 +15,8 @@ public class StockTranferTest {
 
         transfer.executeTransfer();
 
-        Assertions.assertEquals(100.0, sender.getWallet().getBalance());
-        Assertions.assertEquals(654.0, receiver.getWallet().getBalance());
+        Assert.assertEquals(100.0, sender.getWallet().getBalance(),0.001);
+        Assert.assertEquals(654.0, receiver.getWallet().getBalance(),0.001);
     }
 
     @Test
@@ -30,7 +30,7 @@ public class StockTranferTest {
 
         transfer.executeTransfer();
 
-        Assertions.assertEquals(400.0, sender.getWallet().getBalance());
-        Assertions.assertEquals(354.0, receiver.getWallet().getBalance());
+        Assert.assertEquals(400.0, sender.getWallet().getBalance(),0.001);
+        Assert.assertEquals(354.0, receiver.getWallet().getBalance(),0.001);
     }
 }

@@ -1,6 +1,6 @@
 package com.example;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Assertions;
+import org.junit.Assert;
+import org.junit.Test;
 import  com.example.StockQuantity;
 import  com.example.Stock;
 import  com.example.Transaction;
@@ -11,7 +11,7 @@ public class StockQuantityTest {
         Stock NewStock = new Stock("DOT", 6.78);
         Transaction tras = new Transaction("BUY",NewStock,3);
         NewStockQuantity.addStock(tras);
-        Assertions.assertEquals(6.78 *3,NewStockQuantity.getTotalValue());
+        Assert.assertEquals(6.78 *3,NewStockQuantity.getTotalValue(),0.001);
     }
     @Test
     public void addStock_Stocks_size(){
@@ -19,7 +19,7 @@ public class StockQuantityTest {
         Stock NewStock = new Stock("DOT", 6.78);
         Transaction tras = new Transaction("BUY",NewStock,3);
         NewStockQuantity.addStock(tras);
-        Assertions.assertEquals(1,NewStockQuantity.getStocks().size());
+        Assert.assertEquals(1,NewStockQuantity.getStocks().size());
     }
     @Test
     public void recalculateTotalvalue(){
@@ -27,9 +27,9 @@ public class StockQuantityTest {
         Stock NewStock = new Stock("DOT", 6.78);
         Transaction tras = new Transaction("BUY",NewStock,3);
         NewStockQuantity.addStock(tras);
-        Assertions.assertEquals(6.78 *3,NewStockQuantity.getTotalValue());
+        Assert.assertEquals(6.78 *3,NewStockQuantity.getTotalValue(),0.001);
         NewStockQuantity.addStock(tras);
-        Assertions.assertEquals(6.78 *6,NewStockQuantity.getTotalValue());
+        Assert.assertEquals(6.78 *6,NewStockQuantity.getTotalValue(),0.001);
 
     }
     @Test
@@ -40,8 +40,8 @@ public class StockQuantityTest {
         NewStockQuantity.addStock(tras);
         Transaction tras1 = new Transaction("SELL",NewStock,3);
         boolean flag= NewStockQuantity.removeStock(tras1);
-        Assertions.assertEquals(0,NewStockQuantity.getStocks().size());
-        Assertions.assertEquals(0,NewStockQuantity.getTotalValue());
+        Assert.assertEquals(0,NewStockQuantity.getStocks().size());
+        Assert.assertEquals(0,NewStockQuantity.getTotalValue(),0.001);
     }
     @Test
     public void removequantity(){
@@ -49,11 +49,11 @@ public class StockQuantityTest {
         Stock NewStock = new Stock("DOT", 6.78);
         Transaction tras = new Transaction("BUY",NewStock,6);
         NewStockQuantity.addStock(tras);
-        Assertions.assertEquals(6.78 *6,NewStockQuantity.getTotalValue());
+        Assert.assertEquals(6.78 *6,NewStockQuantity.getTotalValue(),0.001);
         Transaction tras1 = new Transaction("SELL",NewStock,3);
         boolean flag = NewStockQuantity.removeStock(tras1);
-        Assertions.assertEquals(6.78 *3,NewStockQuantity.getTotalValue());
-        Assertions.assertEquals(1,NewStockQuantity.getStocks().size());
+        Assert.assertEquals(6.78 *3,NewStockQuantity.getTotalValue(),0.001);
+        Assert.assertEquals(1,NewStockQuantity.getStocks().size());
 
     }
 }

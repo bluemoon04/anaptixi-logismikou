@@ -1,6 +1,6 @@
 package com.example;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Assertions;
+import org.junit.Assert;
+import org.junit.Test;
 import java.time.LocalDate;
 public class ClosingStockPriceTest {
     @Test
@@ -8,7 +8,7 @@ public class ClosingStockPriceTest {
         Stock stock = new Stock("rty",5.0);
         LocalDate date = LocalDate.of(2024,12,01);
         ClosingStockPrice price = new ClosingStockPrice(stock,date,5.13);
-        Assertions.assertEquals(5.13,price.getClosingPrice());
+        Assert.assertEquals(5.13,price.getClosingPrice(), 0.001);
     }
 
     @Test
@@ -16,9 +16,9 @@ public class ClosingStockPriceTest {
         Stock stock = new Stock("rty",5.0);
         LocalDate date = LocalDate.of(2024,12,01);
         ClosingStockPrice price = new ClosingStockPrice(stock,date,5.13);
-        Assertions.assertEquals(5.13,price.getClosingPrice());
+        Assert.assertEquals(5.13,price.getClosingPrice(), 0.001);
         price.setClosingPrice(-1.23);
-        Assertions.assertEquals(5.13,price.getClosingPrice());
+        Assert.assertEquals(5.13,price.getClosingPrice(), 0.001);
 
     }
     @Test
@@ -26,8 +26,8 @@ public class ClosingStockPriceTest {
         Stock stock = new Stock("rty",5.0);
         LocalDate date = LocalDate.of(2024,12,01);
         ClosingStockPrice price = new ClosingStockPrice(stock,date,5.13);
-        Assertions.assertEquals(date,price.getDate());
-        Assertions.assertEquals(stock,price.getStock());
+        Assert.assertEquals(date,price.getDate());
+        Assert.assertEquals(stock,price.getStock());
 
 
     }

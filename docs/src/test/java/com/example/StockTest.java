@@ -1,6 +1,6 @@
 package com.example;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Assertions;
+import org.junit.Assert;
+import org.junit.Test;
 
 
 public class StockTest {
@@ -8,13 +8,13 @@ public class StockTest {
     public void updatePrice(){
         Stock Stocka = new Stock("DOT", 6.89);
         Stocka.updatePrice(7.01);
-        Assertions.assertEquals(7.01,Stocka. getPrice());
+        Assert.assertEquals(7.01,Stocka. getPrice(), 0.001);
     }
     @Test
     public void updatePrice_listTest(){
         Stock Stocka = new Stock("DOT", 6.89);
-        Assertions.assertEquals(1,Stocka. getLatestPrices().size());
+        Assert.assertEquals(1,Stocka. getLatestPrices().size());
         Stocka.updatePrice(7.01);
-        Assertions.assertEquals(2,Stocka. getLatestPrices().size());
+        Assert.assertEquals(2,Stocka. getLatestPrices().size());
     }
 }
