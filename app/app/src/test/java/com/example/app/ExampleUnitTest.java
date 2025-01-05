@@ -1,4 +1,4 @@
-
+package com.example.app.domain;
 import org.junit.Test;
 
 import static org.junit.Assert.*;
