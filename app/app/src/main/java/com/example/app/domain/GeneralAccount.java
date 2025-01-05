@@ -1,96 +1,76 @@
 package com.example.app.domain;
 
-import java.util.*;
-import java.time.*;
+import android.content.Context;
+
+import com.example.app.data.DatabaseHelper;
 
 public class GeneralAccount {
+
     private String username;
     private String password;
-    private String Type;
+    private String type;
     private int id;
-    private LocalDateTime time;
     private boolean verified;
     private String mail;
 
-    public static Map<String,GeneralAccount> registerlist = new HashMap<>();
+    private static DatabaseHelper dbHelper;
 
-    GeneralAccount(String username, String password, String Type, int id, String mail) {
+    public GeneralAccount(String username, String password, String type, int id, String mail) {
         this.username = username;
         this.password = password;
-        this.Type = Type;
+        this.type = type;
         this.id = id;
         this.mail = mail;
         this.verified = false;
     }
 
-
-
     public String getUsername() {
         return username;
     }
 
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public String getMail() {
-        return mail;
-    }
-
-    public void setMail(String mail) {
-        this.mail = mail;
-    }
-
     public String getPassword() {
-        return this.password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
+        return password;
     }
 
     public String getType() {
-        return Type;
+        return type;
     }
 
     public String getId() {
         return String.valueOf(id);
     }
 
-    public String toString() {
-        return "username:" + username + "\n" + "password:" + password + "\n" + "Type:" + Type + "\n" + "Id:" + id;
+    public String getMail() {
+        return mail;
+    }
+
+    public boolean isVerified() {
+        return verified;
     }
 
     public void verifiedAccount() {
         this.verified = true;
     }
 
+    public static void initializeDatabase(Context context) {
+        if (dbHelper == null) {
+            dbHelper = new DatabaseHelper(context);
+        }
+    }
 
-    public static boolean register(String username,String password,String Tyrpe,int id,String mail){
-        if(registerlist.containsKey(username)){
-            System.out.println("Username already exist");
+    public static boolean register(String username, String password, String type, int id, String mail) {
+        if (dbHelper.getAccount(username) != null) {
+            System.out.println("Username already exists");
             return false;
         }
 
-        GeneralAccount newAccount = new GeneralAccount(username,password,Tyrpe,id,mail);
-        registerlist.put(username,newAccount);
-        System.out.println("Register");
+        GeneralAccount account = new GeneralAccount(username, password, type, id, mail);
+        dbHelper.addAccount(account);
         return true;
-
     }
 
-    public boolean sighin(String username,String password){
-        GeneralAccount account = registerlist.get(username);
-
-        if(account!=null && account.getPassword().equals(password)){
-            System.out.println("Sign in successfull");
-            return true;
-        }
-        else{
-            System.out.println("Invalid username or password");
-            return false;
-        }
-
+    public static boolean signIn(String username, String password) {
+        GeneralAccount account = dbHelper.getAccount(username);
+        return account != null && account.getPassword().equals(password);
     }
-
 }

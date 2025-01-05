@@ -1,5 +1,6 @@
 package com.example.app;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -16,6 +17,9 @@ public class RegisterActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
+
+        // Initialize database
+        GeneralAccount.initializeDatabase(this);
 
         EditText etUsername = findViewById(R.id.etUsername);
         EditText etPassword = findViewById(R.id.etPassword);
@@ -40,12 +44,16 @@ public class RegisterActivity extends AppCompatActivity {
                 // Generate a random ID for the new user
                 int id = (int) (Math.random() * 10000);
 
-                // Call the register method from GeneralAccount
+                // Call the register method from GeneralAccount with database
                 boolean success = GeneralAccount.register(username, password, type, id, email);
 
                 if (success) {
                     Toast.makeText(RegisterActivity.this, "Registration Successful", Toast.LENGTH_SHORT).show();
-                    finish(); // Close the activity
+
+                    // After successful registration, navigate to walletActivity
+                    Intent intent = new Intent(RegisterActivity.this, walletActivity.class);
+                    startActivity(intent); // Start walletActivity
+                    finish(); // Close RegisterActivity
                 } else {
                     Toast.makeText(RegisterActivity.this, "Username already exists", Toast.LENGTH_SHORT).show();
                 }
