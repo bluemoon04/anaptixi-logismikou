@@ -1,4 +1,4 @@
-package com.example.app.domain;
+package com.example.app;
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
