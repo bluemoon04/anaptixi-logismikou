@@ -1,0 +1,11 @@
+com\example\app\domain\StockTest.class
+com\example\app\domain\AutomaticBuySellTest.class
+com\example\app\domain\BrokerTest.class
+com\example\app\domain\StockQuantityTest.class
+com\example\app\domain\BrokerTransactionTest.class
+com\example\app\domain\investorTest.class
+com\example\app\domain\GeneralAccountTest.class
+com\example\app\domain\StockTranferTest.class
+com\example\app\domain\TransactionTest.class
+com\example\app\domain\WalletTest.class
+com\example\app\domain\ClosingStockPriceTest.class
