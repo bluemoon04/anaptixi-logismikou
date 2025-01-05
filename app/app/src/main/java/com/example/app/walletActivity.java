@@ -1,5 +1,6 @@
 package com.example.app;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -26,6 +27,7 @@ public class walletActivity extends AppCompatActivity {
         Button depositButton = findViewById(R.id.depositButton);
         Button withdrawButton = findViewById(R.id.withdrawButton);
         Button showBalanceButton = findViewById(R.id.showBalanceButton);
+        Button logOutButton = findViewById(R.id.logOutButton); // Log Out button
 
         // Handle deposit action
         depositButton.setOnClickListener(new View.OnClickListener() {
@@ -52,6 +54,16 @@ public class walletActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 updateBalance();
+            }
+        });
+
+        // Log out action (return to SignInActivity)
+        logOutButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent signInIntent = new Intent(walletActivity.this, SignInActivity.class);
+                startActivity(signInIntent); // Navigate to SignInActivity
+                finish(); // Close walletActivity
             }
         });
     }
