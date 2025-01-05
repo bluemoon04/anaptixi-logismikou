@@ -21,10 +21,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".RegisterActivity" android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
+            <!-- No need to add intent-filter for this activity if it's not meant to be the main launcher activity -->
         </activity>
 
         <activity android:name=".walletActivity" android:exported="true">
