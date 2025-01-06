@@ -44,9 +44,9 @@ public class SignInActivity extends AppCompatActivity {
                     Toast.makeText(SignInActivity.this, "Sign-in successful", Toast.LENGTH_SHORT).show();
 
                     // Create an intent to navigate to wallet activity
-                    Intent walletIntent = new Intent(SignInActivity.this, walletActivity.class);
-                    walletIntent.putExtra("username", username); // Pass the username to wallet activity
-                    startActivity(walletIntent); // Start the wallet activity
+                    Intent portfolioIntent = new Intent(SignInActivity.this, PortfolioActivity.class);
+                    portfolioIntent.putExtra("username", username);// Pass the username to wallet activity
+                    startActivity(portfolioIntent); // Start the wallet activity
                     finish(); // Close the SignInActivity to prevent navigating back to it
                 } else {
                     Toast.makeText(SignInActivity.this, "Invalid username or password", Toast.LENGTH_SHORT).show();

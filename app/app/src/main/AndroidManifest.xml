@@ -23,6 +23,12 @@
         <activity android:name=".RegisterActivity" android:exported="true">
             <!-- No need to add intent-filter for this activity if it's not meant to be the main launcher activity -->
         </activity>
+        <activity android:name=".PortfolioActivity" android:exported="true">
+            <!-- No need to add intent-filter for this activity if it's not meant to be the main launcher activity -->
+        </activity>
+        <activity android:name=".StockTransferActivity" android:exported="true">
+            <!-- No need to add intent-filter for this activity if it's not meant to be the main launcher activity -->
+        </activity>
 
         <activity android:name=".walletActivity" android:exported="true">
             <!-- No need to add intent-filter for this activity if it's not meant to be the main launcher activity -->

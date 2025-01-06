@@ -7,6 +7,9 @@ import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
+import com.example.app.domain.Transaction;
+import java.util.*;
+
 public class WalletDatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "wallet_db";
@@ -96,4 +99,5 @@ public class WalletDatabaseHelper extends SQLiteOpenHelper {
         cursor.close();
         return balance;
     }
+
 }

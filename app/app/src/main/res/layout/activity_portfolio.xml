@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Display account balance -->
+    <TextView
+        android:id="@+id/balanceTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Balance: $0"
+        android:textSize="18sp"
+        android:paddingBottom="16dp" />
+
+    <!-- Display account transactions -->
+    <TextView
+        android:id="@+id/transactionsTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Transactions: None"
+        android:textSize="16sp"
+        android:paddingBottom="16dp" />
+
+    <!-- Button to go to wallet activity -->
+    <Button
+        android:id="@+id/btnWallet"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Go to Wallet"
+        android:textSize="16sp" />
+</LinearLayout>

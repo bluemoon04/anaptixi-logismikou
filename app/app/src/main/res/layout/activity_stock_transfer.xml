@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Sender's Balance -->
+    <TextView
+        android:id="@+id/senderBalanceTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Sender Balance: $0.00"
+        android:textSize="18sp"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Receiver's Balance -->
+    <TextView
+        android:id="@+id/receiverBalanceTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Receiver Balance: $0.00"
+        android:textSize="18sp"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Transfer Amount Input -->
+    <EditText
+        android:id="@+id/transferAmountEditText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter transfer amount"
+        android:inputType="numberDecimal"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Transfer Button -->
+    <Button
+        android:id="@+id/transferButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Transfer"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Back to Wallet Button -->
+    <Button
+        android:id="@+id/backToWalletButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Back to Wallet"/>
+
+</LinearLayout>

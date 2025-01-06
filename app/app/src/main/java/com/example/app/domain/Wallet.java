@@ -13,6 +13,8 @@ public class Wallet{
     public double getBalance(){
         return this.balance;
     }
+
+
     
     public void deposit(double amount){
         if(amount<=0){

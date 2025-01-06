@@ -13,6 +13,7 @@ public class GeneralAccount {
     private boolean verified;
     private String mail;
 
+    private Wallet wallet;
     private static DatabaseHelper dbHelper;
 
     public GeneralAccount(String username, String password, String type, int id, String mail) {
@@ -22,6 +23,7 @@ public class GeneralAccount {
         this.id = id;
         this.mail = mail;
         this.verified = false;
+        this.wallet = new Wallet();
     }
 
     public String getUsername() {
@@ -58,6 +60,12 @@ public class GeneralAccount {
         }
     }
 
+    public static GeneralAccount getAccount(String username) {
+        return dbHelper.getAccount(username);
+    }
+
+
+
     public static boolean register(String username, String password, String type, int id, String mail) {
         if (dbHelper.getAccount(username) != null) {
             System.out.println("Username already exists");
@@ -67,6 +75,10 @@ public class GeneralAccount {
         GeneralAccount account = new GeneralAccount(username, password, type, id, mail);
         dbHelper.addAccount(account);
         return true;
+    }
+
+    public Wallet getWallet() {
+        return this.wallet;
     }
 
     public static boolean signIn(String username, String password) {
