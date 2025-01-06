@@ -18,11 +18,28 @@
         android:hint="Password"
         android:inputType="textPassword" />
 
-    <EditText
-        android:id="@+id/etType"
+    <Spinner
+        android:id="@+id/spinnerType"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Type" />
+        android:layout_marginBottom="16dp" />
+
+    <!-- Fields for Broker only -->
+    <EditText
+        android:id="@+id/etCommissionRate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Commission Rate (e.g., 0.05)"
+        android:inputType="numberDecimal"
+        android:visibility="gone" />
+
+    <EditText
+        android:id="@+id/etMinimumAmount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Minimum Amount (e.g., 100.0)"
+        android:inputType="numberDecimal"
+        android:visibility="gone" />
 
     <EditText
         android:id="@+id/etEmail"

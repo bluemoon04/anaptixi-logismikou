@@ -1,12 +1,12 @@
 package com.example.app.domain;
 
-public class StockTransfer {
+public class MoneyTransfer {
     private investor sender;
     private Broker receiver;
     private double money;
     private double minimumAmount;
 
-    public StockTransfer(investor sender, Broker receiver, double money) {
+    public MoneyTransfer(investor sender, Broker receiver, double money) {
         this.sender = sender;
         this.receiver = receiver;
         this.money = money;

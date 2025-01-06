@@ -67,13 +67,22 @@ public class GeneralAccount {
 
 
     public static boolean register(String username, String password, String type, int id, String mail) {
-        if (dbHelper.getAccount(username) != null) {
+
+        if (dbHelper.getInvestor(username) != null) {
             System.out.println("Username already exists");
             return false;
         }
-
-        GeneralAccount account = new GeneralAccount(username, password, type, id, mail);
-        dbHelper.addAccount(account);
+        if (dbHelper.getBroker(username) != null) {
+            System.out.println("Username already exists");
+            return false;
+        }
+        if(type == "Investor") {
+            investor account = new investor(username, password, type, id, mail);
+            dbHelper.addInvestor(account);
+        }else {
+            Broker account = new Broker(username, password, type, id, mail,0.1,2);
+            dbHelper.addBroker(account);
+        }
         return true;
     }
 

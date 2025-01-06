@@ -33,7 +33,7 @@ public class investor extends GeneralAccount {
             System.out.println("Invalid transaction type. Must be 'BUY' or 'SELL'.");
         }
     }
-    public void processMoneyTransfer(StockTransfer stockTransfer) {
+    public void processMoneyTransfer(MoneyTransfer stockTransfer) {
         double transactionFee = stockTransfer.getMoney();
         if(stockTransfer.getReceiver().getMinimumAmount()>transactionFee){
             System.out.println("Invalid transaction");

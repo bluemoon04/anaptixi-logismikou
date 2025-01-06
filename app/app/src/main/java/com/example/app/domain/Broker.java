@@ -28,7 +28,7 @@ public class Broker extends GeneralAccount {
         }
     }
 
-    public void processMoneyTransfer(StockTransfer stockTransfer) {
+    public void processMoneyTransfer(MoneyTransfer stockTransfer) {
         double transactionFee = stockTransfer.getMoney()-stockTransfer.getMoney() * commissionRate;
         stockTransfer.setMoney(transactionFee);
         stockTransfer.executeTransferbroker();

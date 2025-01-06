@@ -30,4 +30,10 @@
         android:layout_height="wrap_content"
         android:text="Go to Wallet"
         android:textSize="16sp" />
+    <Button
+        android:id="@+id/btnTransferMoney"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Transfer Money"
+        android:textSize="16sp" />
 </LinearLayout>

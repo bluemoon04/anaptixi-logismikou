@@ -4,23 +4,19 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp">
-
-    <!-- Sender's Balance -->
-    <TextView
-        android:id="@+id/senderBalanceTextView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Sender Balance: $0.00"
-        android:textSize="18sp"
-        android:layout_marginBottom="16dp"/>
-
     <!-- Receiver's Balance -->
     <TextView
         android:id="@+id/receiverBalanceTextView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Receiver Balance: $0.00"
+        android:text="Balance: $0.00"
         android:textSize="18sp"
+        android:layout_marginBottom="16dp"/>
+    <!-- Broker Spinner -->
+    <Spinner
+        android:id="@+id/brokerSpinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"/>
 
     <!-- Transfer Amount Input -->
@@ -31,6 +27,7 @@
         android:hint="Enter transfer amount"
         android:inputType="numberDecimal"
         android:layout_marginBottom="16dp"/>
+
 
     <!-- Transfer Button -->
     <Button

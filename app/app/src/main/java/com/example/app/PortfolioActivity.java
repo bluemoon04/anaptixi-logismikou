@@ -19,6 +19,7 @@ public class PortfolioActivity extends AppCompatActivity {
     private TextView balanceTextView;
     private TextView transactionsTextView;
     private Button btnWallet;
+    private Button btnTransferMoney;
     private String username;
     private WalletDatabaseHelper walletDatabaseHelper;
 
@@ -33,6 +34,7 @@ public class PortfolioActivity extends AppCompatActivity {
         balanceTextView = findViewById(R.id.balanceTextView);
         transactionsTextView = findViewById(R.id.transactionsTextView);
         btnWallet = findViewById(R.id.btnWallet);
+        btnTransferMoney = findViewById(R.id.btnTransferMoney);
 
         walletDatabaseHelper = new WalletDatabaseHelper(this);
 
@@ -46,6 +48,14 @@ public class PortfolioActivity extends AppCompatActivity {
                 Intent walletIntent = new Intent(PortfolioActivity.this, walletActivity.class);
                 walletIntent.putExtra("username", username); // Pass the username to wallet activity
                 startActivity(walletIntent); // Start the wallet activity
+            }
+        });
+        btnTransferMoney.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent TransferMoneyIntent = new Intent(PortfolioActivity.this, MoneyTransferActivity.class);
+                TransferMoneyIntent.putExtra("username", username); // Pass the username to wallet activity
+                startActivity(TransferMoneyIntent); // Start the wallet activity
             }
         });
     }
