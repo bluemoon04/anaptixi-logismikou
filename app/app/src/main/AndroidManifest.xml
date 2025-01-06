@@ -12,6 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.App"
         tools:targetApi="31">
+
         <activity
             android:name=".SignInActivity"
             android:exported="true">
@@ -20,19 +21,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".RegisterActivity" android:exported="true">
-            <!-- No need to add intent-filter for this activity if it's not meant to be the main launcher activity -->
-        </activity>
-        <activity android:name=".PortfolioActivity" android:exported="true">
-            <!-- No need to add intent-filter for this activity if it's not meant to be the main launcher activity -->
-        </activity>
-        <activity android:name=".MoneyTransferActivity" android:exported="true">
-            <!-- No need to add intent-filter for this activity if it's not meant to be the main launcher activity -->
-        </activity>
 
-        <activity android:name=".walletActivity" android:exported="true">
-            <!-- No need to add intent-filter for this activity if it's not meant to be the main launcher activity -->
-        </activity>
+        <activity android:name=".RegisterActivity" android:exported="true" />
+        <activity android:name=".PortfolioActivity" android:exported="true" />
+        <activity android:name=".MoneyTransferActivity" android:exported="true" />
+        <activity android:name=".walletActivity" android:exported="true" />
+
+        <!-- Stock List Activity -->
+        <activity android:name=".StockListActivity" android:exported="true" />
+
     </application>
-
 </manifest>

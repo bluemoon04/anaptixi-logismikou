@@ -6,7 +6,7 @@ public class Stock {
     private double currentprice;
     private List<Double> latestsprices;
 
-    Stock(String name, double currentprice) {
+    public Stock(String name, double currentprice) {
         this.name = name;
         this.currentprice = currentprice;
         this.latestsprices = new ArrayList<>();

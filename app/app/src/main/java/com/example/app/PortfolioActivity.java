@@ -35,12 +35,20 @@ public class PortfolioActivity extends AppCompatActivity {
         transactionsTextView = findViewById(R.id.transactionsTextView);
         btnWallet = findViewById(R.id.btnWallet);
         btnTransferMoney = findViewById(R.id.btnTransferMoney);
-
+        Button btnTrade = findViewById(R.id.btnTrade);
         walletDatabaseHelper = new WalletDatabaseHelper(this);
 
         // Display user's balance and transactions
         displayAccountDetails(username);
 
+        btnTrade.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Launch the StockListActivity
+                Intent stockListIntent = new Intent(PortfolioActivity.this, StockListActivity.class);
+                startActivity(stockListIntent);
+            }
+        });
         // Go to wallet activity
         btnWallet.setOnClickListener(new View.OnClickListener() {
             @Override
