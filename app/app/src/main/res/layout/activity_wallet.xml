@@ -1,40 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="16dp"
+    android:background="#121212">
 
-    <EditText
-        android:id="@+id/amountEditText"
+    <!-- Input Field for Amount -->
+    <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
         android:hint="Enter amount"
-        android:inputType="numberDecimal" />
+        app:boxBackgroundColor="#1E1E1E"
+        app:boxStrokeColor="#03DAC5"
+        app:hintTextColor="#BBBBBB">
 
-    <Button
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/amountEditText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            app:hintTextColor="#BBBBBB"
+            android:inputType="numberDecimal" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Deposit Button -->
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/depositButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Deposit" />
+        android:layout_marginBottom="12dp"
+        android:text="Deposit"
+        android:backgroundTint="#03DAC5"
+        android:textColor="#FFFFFF" />
 
-    <Button
+    <!-- Withdraw Button -->
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/withdrawButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Withdraw" />
+        android:layout_marginBottom="12dp"
+        android:text="Withdraw"
+        android:backgroundTint="#BB86FC"
+        android:textColor="#FFFFFF" />
 
-    <Button
+    <!-- Show Balance Button -->
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/showBalanceButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Show Balance" />
+        android:layout_marginBottom="16dp"
+        android:text="Show Balance"
+        android:backgroundTint="#FF5722"
+        android:textColor="#FFFFFF" />
 
+    <!-- Balance Display -->
     <TextView
         android:id="@+id/balanceTextView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Balance: $0.0"
         android:textSize="18sp"
-        android:paddingTop="16dp"/>
+        android:textColor="#FFFFFF"
+        android:fontFamily="sans-serif-medium"
+        android:paddingTop="16dp"
+        android:gravity="center" />
 </LinearLayout>
