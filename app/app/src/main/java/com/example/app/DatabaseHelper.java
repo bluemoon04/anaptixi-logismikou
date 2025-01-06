@@ -1,11 +1,10 @@
-package com.example.app.data;
+package com.example.app;
 
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
-
 import com.example.app.domain.GeneralAccount;
 
 public class DatabaseHelper extends SQLiteOpenHelper {

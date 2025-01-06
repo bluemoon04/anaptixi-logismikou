@@ -2,7 +2,7 @@ package com.example.app.domain;
 
 import android.content.Context;
 
-import com.example.app.data.DatabaseHelper;
+import com.example.app.DatabaseHelper;
 
 public class GeneralAccount {
 

@@ -6,7 +6,6 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.app.domain.GeneralAccount;
@@ -25,7 +24,6 @@ public class SignInActivity extends AppCompatActivity {
         EditText etPassword = findViewById(R.id.etPassword);
         Button btnSignIn = findViewById(R.id.btnSignIn);
         Button btnRegister = findViewById(R.id.btnRegister);
-        Button btnWallet = findViewById(R.id.btnWallet);
 
         // Sign-in button functionality
         btnSignIn.setOnClickListener(new View.OnClickListener() {
@@ -44,9 +42,12 @@ public class SignInActivity extends AppCompatActivity {
                 boolean isAuthenticated = GeneralAccount.signIn(username, password);
                 if (isAuthenticated) {
                     Toast.makeText(SignInActivity.this, "Sign-in successful", Toast.LENGTH_SHORT).show();
-                    // Redirect to WalletActivity
+
+                    // Create an intent to navigate to wallet activity
                     Intent walletIntent = new Intent(SignInActivity.this, walletActivity.class);
-                    startActivity(walletIntent);
+                    walletIntent.putExtra("username", username); // Pass the username to wallet activity
+                    startActivity(walletIntent); // Start the wallet activity
+                    finish(); // Close the SignInActivity to prevent navigating back to it
                 } else {
                     Toast.makeText(SignInActivity.this, "Invalid username or password", Toast.LENGTH_SHORT).show();
                 }
@@ -59,15 +60,6 @@ public class SignInActivity extends AppCompatActivity {
             public void onClick(View v) {
                 Intent registerIntent = new Intent(SignInActivity.this, RegisterActivity.class);
                 startActivity(registerIntent);
-            }
-        });
-
-        // Redirect to WalletActivity
-        btnWallet.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent walletIntent = new Intent(SignInActivity.this, walletActivity.class);
-                startActivity(walletIntent);
             }
         });
     }

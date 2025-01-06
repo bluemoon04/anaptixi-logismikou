@@ -1,40 +1,42 @@
 package com.example.app;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-import com.example.app.domain.Wallet;
 
 public class walletActivity extends AppCompatActivity {
 
-    private Wallet wallet;
     private EditText amountEditText;
     private TextView balanceTextView;
+    private WalletDatabaseHelper walletDatabaseHelper;
+    private String username; // Store the current user's username
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_wallet);
 
-        wallet = new Wallet();  // Initialize the wallet
+        walletDatabaseHelper = new WalletDatabaseHelper(this);
         amountEditText = findViewById(R.id.amountEditText);
         balanceTextView = findViewById(R.id.balanceTextView);
+
+        // Get the username from the intent
+        username = getIntent().getStringExtra("username");
 
         Button depositButton = findViewById(R.id.depositButton);
         Button withdrawButton = findViewById(R.id.withdrawButton);
         Button showBalanceButton = findViewById(R.id.showBalanceButton);
-        Button logOutButton = findViewById(R.id.logOutButton); // Log Out button
 
         // Handle deposit action
         depositButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 double amount = Double.parseDouble(amountEditText.getText().toString());
-                wallet.deposit(amount);
+                walletDatabaseHelper.deposit(username, amount);
                 updateBalance();
             }
         });
@@ -44,7 +46,7 @@ public class walletActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 double amount = Double.parseDouble(amountEditText.getText().toString());
-                wallet.withdraw(amount);
+                walletDatabaseHelper.withdraw(username, amount);
                 updateBalance();
             }
         });
@@ -57,18 +59,12 @@ public class walletActivity extends AppCompatActivity {
             }
         });
 
-        // Log out action (return to SignInActivity)
-        logOutButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent signInIntent = new Intent(walletActivity.this, SignInActivity.class);
-                startActivity(signInIntent); // Navigate to SignInActivity
-                finish(); // Close walletActivity
-            }
-        });
+        // Initially update balance
+        updateBalance();
     }
 
     private void updateBalance() {
-        balanceTextView.setText("Balance: $" + wallet.getBalance());
+        double balance = walletDatabaseHelper.getBalance(username);
+        balanceTextView.setText("Balance: $" + balance);
     }
 }

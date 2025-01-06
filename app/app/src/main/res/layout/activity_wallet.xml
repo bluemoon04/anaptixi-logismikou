@@ -37,12 +37,4 @@
         android:text="Balance: $0.0"
         android:textSize="18sp"
         android:paddingTop="16dp"/>
-
-    <!-- Log Out Button -->
-    <Button
-        android:id="@+id/logOutButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Log Out"
-        android:layout_marginTop="20dp"/>
 </LinearLayout>
