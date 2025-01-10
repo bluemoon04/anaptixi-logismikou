@@ -7,7 +7,7 @@ public class StockQuantity {
     private Map<Stock, Integer> stocks = new HashMap<>();
     private double totalValue;
 
-    StockQuantity(){
+   public  StockQuantity(){
         this.totalValue = 0.0;
         this.stocks = new HashMap<>();
     }

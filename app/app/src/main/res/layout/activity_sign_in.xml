@@ -71,14 +71,4 @@
         android:padding="12dp" />
 
     <!-- Wallet Button -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnWallet"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Go to Wallet"
-        android:layout_marginTop="12dp"
-        android:backgroundTint="#FF5722"
-        android:textColor="#FFFFFF"
-        app:cornerRadius="12dp"
-        android:padding="12dp" />
 </LinearLayout>
