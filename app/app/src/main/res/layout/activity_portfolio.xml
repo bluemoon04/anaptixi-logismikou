@@ -118,5 +118,17 @@
         android:padding="12dp"
         android:elevation="6dp"
         android:layout_marginTop="16dp" />
+    <Button
+        android:id="@+id/btnAutomaticTrading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="AutomaticTrading"
+        android:textSize="18sp"
+        android:background="@android:color/holo_blue_dark"
+        android:textColor="@android:color/white"
+        android:fontFamily="sans-serif-medium"
+        android:padding="12dp"
+        android:elevation="6dp"
+        android:layout_marginTop="16dp" />
 
 </LinearLayout>

@@ -11,7 +11,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.app.domain.GeneralAccount;
 import com.example.app.domain.Transaction;
 import com.example.app.domain.Wallet;
+import com.example.app.domain.investor;
 
+import java.io.Serializable;
 import java.util.List;
 
 public class PortfolioActivity extends AppCompatActivity {
@@ -20,7 +22,8 @@ public class PortfolioActivity extends AppCompatActivity {
     private TextView transactionsTextView;
     private Button btnWallet;
     private Button btnTransferMoney;
-
+    private Button  btnAutomaticTrading;
+    private investor currentInvestor;
     private String username;
     private WalletDatabaseHelper walletDatabaseHelper;
 
@@ -39,10 +42,16 @@ public class PortfolioActivity extends AppCompatActivity {
         Button btnTrade = findViewById(R.id.btnTrade);
         Button btnStockQuantity = findViewById(R.id.btnStockQuantity);
         Button btnlogout = findViewById(R.id.btnlogout);
+        Button btnAutomaticTrading = findViewById(R.id.btnAutomaticTrading);
         walletDatabaseHelper = new WalletDatabaseHelper(this);
 
         // Display user's balance and transactions
         displayAccountDetails(username);
+        String username = getIntent().getStringExtra("username");
+        currentInvestor = (investor) GeneralAccount.getAccount(username);
+
+
+
 
         btnTrade.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -50,6 +59,19 @@ public class PortfolioActivity extends AppCompatActivity {
                 // Launch the StockListActivity
                 Intent stockListIntent = new Intent(PortfolioActivity.this, StockListActivity.class);
                 startActivity(stockListIntent);
+            }
+        });
+
+        btnAutomaticTrading.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (currentInvestor == null) {
+                    Toast.makeText(PortfolioActivity.this, "Investor data is missing.", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                Intent Automatic_Buy_Sell_intent = new Intent(PortfolioActivity.this, Automatic_Buy_Sell_Activity.class);
+                Automatic_Buy_Sell_intent.putExtra("username", username); // Pass the investor object
+                startActivity(Automatic_Buy_Sell_intent);
             }
         });
 
@@ -87,7 +109,13 @@ public class PortfolioActivity extends AppCompatActivity {
                 Intent stockListIntent = new Intent(PortfolioActivity.this, SignInActivity.class);
                 startActivity(stockListIntent);
             }
-        });
+        }
+
+
+        );
+
+
+
     }
 
     private void displayAccountDetails(String username) {

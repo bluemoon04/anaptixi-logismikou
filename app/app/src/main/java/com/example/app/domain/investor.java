@@ -1,6 +1,10 @@
 package com.example.app.domain;
 
-public class investor extends GeneralAccount {
+import java.io.Serializable;
+
+public class investor extends GeneralAccount implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private Wallet wallet;
     private StockQuantity StockQuantity;
 
