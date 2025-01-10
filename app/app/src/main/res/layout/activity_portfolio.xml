@@ -77,11 +77,40 @@
         android:elevation="6dp"
         android:layout_marginTop="16dp" />
 
+    <!-- Button to Trade -->
     <Button
         android:id="@+id/btnTrade"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Trade"
+        android:textSize="18sp"
+        android:background="@android:color/holo_blue_dark"
+        android:textColor="@android:color/white"
+        android:fontFamily="sans-serif-medium"
+        android:padding="12dp"
+        android:elevation="6dp"
+        android:layout_marginTop="16dp" />
+
+    <!-- New Button for Stock Quantity -->
+    <Button
+        android:id="@+id/btnStockQuantity"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Stock Quantity"
+        android:textSize="18sp"
+        android:background="@android:color/holo_purple"
+        android:textColor="@android:color/white"
+        android:fontFamily="sans-serif-medium"
+        android:padding="12dp"
+        android:elevation="6dp"
+        android:layout_marginTop="16dp" />
+
+    <!-- Button to Log out -->
+    <Button
+        android:id="@+id/btnlogout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Log out"
         android:textSize="18sp"
         android:background="@android:color/holo_blue_dark"
         android:textColor="@android:color/white"

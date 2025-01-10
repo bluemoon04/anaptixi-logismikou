@@ -27,8 +27,11 @@
         <activity android:name=".MoneyTransferActivity" android:exported="true" />
         <activity android:name=".walletActivity" android:exported="true" />
 
+
         <!-- Stock List Activity -->
         <activity android:name=".StockListActivity" android:exported="true" />
+        <activity android:name=".StockQuantityActivity" android:exported="true" />
+
 
     </application>
 </manifest>

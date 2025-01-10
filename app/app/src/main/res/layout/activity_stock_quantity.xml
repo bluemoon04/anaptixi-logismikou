@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <!-- Επικεφαλίδα -->
+    <TextView
+        android:id="@+id/headingTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Stock Quantity"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_gravity="center_horizontal"
+        android:paddingBottom="16dp" />
+
+    <!-- Κουμπί Προβολής Μετοχών -->
+    <Button
+        android:id="@+id/btn_display_stocks"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Display Stocks" />
+
+    <!-- Κουμπί Προσθήκης Μετοχών -->
+    <Button
+        android:id="@+id/btn_add_stock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Add Stock" />
+
+    <!-- Κουμπί Αφαίρεσης Μετοχών -->
+    <Button
+        android:id="@+id/btn_remove_stock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Remove Stock" />
+
+    <!-- Κουμπί Προβολής Συνολικής Αξίας -->
+    <Button
+        android:id="@+id/btn_display_total_value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Display Total Value" />
+
+    <!-- Περιοχή Κειμένου για Αποτελέσματα -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="16dp">
+        <TextView
+            android:id="@+id/tv_results"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Results will be displayed here..."
+            android:textSize="16sp" />
+    </ScrollView>
+
+</LinearLayout>

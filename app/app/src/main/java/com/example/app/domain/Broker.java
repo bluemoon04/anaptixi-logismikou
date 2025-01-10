@@ -1,57 +1,50 @@
 package com.example.app.domain;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Broker extends GeneralAccount {
     private Wallet wallet;
     private double commissionRate;
     private double minimumAmount;
     private List<investor> managedClients;
-    private StockQuantity StockQuantity;
+    private Map<investor, Double> investments; // Χάρτης που συνδέει τους επενδυτές με το ποσό που έχουν επενδύσει
+    private StockQuantity stockQuantity;
 
     public Broker(String username, String password, String type, int id, String mail, double commissionRate, double minimumAmount) {
         super(username, password, type, id, mail);
         this.commissionRate = commissionRate;
         this.minimumAmount = minimumAmount;
         this.managedClients = new ArrayList<>();
-        this.StockQuantity = new StockQuantity();
+        this.investments = new HashMap<>();
+        this.stockQuantity = new StockQuantity();
         this.wallet = new Wallet();
     }
 
-    public StockQuantity getStockQuantity() {
-        return StockQuantity;
-    }
-    public void addInvestor(investor investor) {
+    public void addinvestor(investor investor) {
         if (!managedClients.contains(investor)) {
             managedClients.add(investor);
+            investments.put(investor, 0.0); // Αρχικοποίηση του ποσού επένδυσης για τον νέο επενδυτή
         }
     }
 
-    public void processMoneyTransfer(MoneyTransfer stockTransfer) {
-        double transactionFee = stockTransfer.getMoney()-stockTransfer.getMoney() * commissionRate;
-        stockTransfer.setMoney(transactionFee);
-        stockTransfer.executeTransferbroker();
-    }
-
-    public void executeTransaction(Transaction transaction) {
-        String type = transaction.getTransactionType();
-        Stock stock = transaction.getStock();
-        int quantity = transaction.getQuantity();
-
-        if (type.equalsIgnoreCase("BUY")) {
-            if (stock.getPrice()*quantity <= wallet.getBalance()){
-                wallet.withdraw(stock.getPrice()*quantity);
-                StockQuantity.addStock(transaction);
-                System.out.println("Bought " + quantity + " shares of " + stock.getName() + ".");}
-        } else if (type.equalsIgnoreCase("SELL")) {
-            if(StockQuantity.removeStock(transaction)) {
-                wallet.deposit(stock.getPrice()*quantity);
-                System.out.println("Sold " + quantity + " shares of " + stock.getName() + ".");}
+    public void addInvestment(investor investor, double amount) {
+        if (investments.containsKey(investor)) {
+            double currentInvestment = investments.get(investor);
+            investments.put(investor, currentInvestment + amount);
+            wallet.deposit(amount);
+            System.out.println("Added investment of " + amount + " for investor " + investor.getUsername() + ".");
         } else {
-            System.out.println("Invalid transaction type. Must be 'BUY' or 'SELL'.");
+            System.out.println("investor not found in managed clients.");
         }
     }
+
+    public StockQuantity getStockQuantity() {
+        return stockQuantity;
+    }
+
     public double getCommissionRate() {
         return commissionRate;
     }
@@ -72,6 +65,10 @@ public class Broker extends GeneralAccount {
         return managedClients;
     }
 
+    public Map<investor, Double> getInvestments() {
+        return investments;
+    }
+
     public void addMoney(double amount) {
         wallet.deposit(amount);
     }
@@ -84,7 +81,7 @@ public class Broker extends GeneralAccount {
         wallet.withdraw(amount);
     }
 
-   
+    @Override
     public String toString() {
         return super.toString() + ", Commission Rate: " + commissionRate + ", Minimum Amount: " + minimumAmount;
     }

@@ -20,6 +20,7 @@ public class PortfolioActivity extends AppCompatActivity {
     private TextView transactionsTextView;
     private Button btnWallet;
     private Button btnTransferMoney;
+
     private String username;
     private WalletDatabaseHelper walletDatabaseHelper;
 
@@ -36,6 +37,8 @@ public class PortfolioActivity extends AppCompatActivity {
         btnWallet = findViewById(R.id.btnWallet);
         btnTransferMoney = findViewById(R.id.btnTransferMoney);
         Button btnTrade = findViewById(R.id.btnTrade);
+        Button btnStockQuantity = findViewById(R.id.btnStockQuantity);
+        Button btnlogout = findViewById(R.id.btnlogout);
         walletDatabaseHelper = new WalletDatabaseHelper(this);
 
         // Display user's balance and transactions
@@ -49,6 +52,7 @@ public class PortfolioActivity extends AppCompatActivity {
                 startActivity(stockListIntent);
             }
         });
+
         // Go to wallet activity
         btnWallet.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -58,12 +62,30 @@ public class PortfolioActivity extends AppCompatActivity {
                 startActivity(walletIntent); // Start the wallet activity
             }
         });
+
         btnTransferMoney.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent TransferMoneyIntent = new Intent(PortfolioActivity.this, MoneyTransferActivity.class);
                 TransferMoneyIntent.putExtra("username", username); // Pass the username to wallet activity
                 startActivity(TransferMoneyIntent); // Start the wallet activity
+            }
+        });
+
+        btnStockQuantity.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent stockQuantityIntent = new Intent(PortfolioActivity.this, StockQuantityActivity.class);
+                startActivity(stockQuantityIntent); // Start the stock quantity activity
+            }
+        });
+
+        btnlogout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Launch the StockListActivity
+                Intent stockListIntent = new Intent(PortfolioActivity.this, SignInActivity.class);
+                startActivity(stockListIntent);
             }
         });
     }
@@ -74,7 +96,6 @@ public class PortfolioActivity extends AppCompatActivity {
 
         Wallet wallet = new Wallet();
         balanceTextView.setText("Balance: $" + balance);
-
 
         GeneralAccount account = GeneralAccount.getAccount(username);
         // Get the transactions from the WalletDatabaseHelper
