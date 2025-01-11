@@ -1,5 +1,6 @@
 package com.example.app;
 
+import android.content.Intent;
 import android.database.Cursor;
 import android.os.Bundle;
 import android.view.View;
@@ -11,6 +12,7 @@ public class StockQuantityActivity extends AppCompatActivity {
 
     private TransactionDatabaseHelper transactionDatabaseHelper;
     private TextView resultsTextView;
+    private Button btnPortofolio;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,34 +26,44 @@ public class StockQuantityActivity extends AppCompatActivity {
         Button addStockButton = findViewById(R.id.btn_add_stock);
         Button removeStockButton = findViewById(R.id.btn_remove_stock);
         Button displayTotalValueButton = findViewById(R.id.btn_display_total_value);
+        btnPortofolio = findViewById(R.id.btn_portofolio);
 
         String username = getIntent().getStringExtra("username");
 
         displayStocksButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                displayStocks(username);  // Παράδειγμα χρήστη
+                displayStocks(username);
             }
         });
 
         addStockButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                addSampleStock(username);  // Παράδειγμα χρήστη
+                addSampleStock(username);
             }
         });
 
         removeStockButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                removeSampleStock(username);  // Παράδειγμα χρήστη
+                removeSampleStock(username);
             }
         });
 
         displayTotalValueButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                displayTotalValue(username);  // Παράδειγμα χρήστη
+                displayTotalValue(username);
+            }
+        });
+
+        btnPortofolio.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(StockQuantityActivity.this, PortfolioActivity.class);
+                intent.putExtra("username", username);
+                startActivity(intent);
             }
         });
     }
@@ -108,7 +120,6 @@ public class StockQuantityActivity extends AppCompatActivity {
     }
 
     private double getStockPrice(String stockName) {
-        // Dummy implementation for stock price retrieval
         switch (stockName) {
             case "AAPL":
                 return 150.0;
