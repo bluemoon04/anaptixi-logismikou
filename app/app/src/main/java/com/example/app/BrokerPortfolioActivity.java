@@ -1,0 +1,110 @@
+package com.example.app;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.app.domain.Broker;
+import com.example.app.domain.GeneralAccount;
+import com.example.app.domain.investor;
+
+import java.util.List;
+
+public class BrokerPortfolioActivity extends AppCompatActivity {
+
+    private TextView balanceTextView;
+    private TextView managedClientsTextView;
+    private TextView investmentsTextView;
+    private Button btnWallet;
+    private Button btnAddClient;
+    private Button btnViewInvestments;
+    private Button btnLogout;
+    private Broker currentBroker;
+
+    private String username;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_broker_portfolio);
+
+        // Get username from Intent
+        username = getIntent().getStringExtra("username");
+
+        // Retrieve broker object
+        currentBroker = (Broker) GeneralAccount.getAccount(username);
+        if (currentBroker == null) {
+            Toast.makeText(this, "Broker not found.", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+
+        // Initialize views
+        balanceTextView = findViewById(R.id.balanceTextView);
+        managedClientsTextView = findViewById(R.id.managedClientsTextView);
+        investmentsTextView = findViewById(R.id.investmentsTextView);
+        btnWallet = findViewById(R.id.btnWallet);
+        btnAddClient = findViewById(R.id.btnAddClient);
+        btnViewInvestments = findViewById(R.id.btnViewInvestments);
+        btnLogout = findViewById(R.id.btnLogout);
+
+        // Display initial data
+        displayBrokerDetails();
+
+        // Go to wallet activity
+        btnWallet.setOnClickListener(v -> {
+            Intent walletIntent = new Intent(BrokerPortfolioActivity.this, walletActivity.class);
+            walletIntent.putExtra("username", username); // Pass username
+            startActivity(walletIntent);
+        });
+
+        // Add a managed client
+        btnAddClient.setOnClickListener(v -> addClient());
+
+        // View investments
+        btnViewInvestments.setOnClickListener(v -> viewInvestments());
+
+        // Logout
+        btnLogout.setOnClickListener(v -> {
+            Intent logoutIntent = new Intent(BrokerPortfolioActivity.this, SignInActivity.class);
+            startActivity(logoutIntent);
+            finish();
+        });
+    }
+
+    private void displayBrokerDetails() {
+        // Display wallet balance
+        double balance = currentBroker.getWallet().getBalance();
+        balanceTextView.setText("Balance: $" + balance);
+
+        // Display managed clients
+        List<investor> managedClients = currentBroker.getManagedClients();
+        StringBuilder clientsInfo = new StringBuilder("Managed Clients:\n");
+        for (investor client : managedClients) {
+            clientsInfo.append("- ").append(client.getUsername()).append("\n");
+        }
+        managedClientsTextView.setText(clientsInfo.toString());
+
+        // Display investments
+        StringBuilder investmentsInfo = new StringBuilder("Investments:\n");
+        currentBroker.getInvestments().forEach((client, amount) -> {
+            investmentsInfo.append("- ").append(client.getUsername())
+                    .append(": $").append(amount).append("\n");
+        });
+        investmentsTextView.setText(investmentsInfo.toString());
+    }
+
+    private void addClient() {
+        // Add functionality to add a managed client
+        Toast.makeText(this, "Feature to add clients not implemented yet.", Toast.LENGTH_SHORT).show();
+    }
+
+    private void viewInvestments() {
+        // Display detailed investments
+        Toast.makeText(this, "Feature to view investments not implemented yet.", Toast.LENGTH_SHORT).show();
+    }
+}

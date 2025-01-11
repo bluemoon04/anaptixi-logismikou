@@ -4,8 +4,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class StockQuantity {
-    private Map<Stock, Integer> stocks = new HashMap<>();
+    private static Map<Stock, Integer> stocks = new HashMap<>();
     private double totalValue;
+
 
    public  StockQuantity(){
         this.totalValue = 0.0;
@@ -73,7 +74,7 @@ public class StockQuantity {
         return totalValue;
     }
 
-    public Map<Stock, Integer> getStocks() {
+    public static Map<Stock, Integer> getStocks() {
         return stocks;
     }
 }

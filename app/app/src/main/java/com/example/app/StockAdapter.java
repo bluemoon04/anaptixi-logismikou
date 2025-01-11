@@ -17,6 +17,10 @@ public class StockAdapter extends RecyclerView.Adapter<StockAdapter.StockViewHol
     private final List<Stock> stocks;
     private final OnStockClickListener listener;
 
+    public List<Stock> getStocks() {
+        return this.stocks;
+    }
+
     public interface OnStockClickListener {
         void onStockClick(Stock stock);
     }
@@ -39,6 +43,7 @@ public class StockAdapter extends RecyclerView.Adapter<StockAdapter.StockViewHol
         Stock stock = stocks.get(position);
         holder.bind(stock, listener);
     }
+
 
     @Override
     public int getItemCount() {

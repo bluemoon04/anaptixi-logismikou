@@ -46,7 +46,7 @@ public class Automatic_Buy_Sell_Activity extends AppCompatActivity {
             return;
         }
 
-        // Find the investor using the username
+
         currentInvestor = (investor) GeneralAccount.getAccount(username);
         if (currentInvestor == null) {
             Toast.makeText(this, "Investor not found.", Toast.LENGTH_SHORT).show();

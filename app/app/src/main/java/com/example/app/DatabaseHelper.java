@@ -14,9 +14,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
-
+    private static final int DATABASE_VERSION = 2;
     private static final String DATABASE_NAME = "accounts.db";
-    private static final int DATABASE_VERSION = 1;
+
 
     private static final String TABLE_ACCOUNTS = "accounts";
     private static final String COLUMN_ID = "id";
@@ -45,11 +45,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 COLUMN_MINIMUM_AMOUNT + " REAL DEFAULT 100.0)";   // Default minimum amount
         db.execSQL(CREATE_ACCOUNTS_TABLE);
     }
-
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_ACCOUNTS);
-        onCreate(db);
+        if (oldVersion < 2) {
+            // Add missing columns for brokers
+            db.execSQL("ALTER TABLE " + TABLE_ACCOUNTS + " ADD COLUMN " + COLUMN_COMMISSION_RATE + " REAL DEFAULT 0.05");
+            db.execSQL("ALTER TABLE " + TABLE_ACCOUNTS + " ADD COLUMN " + COLUMN_MINIMUM_AMOUNT + " REAL DEFAULT 100.0");
+        }
     }
 
     public boolean addInvestor(investor account) {
