@@ -1,20 +1,15 @@
 package com.example.app;
 
-import com.example.app.domain.Stock;
-import com.example.app.domain.StockQuantity;
-import com.example.app.domain.Transaction;
-
+import android.database.Cursor;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.util.*;
-
 public class StockQuantityActivity extends AppCompatActivity {
 
-    private StockQuantity stockQuantity;
+    private TransactionDatabaseHelper transactionDatabaseHelper;
     private TextView resultsTextView;
 
     @Override
@@ -22,7 +17,7 @@ public class StockQuantityActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_stock_quantity);
 
-        stockQuantity = new StockQuantity();
+        transactionDatabaseHelper = new TransactionDatabaseHelper(this);
         resultsTextView = findViewById(R.id.tv_results);
 
         Button displayStocksButton = findViewById(R.id.btn_display_stocks);
@@ -30,64 +25,97 @@ public class StockQuantityActivity extends AppCompatActivity {
         Button removeStockButton = findViewById(R.id.btn_remove_stock);
         Button displayTotalValueButton = findViewById(R.id.btn_display_total_value);
 
+        String username = getIntent().getStringExtra("username");
+
         displayStocksButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                displayStocks();
+                displayStocks(username);  // Παράδειγμα χρήστη
             }
         });
 
         addStockButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                addSampleStock();
+                addSampleStock(username);  // Παράδειγμα χρήστη
             }
         });
 
         removeStockButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                removeSampleStock();
+                removeSampleStock(username);  // Παράδειγμα χρήστη
             }
         });
 
         displayTotalValueButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                displayTotalValue();
+                displayTotalValue(username);  // Παράδειγμα χρήστη
             }
         });
     }
 
-    private void displayStocks() {
-        StringBuilder result = new StringBuilder("Current Stock Portfolio:\n");
-        for (Map.Entry<Stock, Integer> entry : stockQuantity.getStocks().entrySet()) {
-            result.append("Stock: ").append(entry.getKey().getName())
-                    .append(", Quantity: ").append(entry.getValue()).append("\n");
+    private void displayStocks(String username) {
+        Cursor cursor = transactionDatabaseHelper.getUserStocks(username);
+        StringBuilder result = new StringBuilder("User's Stock Portfolio:\n");
+
+        if (cursor.moveToFirst()) {
+            do {
+                String stockName = cursor.getString(0);
+                String transactionType = cursor.getString(1);
+                int quantity = cursor.getInt(2);
+                result.append("Stock: ").append(stockName)
+                        .append(", Transaction: ").append(transactionType)
+                        .append(", Quantity: ").append(quantity).append("\n");
+            } while (cursor.moveToNext());
         }
+        cursor.close();
+
         resultsTextView.setText(result.toString());
     }
 
-    private void addSampleStock() {
-        Stock sampleStock = new Stock("AAPL", 150.0);
-        Transaction sampleTransaction = new Transaction("BUY", sampleStock, 10);
-        stockQuantity.addStock(sampleTransaction);
-        resultsTextView.setText("Added 10 shares of AAPL.");
+    private void addSampleStock(String username) {
+        transactionDatabaseHelper.addTransaction(username, "AAPL", "BUY", 10);
+        resultsTextView.setText("Added 10 shares of AAPL for user: " + username);
     }
 
-    private void removeSampleStock() {
-        Stock sampleStock = new Stock("AAPL", 150.0);
-        Transaction sampleTransaction = new Transaction("SELL", sampleStock, 5);
-        boolean success = stockQuantity.removeStock(sampleTransaction);
-        if (success) {
-            resultsTextView.setText("Removed 5 shares of AAPL.");
-        } else {
-            resultsTextView.setText("Failed to remove shares.");
+    private void removeSampleStock(String username) {
+        transactionDatabaseHelper.addTransaction(username, "AAPL", "SELL", 5);
+        resultsTextView.setText("Removed 5 shares of AAPL for user: " + username);
+    }
+
+    private void displayTotalValue(String username) {
+        Cursor cursor = transactionDatabaseHelper.getUserStocks(username);
+        double totalValue = 0.0;
+
+        if (cursor.moveToFirst()) {
+            do {
+                String transactionType = cursor.getString(1);
+                int quantity = cursor.getInt(2);
+                double stockPrice = getStockPrice(cursor.getString(0));
+
+                if ("BUY".equals(transactionType)) {
+                    totalValue += stockPrice * quantity;
+                } else if ("SELL".equals(transactionType)) {
+                    totalValue -= stockPrice * quantity;
+                }
+            } while (cursor.moveToNext());
         }
+        cursor.close();
+
+        resultsTextView.setText("Total Portfolio Value for user " + username + ": " + totalValue);
     }
 
-    private void displayTotalValue() {
-        double totalValue = stockQuantity.getTotalValue();
-        resultsTextView.setText("Total Portfolio Value: " + totalValue);
+    private double getStockPrice(String stockName) {
+        // Dummy implementation for stock price retrieval
+        switch (stockName) {
+            case "AAPL":
+                return 150.0;
+            case "GOOGL":
+                return 2800.0;
+            default:
+                return 100.0;
+        }
     }
 }

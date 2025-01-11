@@ -95,12 +95,14 @@ public class PortfolioActivity extends AppCompatActivity {
         });
 
         btnStockQuantity.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent stockQuantityIntent = new Intent(PortfolioActivity.this, StockQuantityActivity.class);
-                startActivity(stockQuantityIntent); // Start the stock quantity activity
-            }
-        });
+
+                @Override
+                public void onClick(View v) {
+                    Intent walletIntent = new Intent(PortfolioActivity.this, StockQuantityActivity.class);
+                    walletIntent.putExtra("username", username); // Pass the username to wallet activity
+                    startActivity(walletIntent); // Start the wallet activity
+                }
+            });
 
         btnlogout.setOnClickListener(new View.OnClickListener() {
             @Override
