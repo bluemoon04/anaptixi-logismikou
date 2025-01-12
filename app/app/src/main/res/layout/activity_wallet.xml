@@ -1,76 +1,114 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:padding="16dp"
-    android:background="#121212">
+    android:background="@drawable/financial_background">
+
+    <!-- Title: Wallet -->
+    <TextView
+        android:id="@+id/titleTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Wallet"
+        android:textSize="50sp"
+        android:textColor="#BBBBBB"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="48dp"
+        android:fontFamily="sans-serif-black"
+        android:textStyle="bold"
+        android:shadowColor="#000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
+
+    <!-- Balance Display in the Center Below Title -->
+    <TextView
+        android:id="@+id/balanceTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Balance: $0.0"
+        android:textSize="22sp"
+        android:textColor="@color/hint_dark"
+        android:layout_below="@id/titleTextView"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="32dp"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center" />
 
     <!-- Input Field for Amount -->
     <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/amountLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@id/balanceTextView"
+        android:layout_marginTop="32dp"
         android:hint="Enter amount"
-        app:boxBackgroundColor="#1E1E1E"
-        app:boxStrokeColor="#03DAC5"
-        app:hintTextColor="#BBBBBB">
+        app:boxBackgroundColor="@color/hint_dark"
+        app:boxStrokeColor="@color/hint_dark"
+        app:hintTextColor="@color/hint_dark">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/amountEditText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#FFFFFF"
-            app:hintTextColor="#BBBBBB"
+            android:textColor="@color/hint_dark"
             android:inputType="numberDecimal" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <!-- Deposit Button -->
-    <com.google.android.material.button.MaterialButton
+    <Button
         android:id="@+id/depositButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
+        android:layout_below="@id/amountLayout"
+        android:layout_marginTop="64dp"
         android:text="Deposit"
-        android:backgroundTint="#03DAC5"
-        android:textColor="#FFFFFF" />
+        android:textSize="18sp"
+        android:backgroundTint="@android:color/transparent"
+        android:textColor="@color/hint_dark"
+        android:padding="12dp"
+        android:elevation="12dp"
+        android:shadowColor="#000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
 
     <!-- Withdraw Button -->
-    <com.google.android.material.button.MaterialButton
+    <Button
         android:id="@+id/withdrawButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
+        android:layout_below="@id/depositButton"
+        android:layout_marginTop="48dp"
         android:text="Withdraw"
-        android:backgroundTint="#BB86FC"
-        android:textColor="#FFFFFF" />
-
-    <!-- Show Balance Button -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/showBalanceButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:text="Show Balance"
-        android:backgroundTint="#FF5722"
-        android:textColor="#FFFFFF" />
+        android:textSize="18sp"
+        android:backgroundTint="@android:color/transparent"
+        android:textColor="@color/hint_dark"
+        android:padding="12dp"
+        android:elevation="12dp"
+        android:shadowColor="#000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
 
     <Button
         android:id="@+id/btn_portofolio"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="portofolio" />
-
-    <!-- Balance Display -->
-    <TextView
-        android:id="@+id/balanceTextView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Balance: $0.0"
+        android:layout_below="@id/depositButton"
+        android:layout_marginTop="140dp"
+        android:text="Portofolio"
         android:textSize="18sp"
-        android:textColor="#FFFFFF"
-        android:fontFamily="sans-serif-medium"
-        android:paddingTop="16dp"
-        android:gravity="center" />
-</LinearLayout>
+        android:backgroundTint="@android:color/transparent"
+        android:textColor="@color/hint_dark"
+        android:padding="12dp"
+        android:elevation="12dp"
+        android:shadowColor="#000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
+
+</RelativeLayout>

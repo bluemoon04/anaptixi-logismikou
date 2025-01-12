@@ -5,7 +5,29 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
-    android:background="#121212">
+    android:background="#121212"
+    android:gravity="center">
+
+    <!-- Image and Title -->
+
+    <ImageView
+        android:id="@+id/ivLogo"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_gravity="center"
+        android:contentDescription="Logo Image"
+        android:src="@drawable/stock_character" />
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Traders"
+        android:textColor="@color/hint_dark"
+        android:textSize="24sp"
+        android:layout_marginTop="12dp"
+        android:layout_gravity="center"
+        android:textStyle="bold" />
 
     <!-- Username Input -->
     <com.google.android.material.textfield.TextInputLayout
@@ -49,26 +71,27 @@
     <!-- Sign In Button -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnSignIn"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Sign In"
         android:layout_marginTop="16dp"
         android:backgroundTint="#BB86FC"
         android:textColor="#FFFFFF"
         app:cornerRadius="12dp"
-        android:padding="12dp" />
+        android:padding="12dp"
+        android:layout_gravity="center" />
 
     <!-- Register Button -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnRegister"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Register"
         android:layout_marginTop="12dp"
         android:backgroundTint="#03DAC5"
         android:textColor="#FFFFFF"
         app:cornerRadius="12dp"
-        android:padding="12dp" />
+        android:padding="12dp"
+        android:layout_gravity="center" />
 
-    <!-- Wallet Button -->
 </LinearLayout>

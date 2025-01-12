@@ -34,7 +34,7 @@ public class walletActivity extends AppCompatActivity {
         Button btn_portofolio = findViewById(R.id.btn_portofolio);
         Button depositButton = findViewById(R.id.depositButton);
         Button withdrawButton = findViewById(R.id.withdrawButton);
-        Button showBalanceButton = findViewById(R.id.showBalanceButton);
+
 
         // Get the username from the intent
         username = getIntent().getStringExtra("username");
@@ -53,7 +53,7 @@ public class walletActivity extends AppCompatActivity {
         withdrawButton.setOnClickListener(v -> handleWithdraw());
 
         // Show current balance
-        showBalanceButton.setOnClickListener(v -> updateBalance());
+
 
         // Navigate to portfolio activity
         btn_portofolio.setOnClickListener(v -> {
