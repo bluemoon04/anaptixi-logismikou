@@ -1,6 +1,7 @@
 package com.example.app;
 
 import android.os.Bundle;
+import android.content.Intent;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -30,6 +31,11 @@ public class walletActivity extends AppCompatActivity {
         amountEditText = findViewById(R.id.amountEditText);
         balanceTextView = findViewById(R.id.balanceTextView);
 
+        Button btn_portofolio = findViewById(R.id.btn_portofolio);
+        Button depositButton = findViewById(R.id.depositButton);
+        Button withdrawButton = findViewById(R.id.withdrawButton);
+        Button showBalanceButton = findViewById(R.id.showBalanceButton);
+
         // Get the username from the intent
         username = getIntent().getStringExtra("username");
         currentAccount = GeneralAccount.getAccount(username);
@@ -40,10 +46,6 @@ public class walletActivity extends AppCompatActivity {
             return;
         }
 
-        Button depositButton = findViewById(R.id.depositButton);
-        Button withdrawButton = findViewById(R.id.withdrawButton);
-        Button showBalanceButton = findViewById(R.id.showBalanceButton);
-
         // Handle deposit action
         depositButton.setOnClickListener(v -> handleDeposit());
 
@@ -52,6 +54,13 @@ public class walletActivity extends AppCompatActivity {
 
         // Show current balance
         showBalanceButton.setOnClickListener(v -> updateBalance());
+
+        // Navigate to portfolio activity
+        btn_portofolio.setOnClickListener(v -> {
+            Intent intent = new Intent(walletActivity.this, PortfolioActivity.class);
+            intent.putExtra("username", username);
+            startActivity(intent);
+        });
 
         // Initially update balance
         updateBalance();

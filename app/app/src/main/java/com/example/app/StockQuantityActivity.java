@@ -9,6 +9,7 @@ import com.example.app.StockDatabaseHelper;
 import com.example.app.StockAdapter;
 
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.text.InputType;
@@ -45,6 +46,7 @@ public class StockQuantityActivity extends AppCompatActivity {
         Button removeStockButton = findViewById(R.id.btn_remove_stock);
         Button displayTotalValueButton = findViewById(R.id.btn_display_total_value);
         Button showBalanceButton = findViewById(R.id.btn_show_balance);
+        Button btn_portofolio= findViewById(R.id.btn_portofolio);
         walletDatabaseHelper = new WalletDatabaseHelper(this);
 
         String username = getIntent().getStringExtra("username");
@@ -68,6 +70,14 @@ public class StockQuantityActivity extends AppCompatActivity {
         removeStockButton.setOnClickListener(v -> removeStockWithQuantity());
         displayTotalValueButton.setOnClickListener(v -> displayTotalValue());
         showBalanceButton.setOnClickListener(v -> showBalance());
+
+        btn_portofolio.setOnClickListener(v -> {
+            Intent intent = new Intent(StockQuantityActivity.this, PortfolioActivity.class);
+            intent.putExtra("username", currentinvestor.getUsername());
+            startActivity(intent);
+        });
+
+
     }
     private void displayStocks() {
         StringBuilder result = new StringBuilder("Current Stock Portfolio:\n");

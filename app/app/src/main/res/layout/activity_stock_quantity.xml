@@ -50,6 +50,12 @@
         android:layout_height="wrap_content"
         android:text="show balance" />
 
+    <Button
+        android:id="@+id/btn_portofolio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="portofolio" />
+
     <!-- Περιοχή Κειμένου για Αποτελέσματα -->
     <ScrollView
         android:layout_width="match_parent"
