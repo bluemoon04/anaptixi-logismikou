@@ -1,43 +1,148 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:padding="16dp"
-    android:background="@android:color/white">
+    android:background="@drawable/portofolio_background">
 
-    <!-- CardView for Balance Display -->
-    <LinearLayout
-        android:layout_width="match_parent"
+    <!-- Title: Portfolio -->
+    <TextView
+        android:id="@+id/titleTextView"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp"
-        android:background="@android:color/holo_blue_light"
-        android:layout_marginBottom="16dp"
-        android:elevation="4dp"
-        android:radius="8dp">
+        android:text="Portfolio"
+        android:textSize="40sp"
+        android:textColor="@color/hint_dark"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="32dp"
+        android:fontFamily="sans-serif-black"
+        android:textStyle="bold"
+        android:shadowColor="#000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
 
-        <TextView
-            android:id="@+id/balanceTextView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Balance: $0"
-            android:textSize="20sp"
-            android:textColor="@android:color/white"
-            android:fontFamily="sans-serif-medium" />
-    </LinearLayout>
-
-    <!-- CardView for Transactions Display -->
-    <LinearLayout
-        android:layout_width="match_parent"
+    <!-- Balance Display on Top Right -->
+    <TextView
+        android:id="@+id/balanceTextView"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
+        android:text="Balance: $0"
+        android:textSize="20sp"
+        android:textColor="@color/hint_dark"
         android:padding="16dp"
-        android:background="@android:color/holo_green_light"
-        android:layout_marginBottom="16dp"
-        android:elevation="4dp"
-        android:radius="8dp">
+        android:layout_below="@id/titleTextView"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="12dp"
+        android:fontFamily="sans-serif-medium"
+        android:elevation="12dp"
+        android:shadowColor="#000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
+
+
+
+    <!-- Buttons Centered in Grid Layout -->
+    <GridLayout
+        android:id="@+id/gridLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:columnCount="2"
+        android:rowCount="3"
+        android:alignmentMode="alignMargins"
+        android:padding="12dp"
+        android:layout_marginTop="24dp"
+        android:columnOrderPreserved="false">
+
+        <!-- Go to Wallet Button -->
+        <Button
+            android:id="@+id/btnWallet"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:text="Go to Wallet"
+            android:textSize="18sp"
+            android:backgroundTint="@android:color/transparent"
+            android:textColor="@color/hint_dark"
+            android:padding="12dp"
+            android:elevation="12dp"
+            android:shadowColor="#000000"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="4"
+            android:layout_margin="12dp" />
+
+        <!-- Transfer Money Button -->
+        <Button
+            android:id="@+id/btnTransferMoney"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:text="Transfer Money"
+            android:textSize="18sp"
+            android:backgroundTint="@android:color/transparent"
+            android:textColor="@color/hint_dark"
+            android:padding="12dp"
+            android:elevation="12dp"
+            android:shadowColor="#000000"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="4"
+            android:layout_margin="12dp" />
+
+        <!-- Trade Button -->
+        <Button
+            android:id="@+id/btnTrade"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:text="Trade"
+            android:textSize="18sp"
+            android:backgroundTint="@android:color/transparent"
+            android:textColor="@color/hint_dark"
+            android:padding="12dp"
+            android:elevation="12dp"
+            android:shadowColor="#000000"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="4"
+            android:layout_margin="12dp" />
+
+        <!-- Stock Quantity Button -->
+        <Button
+            android:id="@+id/btnStockQuantity"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:text="Stock Quantity"
+            android:textSize="18sp"
+            android:backgroundTint="@android:color/transparent"
+            android:textColor="@color/hint_dark"
+            android:padding="12dp"
+            android:elevation="12dp"
+            android:shadowColor="#000000"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="4"
+            android:layout_margin="12dp" />
+
+        <!-- Transaction Button (Replaced Automatic Trading Button) -->
+
+
+        <Button
+            android:id="@+id/btnAutomaticTrading"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:text="AutomaticTrading"
+            android:textSize="18sp"
+            android:backgroundTint="@android:color/transparent"
+            android:textColor="@color/hint_dark"
+            android:padding="12dp"
+            android:elevation="12dp"
+            android:shadowColor="#000000"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="4"
+            android:layout_margin="12dp" />
 
         <TextView
             android:id="@+id/transactionsTextView"
@@ -45,90 +150,41 @@
             android:layout_height="wrap_content"
             android:text="Transactions: None"
             android:textSize="18sp"
-            android:textColor="@android:color/white"
-            android:fontFamily="sans-serif-medium" />
-    </LinearLayout>
+            android:textColor="@color/hint_dark"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:layout_margin="16dp"
+            android:padding="8dp"
+            android:fontFamily="sans-serif-medium"
+            android:elevation="6dp"
+            android:shadowColor="#000000"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="4" />
 
-    <!-- Button to navigate to Wallet -->
-    <Button
-        android:id="@+id/btnWallet"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Go to Wallet"
-        android:textSize="18sp"
-        android:background="@android:color/holo_orange_dark"
-        android:textColor="@android:color/white"
-        android:fontFamily="sans-serif-medium"
-        android:padding="12dp"
-        android:elevation="6dp"
-        android:layout_marginTop="16dp" />
+    </GridLayout>
 
-    <!-- Button to Transfer Money -->
-    <Button
-        android:id="@+id/btnTransferMoney"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Transfer Money"
-        android:textSize="18sp"
-        android:background="@android:color/holo_red_dark"
-        android:textColor="@android:color/white"
-        android:fontFamily="sans-serif-medium"
-        android:padding="12dp"
-        android:elevation="6dp"
-        android:layout_marginTop="16dp" />
+   =
 
-    <!-- Button to Trade -->
-    <Button
-        android:id="@+id/btnTrade"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Trade"
-        android:textSize="18sp"
-        android:background="@android:color/holo_blue_dark"
-        android:textColor="@android:color/white"
-        android:fontFamily="sans-serif-medium"
-        android:padding="12dp"
-        android:elevation="6dp"
-        android:layout_marginTop="16dp" />
-
-    <!-- New Button for Stock Quantity -->
-    <Button
-        android:id="@+id/btnStockQuantity"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Stock Quantity"
-        android:textSize="18sp"
-        android:background="@android:color/holo_purple"
-        android:textColor="@android:color/white"
-        android:fontFamily="sans-serif-medium"
-        android:padding="12dp"
-        android:elevation="6dp"
-        android:layout_marginTop="16dp" />
-
-    <!-- Button to Log out -->
+    <!-- Log Out Button Centered at Bottom -->
     <Button
         android:id="@+id/btnlogout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
         android:text="Log out"
         android:textSize="18sp"
-        android:background="@android:color/holo_blue_dark"
-        android:textColor="@android:color/white"
-        android:fontFamily="sans-serif-medium"
+        android:backgroundTint="@android:color/transparent"
+        android:textColor="@color/hint_dark"
         android:padding="12dp"
-        android:elevation="6dp"
-        android:layout_marginTop="16dp" />
-    <Button
-        android:id="@+id/btnAutomaticTrading"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="AutomaticTrading"
-        android:textSize="18sp"
-        android:background="@android:color/holo_blue_dark"
-        android:textColor="@android:color/white"
-        android:fontFamily="sans-serif-medium"
-        android:padding="12dp"
-        android:elevation="6dp"
-        android:layout_marginTop="16dp" />
+        android:elevation="12dp"
+        android:shadowColor="#FF0000"
+        android:shadowDx="4"
+        android:shadowDy="4"
+        android:shadowRadius="6"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="24dp" />
 
-</LinearLayout>
+
+
+</RelativeLayout>
