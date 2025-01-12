@@ -31,6 +31,8 @@ public class StockQuantityActivity extends AppCompatActivity {
     private StockDatabaseHelper stockDatabaseHelper;
     private TextView resultsTextView;
 
+    private WalletDatabaseHelper walletDatabaseHelper;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -43,6 +45,7 @@ public class StockQuantityActivity extends AppCompatActivity {
         Button removeStockButton = findViewById(R.id.btn_remove_stock);
         Button displayTotalValueButton = findViewById(R.id.btn_display_total_value);
         Button showBalanceButton = findViewById(R.id.btn_show_balance);
+        walletDatabaseHelper = new WalletDatabaseHelper(this);
 
         String username = getIntent().getStringExtra("username");
         if (username == null || username.isEmpty()) {
@@ -112,12 +115,22 @@ public class StockQuantityActivity extends AppCompatActivity {
             if (!quantityText.isEmpty()) {
                 int quantity = Integer.parseInt(quantityText);
                 Transaction transaction = new Transaction("BUY", stock, quantity);
+                double totalCost = stock.getPrice() * quantity;
+
+                double balance = walletDatabaseHelper.getBalance(currentinvestor.getUsername());
+                if (totalCost <= balance) {
+                    walletDatabaseHelper.withdraw(currentinvestor.getUsername(), totalCost);
+                    currentinvestor.getWallet().withdraw(totalCost);
+                }
                 currentinvestor.executeTransaction(transaction);
+
                 resultsTextView.setText("Bought " + quantity + " shares of " + stock.getName());
             } else {
                 resultsTextView.setText("Quantity is required to buy the stock.");
             }
         });
+
+
 
         builder.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());
         builder.show();
