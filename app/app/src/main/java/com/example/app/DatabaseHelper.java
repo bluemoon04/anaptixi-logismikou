@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
-    private static final int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 3;
     private static final String DATABASE_NAME = "accounts.db";
 
 
@@ -48,13 +48,29 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 COLUMN_COMMISSION_RATE + " REAL DEFAULT 0.05, " + // Default commission rate
                 COLUMN_MINIMUM_AMOUNT + " REAL DEFAULT 100.0)";   // Default minimum amount
         db.execSQL(CREATE_ACCOUNTS_TABLE);
+
+        String CREATE_BROKER_INVESTMENTS_TABLE = "CREATE TABLE broker_investments (" +
+                "broker_username TEXT, " +
+                "investor_username TEXT, " +
+                "amount REAL, " +
+                "PRIMARY KEY (broker_username, investor_username))";
+        db.execSQL(CREATE_BROKER_INVESTMENTS_TABLE);
     }
+
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         if (oldVersion < 2) {
-            // Add missing columns for brokers
-            db.execSQL("ALTER TABLE " + TABLE_ACCOUNTS + " ADD COLUMN " + COLUMN_COMMISSION_RATE + " REAL DEFAULT 0.05");
-            db.execSQL("ALTER TABLE " + TABLE_ACCOUNTS + " ADD COLUMN " + COLUMN_MINIMUM_AMOUNT + " REAL DEFAULT 100.0");
+            db.execSQL("ALTER TABLE accounts ADD COLUMN commission_rate REAL DEFAULT 0.05");
+            db.execSQL("ALTER TABLE accounts ADD COLUMN minimum_amount REAL DEFAULT 100.0");
+        }
+
+        if (oldVersion < 3) {
+            String CREATE_BROKER_INVESTMENTS_TABLE = "CREATE TABLE broker_investments (" +
+                    "broker_username TEXT, " +
+                    "investor_username TEXT, " +
+                    "amount REAL, " +
+                    "PRIMARY KEY (broker_username, investor_username))";
+            db.execSQL(CREATE_BROKER_INVESTMENTS_TABLE);
         }
     }
 
@@ -212,4 +228,45 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
         return brokers;
     }
+    public void addInvestment(String brokerUsername, String investorUsername, double amount) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        Cursor cursor = db.query("broker_investments", new String[]{"amount"},
+                "broker_username=? AND investor_username=?", new String[]{brokerUsername, investorUsername},
+                null, null, null);
+
+        ContentValues values = new ContentValues();
+        values.put("broker_username", brokerUsername);
+        values.put("investor_username", investorUsername);
+        if (cursor != null && cursor.moveToFirst()) {
+            double currentAmount = cursor.getDouble(cursor.getColumnIndexOrThrow("amount"));
+            values.put("amount", currentAmount + amount);
+            db.update("broker_investments", values, "broker_username=? AND investor_username=?",
+                    new String[]{brokerUsername, investorUsername});
+        } else {
+            values.put("amount", amount);
+            db.insert("broker_investments", null, values);
+        }
+
+        if (cursor != null) cursor.close();
+    }
+    public Map<investor, Double> getInvestments(String brokerUsername) {
+        Map<investor, Double> investments = new HashMap<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.query("broker_investments", null,
+                "broker_username=?", new String[]{brokerUsername},
+                null, null, null);
+
+        if (cursor != null && cursor.moveToFirst()) {
+            do {
+                String investorUsername = cursor.getString(cursor.getColumnIndexOrThrow("investor_username"));
+                double amount = cursor.getDouble(cursor.getColumnIndexOrThrow("amount"));
+                investor investorAccount = (investor) getAccount(investorUsername);
+                investments.put(investorAccount, amount);
+            } while (cursor.moveToNext());
+            cursor.close();
+        }
+        return investments;
+    }
+
 }

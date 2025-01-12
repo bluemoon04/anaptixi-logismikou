@@ -57,9 +57,15 @@ public class walletActivity extends AppCompatActivity {
 
         // Navigate to portfolio activity
         btn_portofolio.setOnClickListener(v -> {
-            Intent intent = new Intent(walletActivity.this, PortfolioActivity.class);
-            intent.putExtra("username", username);
-            startActivity(intent);
+            if (currentAccount instanceof investor) {
+                Intent intent = new Intent(walletActivity.this, PortfolioActivity.class);
+                intent.putExtra("username", username);
+                startActivity(intent);
+            }else {
+                Intent intent = new Intent(walletActivity.this, BrokerPortfolioActivity.class);
+                intent.putExtra("username", username);
+                startActivity(intent);
+            }
         });
 
         // Initially update balance

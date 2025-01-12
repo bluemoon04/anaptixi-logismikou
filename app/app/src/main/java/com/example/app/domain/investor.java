@@ -37,14 +37,7 @@ public class investor extends GeneralAccount implements Serializable {
             System.out.println("Invalid transaction type. Must be 'BUY' or 'SELL'.");
         }
     }
-    public void processMoneyTransfer(MoneyTransfer stockTransfer) {
-        double transactionFee = stockTransfer.getMoney();
-        if(stockTransfer.getReceiver().getMinimumAmount()>transactionFee){
-            System.out.println("Invalid transaction");
-        }else {
-            stockTransfer.executeTransfer();
-        }
-    }
+
 
     public void addMoney(double amount) {
         wallet.deposit(amount);

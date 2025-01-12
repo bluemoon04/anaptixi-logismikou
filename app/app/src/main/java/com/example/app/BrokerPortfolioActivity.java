@@ -6,6 +6,7 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.app.domain.Broker;
@@ -48,22 +49,20 @@ public class BrokerPortfolioActivity extends AppCompatActivity {
         managedClientsTextView = findViewById(R.id.managedClientsTextView);
         investmentsTextView = findViewById(R.id.investmentsTextView);
         btnWallet = findViewById(R.id.btnWallet);
-        btnAddClient = findViewById(R.id.btnAddClient);
         btnViewInvestments = findViewById(R.id.btnViewInvestments);
         btnLogout = findViewById(R.id.btnLogout);
 
         // Display initial data
         displayBrokerDetails();
 
-        // Go to wallet activity
+        // Wallet activity
         btnWallet.setOnClickListener(v -> {
             Intent walletIntent = new Intent(BrokerPortfolioActivity.this, walletActivity.class);
             walletIntent.putExtra("username", username); // Pass username
             startActivity(walletIntent);
         });
 
-        // Add a managed client
-        btnAddClient.setOnClickListener(v -> addClient());
+        // Add client
 
         // View investments
         btnViewInvestments.setOnClickListener(v -> viewInvestments());
@@ -77,6 +76,8 @@ public class BrokerPortfolioActivity extends AppCompatActivity {
     }
 
     private void displayBrokerDetails() {
+        currentBroker.loadInvestments(new DatabaseHelper(this));
+
         // Display wallet balance
         double balance = currentBroker.getWallet().getBalance();
         balanceTextView.setText("Balance: $" + balance);
@@ -98,13 +99,19 @@ public class BrokerPortfolioActivity extends AppCompatActivity {
         investmentsTextView.setText(investmentsInfo.toString());
     }
 
-    private void addClient() {
-        // Add functionality to add a managed client
-        Toast.makeText(this, "Feature to add clients not implemented yet.", Toast.LENGTH_SHORT).show();
-    }
 
     private void viewInvestments() {
-        // Display detailed investments
-        Toast.makeText(this, "Feature to view investments not implemented yet.", Toast.LENGTH_SHORT).show();
+        // Display detailed investments for all clients
+        StringBuilder details = new StringBuilder("Detailed Investments:\n");
+        currentBroker.getInvestments().forEach((client, amount) -> {
+            details.append(client.getUsername())
+                    .append(": $").append(amount).append("\n");
+        });
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Investments");
+        builder.setMessage(details.toString());
+        builder.setPositiveButton("OK", null);
+        builder.show();
     }
 }

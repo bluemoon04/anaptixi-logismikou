@@ -1,5 +1,7 @@
 package com.example.app.domain;
 
+import com.example.app.DatabaseHelper;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -23,22 +25,16 @@ public class Broker extends GeneralAccount {
         this.wallet = new Wallet();
     }
 
-    public void addinvestor(investor investor) {
-        if (!managedClients.contains(investor)) {
-            managedClients.add(investor);
-            investments.put(investor, 0.0); // Αρχικοποίηση του ποσού επένδυσης για τον νέο επενδυτή
-        }
+
+
+    public void loadInvestments(DatabaseHelper dbHelper) {
+        this.investments = dbHelper.getInvestments(getUsername());
+        this.managedClients = new ArrayList<>(investments.keySet());
     }
 
-    public void addInvestment(investor investor, double amount) {
-        if (investments.containsKey(investor)) {
-            double currentInvestment = investments.get(investor);
-            investments.put(investor, currentInvestment + amount);
-            wallet.deposit(amount);
-            System.out.println("Added investment of " + amount + " for investor " + investor.getUsername() + ".");
-        } else {
-            System.out.println("investor not found in managed clients.");
-        }
+    public void addInvestor(investor investor, double amount, DatabaseHelper dbHelper) {
+        dbHelper.addInvestment(this.getUsername(), investor.getUsername(), amount);
+        loadInvestments(dbHelper); // Refresh investments from the database
     }
 
     public StockQuantity getStockQuantity() {

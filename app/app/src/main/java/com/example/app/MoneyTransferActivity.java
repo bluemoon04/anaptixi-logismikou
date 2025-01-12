@@ -58,7 +58,7 @@ public class MoneyTransferActivity extends AppCompatActivity {
         }
 
         // Initialize current investor
-        investor account = databaseHelper.getInvestor(username);
+        investor account = (investor) databaseHelper.getAccount(username);
         if (account instanceof investor) {
             currentInvestor = (investor) account;
         } else {
@@ -93,6 +93,7 @@ public class MoneyTransferActivity extends AppCompatActivity {
     private void updateBalance() {
         // Get balance from WalletDatabaseHelper
         double balance = walletDatabaseHelper.getBalance(username);
+        currentInvestor.getWallet().setBalance(balance);
         senderBalanceTextView.setText("Sender Balance: $" + balance);
     }
 
@@ -156,16 +157,25 @@ public class MoneyTransferActivity extends AppCompatActivity {
 
         // Execute the transfer using MoneyTransfer
         MoneyTransfer moneyTransfer = new MoneyTransfer(currentInvestor, selectedBroker, amountToTransfer);
-        moneyTransfer.executeTransfer();
+        if(moneyTransfer.executeTransfer(databaseHelper)){
+            Toast.makeText(this, "Transfer successful to " + selectedBrokerUsername + "!"+ selectedBroker.getInvestments().isEmpty(), Toast.LENGTH_SHORT).show();
+            walletDatabaseHelper.withdraw(username, amountToTransfer);
+            walletDatabaseHelper.deposit(selectedBrokerUsername, amountToTransfer);
+            updateBalance();
+
+        }else{
+            if(selectedBroker.getMinimumAmount()>amountToTransfer){
+                Toast.makeText(this, "The " + selectedBrokerUsername + " doesn't except less than"+selectedBroker.getMinimumAmount(), Toast.LENGTH_SHORT).show();
+            }else{
+                Toast.makeText(this, "Insufficient funds in sender's wallet. "+currentInvestor.getWallet().getBalance(), Toast.LENGTH_SHORT).show();
+            }
+        }
 
         // Update the database
-        walletDatabaseHelper.withdraw(username, amountToTransfer);
-        walletDatabaseHelper.deposit(selectedBrokerUsername, amountToTransfer);
 
         // Update the balance on the UI
-        updateBalance();
 
         // Notify the user of successful transfer
-        Toast.makeText(this, "Transfer successful to " + selectedBrokerUsername + "!", Toast.LENGTH_SHORT).show();
+
     }
 }

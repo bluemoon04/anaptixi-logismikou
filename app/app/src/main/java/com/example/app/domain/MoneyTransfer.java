@@ -1,5 +1,7 @@
 package com.example.app.domain;
 
+import com.example.app.DatabaseHelper;
+
 public class MoneyTransfer {
     private investor sender;
     private Broker receiver;
@@ -12,12 +14,15 @@ public class MoneyTransfer {
         this.money = money;
     }
 
-    public void executeTransfer() {
-        if (sender.getWallet().getBalance() >= this.money) {
+    public boolean executeTransfer(DatabaseHelper dbHelper) {
+        if (sender.getWallet().getBalance() >= this.money && receiver.getMinimumAmount()<this.money) {
             sender.withdrawMoney(money);
             receiver.addMoney(money);
+            receiver.addInvestor(sender,money,dbHelper);
+            return true;
         } else {
             System.out.println("Insufficient funds in sender's wallet.");
+            return false;
         }
     }
     public void executeTransferbroker() {

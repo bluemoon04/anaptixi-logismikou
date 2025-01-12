@@ -34,19 +34,13 @@
         android:text="Go to Wallet"
         android:layout_marginTop="16dp" />
 
-    <Button
-        android:id="@+id/btnAddClient"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Add Client"
-        android:layout_marginTop="8dp" />
 
     <Button
         android:id="@+id/btnViewInvestments"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="View Investments"
-        android:layout_marginTop="8dp" />
+        android:text="View Investments" />
+
 
     <Button
         android:id="@+id/btnLogout"
