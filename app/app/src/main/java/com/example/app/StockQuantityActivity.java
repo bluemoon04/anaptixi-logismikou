@@ -127,11 +127,11 @@ public class StockQuantityActivity extends AppCompatActivity {
                 Transaction transaction = new Transaction("BUY", stock, quantity);
                 double totalCost = stock.getPrice() * quantity;
 
-                double balance = walletDatabaseHelper.getBalance(currentinvestor.getUsername());
-                if (totalCost <= balance) {
+
+
                     walletDatabaseHelper.withdraw(currentinvestor.getUsername(), totalCost);
-                    currentinvestor.getWallet().withdraw(totalCost);
-                }
+
+
                 currentinvestor.executeTransaction(transaction);
 
                 resultsTextView.setText("Bought " + quantity + " shares of " + stock.getName());
