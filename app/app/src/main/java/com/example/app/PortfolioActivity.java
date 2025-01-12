@@ -98,6 +98,7 @@ public class PortfolioActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent stockQuantityIntent = new Intent(PortfolioActivity.this, StockQuantityActivity.class);
+                stockQuantityIntent.putExtra("username", username);
                 startActivity(stockQuantityIntent); // Start the stock quantity activity
             }
         });
