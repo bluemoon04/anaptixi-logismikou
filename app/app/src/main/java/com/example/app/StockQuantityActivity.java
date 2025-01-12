@@ -1,20 +1,34 @@
 package com.example.app;
 
+import com.example.app.domain.GeneralAccount;
 import com.example.app.domain.Stock;
 import com.example.app.domain.StockQuantity;
+import com.example.app.domain.investor;
 import com.example.app.domain.Transaction;
+import com.example.app.StockDatabaseHelper;
+import com.example.app.StockAdapter;
 
+import android.app.AlertDialog;
 import android.os.Bundle;
+import android.widget.ArrayAdapter;
+import android.text.InputType;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.*;
 
 public class StockQuantityActivity extends AppCompatActivity {
 
-    private StockQuantity stockQuantity;
+    public investor currentinvestor;
+
+    private StockAdapter stockAdapter;
+    private StockDatabaseHelper stockDatabaseHelper;
     private TextView resultsTextView;
 
     @Override
@@ -22,72 +36,153 @@ public class StockQuantityActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_stock_quantity);
 
-        stockQuantity = new StockQuantity();
         resultsTextView = findViewById(R.id.tv_results);
 
         Button displayStocksButton = findViewById(R.id.btn_display_stocks);
         Button addStockButton = findViewById(R.id.btn_add_stock);
         Button removeStockButton = findViewById(R.id.btn_remove_stock);
         Button displayTotalValueButton = findViewById(R.id.btn_display_total_value);
+        Button showBalanceButton = findViewById(R.id.btn_show_balance);
 
-        displayStocksButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                displayStocks();
-            }
-        });
+        String username = getIntent().getStringExtra("username");
+        if (username == null || username.isEmpty()) {
+            Toast.makeText(this, "Username is missing.", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
 
-        addStockButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                addSampleStock();
-            }
-        });
+        currentinvestor = (investor) GeneralAccount.getAccount(username);
+        if (currentinvestor == null) {
+            Toast.makeText(this, "Investor not found.", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
 
-        removeStockButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                removeSampleStock();
-            }
-        });
+        stockDatabaseHelper = new StockDatabaseHelper(this);
 
-        displayTotalValueButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                displayTotalValue();
-            }
-        });
+        displayStocksButton.setOnClickListener(v -> displayStocks());
+        addStockButton.setOnClickListener(v -> addStockWithQuantity());
+        removeStockButton.setOnClickListener(v -> removeStockWithQuantity());
+        displayTotalValueButton.setOnClickListener(v -> displayTotalValue());
+        showBalanceButton.setOnClickListener(v -> showBalance());
     }
-
     private void displayStocks() {
         StringBuilder result = new StringBuilder("Current Stock Portfolio:\n");
-        for (Map.Entry<Stock, Integer> entry : stockQuantity.getStocks().entrySet()) {
+        for (Map.Entry<Stock, Integer> entry : currentinvestor.getStockQuantity().getStocks().entrySet()) {
             result.append("Stock: ").append(entry.getKey().getName())
                     .append(", Quantity: ").append(entry.getValue()).append("\n");
         }
         resultsTextView.setText(result.toString());
     }
 
-    private void addSampleStock() {
-        Stock sampleStock = new Stock("AAPL", 150.0);
-        Transaction sampleTransaction = new Transaction("BUY", sampleStock, 10);
-        stockQuantity.addStock(sampleTransaction);
-        resultsTextView.setText("Added 10 shares of AAPL.");
+    private void addStockWithQuantity() {
+        List<Stock> stocks = stockDatabaseHelper.getAllStocks();
+
+        if (stocks.isEmpty()) {
+            resultsTextView.setText("No stocks available to add.");
+            return;
+        }
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Select Stock to Buy");
+
+        String[] stockNames = new String[stocks.size()];
+        for (int i = 0; i < stocks.size(); i++) {
+            stockNames[i] = stocks.get(i).getName();
+        }
+
+        builder.setItems(stockNames, (dialog, which) -> {
+            Stock selectedStock = stocks.get(which);
+            showBuyQuantityDialog(selectedStock);
+        });
+
+        builder.show();
     }
 
-    private void removeSampleStock() {
-        Stock sampleStock = new Stock("AAPL", 150.0);
-        Transaction sampleTransaction = new Transaction("SELL", sampleStock, 5);
-        boolean success = stockQuantity.removeStock(sampleTransaction);
-        if (success) {
-            resultsTextView.setText("Removed 5 shares of AAPL.");
-        } else {
-            resultsTextView.setText("Failed to remove shares.");
+    private void showBuyQuantityDialog(Stock stock) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Enter Quantity for " + stock.getName());
+
+        final EditText input = new EditText(this);
+        input.setInputType(InputType.TYPE_CLASS_NUMBER);
+        builder.setView(input);
+
+        builder.setPositiveButton("Buy", (dialog, which) -> {
+            String quantityText = input.getText().toString();
+            if (!quantityText.isEmpty()) {
+                int quantity = Integer.parseInt(quantityText);
+                Transaction transaction = new Transaction("BUY", stock, quantity);
+                currentinvestor.executeTransaction(transaction);
+                resultsTextView.setText("Bought " + quantity + " shares of " + stock.getName());
+            } else {
+                resultsTextView.setText("Quantity is required to buy the stock.");
+            }
+        });
+
+        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());
+        builder.show();
+    }
+
+    private void removeStockWithQuantity() {
+        Map<Stock, Integer> stocks = currentinvestor.getStockQuantity().getStocks();
+
+        if (stocks.isEmpty()) {
+            resultsTextView.setText("No stocks available to remove.");
+            return;
         }
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Select Stock to Remove");
+
+        String[] stockNames = new String[stocks.size()];
+        int i = 0;
+
+        for (Stock stock : stocks.keySet()) {
+            stockNames[i] = stock.getName();
+            i++;
+        }
+
+        builder.setItems(stockNames, (dialog, which) -> {
+            List<Stock> stockList = new ArrayList<>(stocks.keySet());
+            Stock selectedStock = stockList.get(which);
+            showSellQuantityDialog(selectedStock);
+        });
+
+        builder.show();
+    }
+
+    private void showSellQuantityDialog(Stock stock) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Enter Quantity to Sell for " + stock.getName());
+
+        final EditText input = new EditText(this);
+        input.setInputType(InputType.TYPE_CLASS_NUMBER);
+        builder.setView(input);
+
+        builder.setPositiveButton("Sell", (dialog, which) -> {
+            String quantityText = input.getText().toString();
+            if (!quantityText.isEmpty()) {
+                int quantity = Integer.parseInt(quantityText);
+                Transaction transaction = new Transaction("SELL", stock, quantity);
+                currentinvestor.executeTransaction(transaction);
+                resultsTextView.setText("Sold " + quantity + " shares of " + stock.getName());
+            } else {
+                resultsTextView.setText("Quantity is required to sell the stock.");
+            }
+        });
+
+        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());
+        builder.show();
     }
 
     private void displayTotalValue() {
-        double totalValue = stockQuantity.getTotalValue();
-        resultsTextView.setText("Total Portfolio Value: " + totalValue);
+        double totalValue = currentinvestor.getStockQuantity().getTotalValue();
+        resultsTextView.setText("Total Portfolio Value: $" + totalValue);
     }
+
+    private void showBalance() {
+        double balance = currentinvestor.getWallet().getBalance();
+        resultsTextView.setText("Current Balance: $" + balance);
+    }
+
 }
