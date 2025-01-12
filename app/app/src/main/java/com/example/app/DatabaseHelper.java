@@ -11,7 +11,9 @@ import com.example.app.domain.GeneralAccount;
 import com.example.app.domain.investor;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
     private static final int DATABASE_VERSION = 2;
@@ -27,6 +29,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String COLUMN_VERIFIED = "verified";
     private static final String COLUMN_COMMISSION_RATE = "commission_rate";
     private static final String COLUMN_MINIMUM_AMOUNT ="Minimum_Amount" ;
+
+    private Map<String, GeneralAccount> accountCache = new HashMap<>();
 
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -134,6 +138,11 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return null;
     }
     public GeneralAccount getAccount(String username) {
+        // Check if account is already in the cache
+        if (accountCache.containsKey(username)) {
+            return accountCache.get(username);
+        }
+
         SQLiteDatabase db = this.getReadableDatabase();
         Cursor cursor = db.query(TABLE_ACCOUNTS, null,
                 COLUMN_USERNAME + "=?", new String[]{username}, null, null, null);
@@ -145,37 +154,47 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             String email = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_EMAIL));
             boolean verified = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_VERIFIED)) == 1;
 
+            GeneralAccount account;
             if ("Investor".equalsIgnoreCase(type)) {
-                // Create and return an investor object
-                investor account = new investor(username, password, type, id, email);
-                if (verified) {
-                    account.verifiedAccount();
-                }
-                cursor.close();
-                return account;
-
+                account = new investor(username, password, type, id, email);
             } else if ("Broker".equalsIgnoreCase(type)) {
-                // Retrieve broker-specific fields
                 double commissionRate = cursor.getDouble(cursor.getColumnIndexOrThrow(COLUMN_COMMISSION_RATE));
                 double minimumAmount = cursor.getDouble(cursor.getColumnIndexOrThrow(COLUMN_MINIMUM_AMOUNT));
-
-                // Create and return a broker object
-                Broker account = new Broker(username, password, type, id, email, commissionRate, minimumAmount);
-                if (verified) {
-                    account.verifiedAccount();
-                }
-                cursor.close();
-                return account;
-
+                account = new Broker(username, password, type, id, email, commissionRate, minimumAmount);
             } else {
-                // Unknown account type
                 cursor.close();
-                return null;
+                return null; // Unknown account type
             }
+
+            if (verified) {
+                account.verifiedAccount();
+            }
+
+            // Add account to cache
+            accountCache.put(username, account);
+            cursor.close();
+            return account;
         }
 
         if (cursor != null) cursor.close();
         return null; // No account found
+    }
+
+    public void updateAccount(GeneralAccount account) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COLUMN_USERNAME, account.getUsername());
+        values.put(COLUMN_PASSWORD, account.getPassword());
+        values.put(COLUMN_TYPE, account.getType());
+        values.put(COLUMN_EMAIL, account.getMail());
+        values.put(COLUMN_VERIFIED, account.isVerified() ? 1 : 0);
+
+        if (account instanceof Broker) {
+            values.put(COLUMN_COMMISSION_RATE, ((Broker) account).getCommissionRate());
+            values.put(COLUMN_MINIMUM_AMOUNT, ((Broker) account).getMinimumAmount());
+        }
+
+        db.update(TABLE_ACCOUNTS, values, COLUMN_USERNAME + "=?", new String[]{account.getUsername()});
     }
 
     public List<String> getBrokers() {
