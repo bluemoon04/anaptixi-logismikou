@@ -268,5 +268,21 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
         return investments;
     }
+    public void updateInvestment(String brokerUsername, String investorUsername, double amount) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put("amount", amount);
+
+        db.update("broker_investments", values,
+                "broker_username = ? AND investor_username = ?",
+                new String[]{brokerUsername, investorUsername});
+    }
+    public void deleteInvestment(String brokerUsername, String investorUsername) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.delete("broker_investments",
+                "broker_username = ? AND investor_username = ?",
+                new String[]{brokerUsername, investorUsername});
+    }
+
 
 }

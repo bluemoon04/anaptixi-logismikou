@@ -5,7 +5,7 @@ public class BrokerTransaction extends Transaction {
     private int quantity;
     private int id;
 
-    BrokerTransaction(String transactionType, Stock stock, int quantity,int id){
+    public BrokerTransaction(String transactionType, Stock stock, int quantity, int id){
         super(transactionType,stock,quantity);
         this.id=id;
     }

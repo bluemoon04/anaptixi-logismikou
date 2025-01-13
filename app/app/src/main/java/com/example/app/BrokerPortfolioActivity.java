@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.app.domain.Broker;
 import com.example.app.domain.GeneralAccount;
+import com.example.app.domain.StockQuantity;
 import com.example.app.domain.investor;
 
 import java.util.List;
@@ -21,9 +22,10 @@ public class BrokerPortfolioActivity extends AppCompatActivity {
     private TextView managedClientsTextView;
     private TextView investmentsTextView;
     private Button btnWallet;
-    private Button btnAddClient;
+    private Button btnTrade;
     private Button btnViewInvestments;
     private Button btnLogout;
+    private Button btnMoneyTransfer;
     private Broker currentBroker;
 
     private String username;
@@ -50,6 +52,9 @@ public class BrokerPortfolioActivity extends AppCompatActivity {
         investmentsTextView = findViewById(R.id.investmentsTextView);
         btnWallet = findViewById(R.id.btnWallet);
         btnViewInvestments = findViewById(R.id.btnViewInvestments);
+        btnTrade = findViewById(R.id.btnTrade);
+        btnMoneyTransfer = findViewById(R.id.btnMoneyTransfer );
+
         btnLogout = findViewById(R.id.btnLogout);
 
         // Display initial data
@@ -58,6 +63,17 @@ public class BrokerPortfolioActivity extends AppCompatActivity {
         // Wallet activity
         btnWallet.setOnClickListener(v -> {
             Intent walletIntent = new Intent(BrokerPortfolioActivity.this, walletActivity.class);
+            walletIntent.putExtra("username", username); // Pass username
+            startActivity(walletIntent);
+        });
+        btnMoneyTransfer.setOnClickListener(v -> {
+            Intent walletIntent = new Intent(BrokerPortfolioActivity.this, MoneyTransferActivity.class);
+            walletIntent.putExtra("username", username); // Pass username
+            startActivity(walletIntent);
+        });
+
+        btnTrade.setOnClickListener(v -> {
+            Intent walletIntent = new Intent(BrokerPortfolioActivity.this, StockQuantityActivity.class);
             walletIntent.putExtra("username", username); // Pass username
             startActivity(walletIntent);
         });
@@ -74,6 +90,21 @@ public class BrokerPortfolioActivity extends AppCompatActivity {
             finish();
         });
     }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        reloadBrokerData();
+        displayBrokerDetails();
+    }
+
+    private void reloadBrokerData() {
+        // Reload the broker object from the database
+        currentBroker = (Broker) GeneralAccount.getAccount(username);
+        if (currentBroker != null) {
+            currentBroker.loadInvestments(new DatabaseHelper(this));
+        }
+    }
+
 
     private void displayBrokerDetails() {
         currentBroker.loadInvestments(new DatabaseHelper(this));

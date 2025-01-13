@@ -38,8 +38,8 @@ public class GeneralAccount {
         return type;
     }
 
-    public String getId() {
-        return String.valueOf(id);
+    public int getId() {
+        return id;
     }
 
     public String getMail() {

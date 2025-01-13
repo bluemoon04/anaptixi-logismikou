@@ -36,6 +36,25 @@ public class Broker extends GeneralAccount {
         dbHelper.addInvestment(this.getUsername(), investor.getUsername(), amount);
         loadInvestments(dbHelper); // Refresh investments from the database
     }
+    public void executeTransaction(BrokerTransaction transaction) {
+        String type = transaction.getTransactionType();
+        Stock stock = transaction.getStock();
+        int quantity = transaction.getQuantity();
+
+        if (type.equalsIgnoreCase("BUY")) {
+            if (stock.getPrice()*quantity <= wallet.getBalance()){
+                wallet.withdraw(stock.getPrice()*quantity);
+                stockQuantity.addStock(transaction);
+                System.out.println("Bought " + quantity + " shares of " + stock.getName() + ".");}
+        } else if (type.equalsIgnoreCase("SELL")) {
+            if(stockQuantity.removeStock(transaction)) {
+                wallet.deposit(stock.getPrice()*quantity);
+                System.out.println("Sold " + quantity + " shares of " + stock.getName() + ".");}
+        } else {
+            System.out.println("Invalid transaction type. Must be 'BUY' or 'SELL'.");
+        }
+    }
+
 
     public StockQuantity getStockQuantity() {
         return stockQuantity;

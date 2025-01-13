@@ -41,6 +41,19 @@
         android:layout_height="wrap_content"
         android:text="View Investments" />
 
+    <Button
+        android:id="@+id/btnTrade"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Trade" />
+
+    <Button
+        android:id="@+id/btnMoneyTransfer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Money Transfer" />
+
+
 
     <Button
         android:id="@+id/btnLogout"

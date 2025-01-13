@@ -25,12 +25,24 @@ public class MoneyTransfer {
             return false;
         }
     }
-    public void executeTransferbroker() {
+    public void executeTransferbroker(DatabaseHelper dbHelper) {
         if (receiver.getWallet().getBalance() >= this.money) {
-            receiver.withdrawMoney(money);
-            sender.addMoney(money);
+            receiver.withdrawMoney(money); // Deduct money from broker
+            sender.addMoney(money); // Add money to investor
+
+            // Update broker's investment for the investor
+            double currentInvestment = receiver.getInvestments().get(sender);
+            double newInvestment = currentInvestment - money;
+
+            if (newInvestment > 0) {
+                receiver.getInvestments().put(sender, newInvestment);
+                dbHelper.updateInvestment(receiver.getUsername(), sender.getUsername(), newInvestment);
+            } else {
+                receiver.getInvestments().remove(sender);
+                dbHelper.deleteInvestment(receiver.getUsername(), sender.getUsername());
+            }
         } else {
-            System.out.println("Insufficient funds in receiver's wallet.");
+            System.out.println("Insufficient funds in broker's wallet.");
         }
     }
 

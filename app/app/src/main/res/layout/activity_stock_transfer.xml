@@ -14,7 +14,7 @@
         android:layout_marginBottom="16dp"/>
     <!-- Broker Spinner -->
     <Spinner
-        android:id="@+id/brokerSpinner"
+        android:id="@+id/accountSpinner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"/>
@@ -39,7 +39,7 @@
 
     <!-- Back to Wallet Button -->
     <Button
-        android:id="@+id/backToWalletButton"
+        android:id="@+id/backButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Back to Wallet"/>

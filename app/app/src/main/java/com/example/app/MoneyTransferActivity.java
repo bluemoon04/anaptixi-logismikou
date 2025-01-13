@@ -2,7 +2,6 @@ package com.example.app;
 
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -19,19 +18,20 @@ import com.example.app.domain.investor;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class MoneyTransferActivity extends AppCompatActivity {
 
     private TextView senderBalanceTextView;
-    private Spinner brokerSpinner;
+    private Spinner accountSpinner;
     private EditText transferAmountEditText;
     private Button transferButton;
-    private Button backToWalletButton;
+    private Button backButton;
 
     private String username;
     private WalletDatabaseHelper walletDatabaseHelper;
     private DatabaseHelper databaseHelper;
-    private investor currentInvestor;
+    private GeneralAccount currentAccount;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,10 +40,10 @@ public class MoneyTransferActivity extends AppCompatActivity {
 
         // Initialize views
         senderBalanceTextView = findViewById(R.id.receiverBalanceTextView);
-        brokerSpinner = findViewById(R.id.brokerSpinner);
+        accountSpinner = findViewById(R.id.accountSpinner);
         transferAmountEditText = findViewById(R.id.transferAmountEditText);
         transferButton = findViewById(R.id.transferButton);
-        backToWalletButton = findViewById(R.id.backToWalletButton);
+        backButton = findViewById(R.id.backButton);
 
         // Initialize database helpers
         walletDatabaseHelper = new WalletDatabaseHelper(this);
@@ -57,67 +57,79 @@ public class MoneyTransferActivity extends AppCompatActivity {
             return;
         }
 
-        // Initialize current investor
-        investor account = (investor) databaseHelper.getAccount(username);
-        if (account instanceof investor) {
-            currentInvestor = (investor) account;
-        } else {
-            Toast.makeText(this, "Invalid account type for username.", Toast.LENGTH_SHORT).show();
+        // Initialize current account
+        currentAccount = databaseHelper.getAccount(username);
+        if (currentAccount == null) {
+            Toast.makeText(this, "Account not found.", Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
 
-        // Populate broker spinner
-        populateBrokerSpinner();
+        // Populate account spinner
+        populateAccountSpinner();
 
         // Display the initial balance
         updateBalance();
 
         // Set up transfer button functionality
-        transferButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                handleTransfer();
-            }
-        });
+        transferButton.setOnClickListener(v -> handleTransfer());
 
-        // Set up back-to-wallet button functionality
-        backToWalletButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                finish(); // Close the activity and return to the previous screen
-            }
-        });
+        // Set up back button functionality
+        backButton.setOnClickListener(v -> finish()); // Close the activity and return to the previous screen
     }
 
     private void updateBalance() {
         // Get balance from WalletDatabaseHelper
         double balance = walletDatabaseHelper.getBalance(username);
-        currentInvestor.getWallet().setBalance(balance);
-        senderBalanceTextView.setText("Sender Balance: $" + balance);
+        if (currentAccount instanceof investor) {
+            ((investor) currentAccount).getWallet().setBalance(balance);
+        } else if (currentAccount instanceof Broker) {
+            ((Broker) currentAccount).getWallet().setBalance(balance);
+        }
+        senderBalanceTextView.setText("Balance: $" + balance);
     }
 
-    private void populateBrokerSpinner() {
-        // Fetch brokers from the database
-        List<String> brokers = databaseHelper.getBrokers();
-        if (brokers.isEmpty()) {
-            Toast.makeText(this, "No brokers available.", Toast.LENGTH_SHORT).show();
+    private void populateAccountSpinner() {
+        List<String> accounts = new ArrayList<>();
+
+        if (currentAccount instanceof Broker) {
+            Broker broker = (Broker) currentAccount;
+            broker.loadInvestments(databaseHelper);
+
+            // Add managed clients (investors)
+            for (Map.Entry<investor, Double> entry : broker.getInvestments().entrySet()) {
+                accounts.add(entry.getKey().getUsername());
+            }
+
+            // Add other brokers
+            List<String> brokers = databaseHelper.getBrokers();
+            for (String brokerUsername : brokers) {
+                if (!brokerUsername.equals(username)) { // Exclude the current broker
+                    accounts.add(brokerUsername);
+                }
+            }
+        } else if (currentAccount instanceof investor) {
+            // Add brokers for investors
+            accounts = databaseHelper.getBrokers();
+        }
+
+        if (accounts.isEmpty()) {
+            Toast.makeText(this, "No accounts available for transactions.", Toast.LENGTH_SHORT).show();
             return;
         }
 
         // Create adapter for spinner
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, brokers);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, accounts);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        brokerSpinner.setAdapter(adapter);
+        accountSpinner.setAdapter(adapter);
     }
 
     private void handleTransfer() {
-        // Get the selected broker
-        String selectedBrokerUsername = brokerSpinner.getSelectedItem().toString();
+        // Get the selected account
+        String selectedAccountUsername = accountSpinner.getSelectedItem().toString();
 
         // Get the transfer amount input
         String transferAmountText = transferAmountEditText.getText().toString().trim();
-
         if (TextUtils.isEmpty(transferAmountText)) {
             Toast.makeText(this, "Please enter an amount to transfer.", Toast.LENGTH_SHORT).show();
             return;
@@ -135,47 +147,50 @@ public class MoneyTransferActivity extends AppCompatActivity {
             Toast.makeText(this, "Amount must be greater than zero.", Toast.LENGTH_SHORT).show();
             return;
         }
-
+        GeneralAccount selectedAccount = databaseHelper.getAccount(selectedAccountUsername);
+        if (selectedAccount == null) {
+            Toast.makeText(this, "Selected account not found.", Toast.LENGTH_SHORT).show();
+            return;
+        }
         // Get current balance
         double currentBalance = walletDatabaseHelper.getBalance(username);
         if (currentBalance < amountToTransfer) {
-            Toast.makeText(this, "Insufficient funds in sender's wallet.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Insufficient funds.", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        // Fetch broker details
-        Broker brokerAccount = databaseHelper.getBroker(selectedBrokerUsername);
-        if (!(brokerAccount instanceof Broker)) {
-            Toast.makeText(this, "Selected account is not a broker.", Toast.LENGTH_SHORT).show();
-            return;
-        }
-        Broker selectedBroker = (Broker) brokerAccount;
-        if (selectedBroker == null) {
-            Toast.makeText(this, "Selected broker not found.", Toast.LENGTH_SHORT).show();
-            return;
-        }
+        // Fetch the selected account
 
-        // Execute the transfer using MoneyTransfer
-        MoneyTransfer moneyTransfer = new MoneyTransfer(currentInvestor, selectedBroker, amountToTransfer);
-        if(moneyTransfer.executeTransfer(databaseHelper)){
-            Toast.makeText(this, "Transfer successful to " + selectedBrokerUsername + "!"+ selectedBroker.getInvestments().isEmpty(), Toast.LENGTH_SHORT).show();
-            walletDatabaseHelper.withdraw(username, amountToTransfer);
-            walletDatabaseHelper.deposit(selectedBrokerUsername, amountToTransfer);
-            updateBalance();
 
-        }else{
-            if(selectedBroker.getMinimumAmount()>amountToTransfer){
-                Toast.makeText(this, "The " + selectedBrokerUsername + " doesn't except less than"+selectedBroker.getMinimumAmount(), Toast.LENGTH_SHORT).show();
-            }else{
-                Toast.makeText(this, "Insufficient funds in sender's wallet. "+currentInvestor.getWallet().getBalance(), Toast.LENGTH_SHORT).show();
+        // Execute the transfer using appropriate method
+        if (currentAccount instanceof investor && selectedAccount instanceof Broker) {
+            // Investor to Broker
+            MoneyTransfer moneyTransfer = new MoneyTransfer((investor) currentAccount, (Broker) selectedAccount, amountToTransfer);
+            if (moneyTransfer.executeTransfer(databaseHelper)) {
+                finalizeTransfer(selectedAccountUsername, amountToTransfer);
+            } else {
+                Toast.makeText(this, "Transfer failed. Check funds or account conditions.", Toast.LENGTH_SHORT).show();
             }
+        } else if (currentAccount instanceof Broker && selectedAccount instanceof investor) {
+            if(((Broker) currentAccount).getInvestments().get(selectedAccount)>= amountToTransfer) {
+                MoneyTransfer moneyTransfer = new MoneyTransfer((investor) selectedAccount, (Broker) currentAccount, amountToTransfer);
+                moneyTransfer.executeTransferbroker(databaseHelper);
+                double old_money = ((Broker) currentAccount).getInvestments().get(selectedAccount);
+                ((Broker) currentAccount).getInvestments().replace((investor) selectedAccount,old_money-amountToTransfer);
+                Toast.makeText(this, ((Broker) currentAccount).getInvestments().get(selectedAccount)+"", Toast.LENGTH_SHORT).show();
+                finalizeTransfer(selectedAccountUsername, amountToTransfer);
+            }else{
+                Toast.makeText(this, "Investors insufficient funds.", Toast.LENGTH_SHORT).show();
+            }
+        } else {
+            Toast.makeText(this, "Unsupported transfer type.", Toast.LENGTH_SHORT).show();
         }
+    }
 
-        // Update the database
-
-        // Update the balance on the UI
-
-        // Notify the user of successful transfer
-
+    private void finalizeTransfer(String selectedAccountUsername, double amountToTransfer) {
+        walletDatabaseHelper.withdraw(username, amountToTransfer);
+        walletDatabaseHelper.deposit(selectedAccountUsername, amountToTransfer);
+        updateBalance();
+        Toast.makeText(this, "Transfer successful to " + selectedAccountUsername + ".", Toast.LENGTH_SHORT).show();
     }
 }

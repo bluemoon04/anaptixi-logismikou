@@ -119,6 +119,7 @@ public class PortfolioActivity extends AppCompatActivity {
 
     }
 
+
     private void displayAccountDetails(String username) {
         // Get the balance from the WalletDatabaseHelper
         double balance = walletDatabaseHelper.getBalance(username);
