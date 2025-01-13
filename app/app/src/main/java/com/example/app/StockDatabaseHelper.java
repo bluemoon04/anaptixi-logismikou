@@ -1,5 +1,6 @@
 package com.example.app;
 
+import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
@@ -12,16 +13,21 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class StockDatabaseHelper extends SQLiteOpenHelper {
 
-    private static final String DATABASE_NAME = "stocks.db";
+    private static final String DATABASE_NAME = "stock_transactions_db";
     private static final int DATABASE_VERSION = 1;
-
-    private static final String TABLE_STOCKS = "stocks";
-    private static final String COLUMN_NAME = "name";
+    private static final String TABLE_NAME = "stock_transactions";
+    private static final String COLUMN_USERNAME = "username";
+    private static final String COLUMN_STOCK_NAME = "stock_name";
+    private static final String COLUMN_TRANSACTION_TYPE = "transaction_type";  // BUY or SELL
+    private static final String COLUMN_QUANTITY = "quantity";
     private static final String COLUMN_PRICE = "price";
+    private static final String COLUMN_TIMESTAMP = "timestamp";
 
     private final Context context;
     private final String databasePath;
@@ -34,52 +40,35 @@ public class StockDatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        // This method is called if the database is not already present.
-        String createTable = "CREATE TABLE " + TABLE_STOCKS + " (" +
-                COLUMN_NAME + " TEXT PRIMARY KEY, " +
-                COLUMN_PRICE + " REAL)";
-        db.execSQL(createTable);
+        String CREATE_TABLE = "CREATE TABLE " + TABLE_NAME + "(" +
+                COLUMN_USERNAME + " TEXT, " +
+                COLUMN_STOCK_NAME + " TEXT, " +
+                COLUMN_TRANSACTION_TYPE + " TEXT, " +
+                COLUMN_QUANTITY + " INTEGER, " +
+                COLUMN_PRICE + " REAL, " +
+                COLUMN_TIMESTAMP + " TIMESTAMP DEFAULT CURRENT_TIMESTAMP)";
+        db.execSQL(CREATE_TABLE);
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // Handle database upgrade
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_STOCKS);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_NAME);
         onCreate(db);
     }
 
-    public List<Stock> getAllStocks() {
-        List<Stock> stocks = new ArrayList<>();
-        SQLiteDatabase db = this.getReadableDatabase();
-
-        Cursor cursor = db.query(TABLE_STOCKS, null, null, null, null, null, null);
-        if (cursor.moveToFirst()) {
-            do {
-                String name = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_NAME));
-                double price = cursor.getDouble(cursor.getColumnIndexOrThrow(COLUMN_PRICE));
-                stocks.add(new Stock(name, price));
-            } while (cursor.moveToNext());
-        }
-        cursor.close();
-        return stocks;
-    }
-
     public void copyDatabaseFromAssets() {
-        // Check if the database file already exists
         if (doesDatabaseExist()) {
-            return; // Database already exists; no need to copy
+            return;
         }
 
         try (InputStream inputStream = context.getAssets().open(DATABASE_NAME);
              OutputStream outputStream = new FileOutputStream(databasePath)) {
 
-            // Ensure the directory exists
             File databaseDir = new File(databasePath).getParentFile();
             if (databaseDir != null && !databaseDir.exists()) {
                 databaseDir.mkdirs();
             }
 
-            // Copy the database file
             byte[] buffer = new byte[1024];
             int length;
             while ((length = inputStream.read(buffer)) > 0) {
@@ -95,5 +84,59 @@ public class StockDatabaseHelper extends SQLiteOpenHelper {
     private boolean doesDatabaseExist() {
         File databaseFile = new File(databasePath);
         return databaseFile.exists();
+    }
+
+    public void addStockTransaction(String username, String stockName, String transactionType, int quantity, double price) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COLUMN_USERNAME, username);
+        values.put(COLUMN_STOCK_NAME, stockName);
+        values.put(COLUMN_TRANSACTION_TYPE, transactionType);
+        values.put(COLUMN_QUANTITY, quantity);
+        values.put(COLUMN_PRICE, price);
+
+        db.insert(TABLE_NAME, null, values);
+        db.close();
+    }
+
+    public Map<String, Integer> getUserStockHoldings(String username) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Map<String, Integer> stockHoldings = new HashMap<>();
+
+        String query = "SELECT " + COLUMN_STOCK_NAME + ", SUM(CASE " + COLUMN_TRANSACTION_TYPE +
+                " WHEN 'BUY' THEN " + COLUMN_QUANTITY +
+                " WHEN 'SELL' THEN -" + COLUMN_QUANTITY +
+                " ELSE 0 END) AS total_quantity FROM " + TABLE_NAME +
+                " WHERE " + COLUMN_USERNAME + "=? GROUP BY " + COLUMN_STOCK_NAME;
+
+        Cursor cursor = db.rawQuery(query, new String[]{username});
+        if (cursor.moveToFirst()) {
+            do {
+                String stockName = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_STOCK_NAME));
+                int totalQuantity = cursor.getInt(cursor.getColumnIndexOrThrow("total_quantity"));
+                if (totalQuantity > 0) {
+                    stockHoldings.put(stockName, totalQuantity);
+                }
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return stockHoldings;
+    }
+
+    public List<Stock> getAllStocks() {
+        List<Stock> stockList = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        String query = "SELECT DISTINCT " + COLUMN_STOCK_NAME + ", " + COLUMN_PRICE + " FROM " + TABLE_NAME;
+        Cursor cursor = db.rawQuery(query, null);
+        if (cursor.moveToFirst()) {
+            do {
+                String stockName = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_STOCK_NAME));
+                double stockPrice = cursor.getDouble(cursor.getColumnIndexOrThrow(COLUMN_PRICE));
+                stockList.add(new Stock(stockName, stockPrice));
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return stockList;
     }
 }
