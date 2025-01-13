@@ -179,8 +179,16 @@ public class BrokerStockQuantityActivity extends AppCompatActivity {
     }
 
     private void performSellTrade(String clientUsername) {
-        // Similar logic for selling stocks
-        Toast.makeText(this, "Sell functionality for brokers is not yet implemented.", Toast.LENGTH_SHORT).show();
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Select Stock to Sell");
+
+        String[] stockNames = availableStocks.keySet().toArray(new String[0]);
+        builder.setItems(stockNames, (dialog, which) -> {
+            String selectedStock = stockNames[which];
+            showQuantityDialog("SELL", selectedStock, clientUsername);
+        });
+
+        builder.show();
     }
 
     private void displayTotalValue() {
