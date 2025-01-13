@@ -15,7 +15,7 @@ public class MoneyTransfer {
     }
 
     public boolean executeTransfer(DatabaseHelper dbHelper) {
-        if (sender.getWallet().getBalance() >= this.money && receiver.getMinimumAmount()<this.money) {
+        if (sender.getWallet().getBalance() >= this.money && this.money >= receiver.getMinimumAmount()) {
             sender.withdrawMoney(money);
             receiver.addMoney(money);
             receiver.addInvestor(sender,money,dbHelper);

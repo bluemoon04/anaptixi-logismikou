@@ -12,60 +12,60 @@ import com.example.app.domain.GeneralAccount;
 import com.example.app.domain.Broker;
 import com.example.app.domain.investor;
 
-public class SignInActivity extends AppCompatActivity {
+public class SignInActivity extends AppCompatActivity implements SignInView {
+    private SignInPresenter presenter;
+    private EditText etUsername;
+    private EditText etPassword;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_sign_in);
 
-        // Initialize database
         GeneralAccount.initializeDatabase(this);
 
-        EditText etUsername = findViewById(R.id.etUsername);
-        EditText etPassword = findViewById(R.id.etPassword);
+        etUsername = findViewById(R.id.etUsername);
+        etPassword = findViewById(R.id.etPassword);
         Button btnSignIn = findViewById(R.id.btnSignIn);
         Button btnRegister = findViewById(R.id.btnRegister);
 
-        // Sign-in button functionality
+        presenter = new SignInPresenter(this);
+
         btnSignIn.setOnClickListener(v -> {
             String username = etUsername.getText().toString().trim();
             String password = etPassword.getText().toString().trim();
-
-            // Validate input
-            if (username.isEmpty() || password.isEmpty()) {
-                Toast.makeText(SignInActivity.this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            // Perform sign-in using GeneralAccount and database
-            GeneralAccount account = GeneralAccount.getAccount(username);
-
-            if (account != null && account.getPassword().equals(password)) {
-                Toast.makeText(SignInActivity.this, "Sign-in successful", Toast.LENGTH_SHORT).show();
-
-                // Determine account type and redirect
-                if (account instanceof Broker) {
-                    Intent brokerIntent = new Intent(SignInActivity.this, BrokerPortfolioActivity.class);
-                    brokerIntent.putExtra("username", username); // Pass the username to the activity
-                    startActivity(brokerIntent);
-                } else if (account instanceof investor) {
-                    Intent investorIntent = new Intent(SignInActivity.this, PortfolioActivity.class);
-                    investorIntent.putExtra("username", username); // Pass the username to the activity
-                    startActivity(investorIntent);
-                } else {
-                    Toast.makeText(SignInActivity.this, "Unknown account type.", Toast.LENGTH_SHORT).show();
-                }
-                finish(); // Close the SignInActivity to prevent navigating back to it
-            } else {
-                Toast.makeText(SignInActivity.this, "Invalid username or password", Toast.LENGTH_SHORT).show();
-            }
+            presenter.handleSignIn(username, password);
         });
 
-        // Redirect to RegisterActivity
-        btnRegister.setOnClickListener(v -> {
-            Intent registerIntent = new Intent(SignInActivity.this, RegisterActivity.class);
-            startActivity(registerIntent);
-        });
+        btnRegister.setOnClickListener(v -> presenter.navigateToRegister());
+    }
+
+    @Override
+    public void showSignInSuccess(String username) {
+        Toast.makeText(this, "Sign-in successful", Toast.LENGTH_SHORT).show();
+        Intent intent;
+        GeneralAccount account = GeneralAccount.getAccount(username);
+        if (account instanceof Broker) {
+            intent = new Intent(this, BrokerPortfolioActivity.class);
+        } else if (account instanceof investor) {
+            intent = new Intent(this, PortfolioActivity.class);
+        } else {
+            Toast.makeText(this, "Unknown account type.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        intent.putExtra("username", username);
+        startActivity(intent);
+        finish();
+    }
+
+    @Override
+    public void showSignInError(String message) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    public void navigateToRegister() {
+        Intent intent = new Intent(this, RegisterActivity.class);
+        startActivity(intent);
     }
 }
