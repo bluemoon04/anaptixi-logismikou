@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/tv_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Broker Stock Management"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Results TextView -->
+    <TextView
+        android:id="@+id/tv_results"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Client Investments or Stock Details"
+        android:textSize="16sp"
+        android:layout_marginBottom="16dp"
+        android:padding="8dp"
+        android:background="#EFEFEF"
+        android:layout_marginTop="8dp" />
+
+    <!-- Display Stocks Button -->
+    <Button
+        android:id="@+id/btn_display_stocks"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Display Investments"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Add Stock Button -->
+    <Button
+        android:id="@+id/btn_add_stock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Buy Stock"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Remove Stock Button -->
+    <Button
+        android:id="@+id/btn_remove_stock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Sell Stock"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Display Total Value Button -->
+    <Button
+        android:id="@+id/btn_display_total_value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Display Total Value"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Show Balance Button -->
+    <Button
+        android:id="@+id/btn_show_balance"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Show Wallet Balance"
+        android:layout_marginBottom="8dp" />
+
+</LinearLayout>
