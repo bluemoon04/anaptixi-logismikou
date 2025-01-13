@@ -28,6 +28,7 @@
         <activity android:name=".walletActivity" android:exported="true" />
         <activity android:name=".Automatic_Buy_Sell_Activity" />
         <activity android:name=".BrokerPortfolioActivity" />
+        <activity android:name=".BrokerStockQuantityActivity" />
 
 
         <!-- Stock List Activity -->

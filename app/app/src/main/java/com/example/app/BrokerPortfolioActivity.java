@@ -73,7 +73,7 @@ public class BrokerPortfolioActivity extends AppCompatActivity {
         });
 
         btnTrade.setOnClickListener(v -> {
-            Intent walletIntent = new Intent(BrokerPortfolioActivity.this, StockQuantityActivity.class);
+            Intent walletIntent = new Intent(BrokerPortfolioActivity.this, BrokerStockQuantityActivity.class);
             walletIntent.putExtra("username", username); // Pass username
             startActivity(walletIntent);
         });

@@ -24,6 +24,14 @@ public class Broker extends GeneralAccount {
         this.stockQuantity = new StockQuantity();
         this.wallet = new Wallet();
     }
+    public investor getClientByUsername(String clientUsername) {
+        for (investor client : investments.keySet()) {
+            if (client.getUsername().equals(clientUsername)) {
+                return client;
+            }
+        }
+        return null; // Return null if the client is not found
+    }
 
 
 
