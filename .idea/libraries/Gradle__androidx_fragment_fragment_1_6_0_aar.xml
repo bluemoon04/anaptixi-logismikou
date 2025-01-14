@@ -1,12 +1,12 @@
 <component name="libraryTable">
   <library name="Gradle: androidx.fragment:fragment:1.6.0@aar" external-system-id="GRADLE">
     <ANNOTATIONS>
-      <root url="jar://$USER_HOME$/.gradle/caches/8.9/transforms/f8a26e5ad08112ed8cae324e83ccf7af/transformed/fragment-1.6.0/annotations.zip!/" />
+      <root url="jar://$USER_HOME$/.gradle/caches/8.10/transforms/80a5834ac6fa4e684ddb137c0a98d813/transformed/fragment-1.6.0/annotations.zip!/" />
     </ANNOTATIONS>
     <CLASSES>
-      <root url="jar://$USER_HOME$/.gradle/caches/8.9/transforms/f8a26e5ad08112ed8cae324e83ccf7af/transformed/fragment-1.6.0/jars/classes.jar!/" />
-      <root url="file://$USER_HOME$/.gradle/caches/8.9/transforms/f8a26e5ad08112ed8cae324e83ccf7af/transformed/fragment-1.6.0/res" />
-      <root url="file://$USER_HOME$/.gradle/caches/8.9/transforms/f8a26e5ad08112ed8cae324e83ccf7af/transformed/fragment-1.6.0/AndroidManifest.xml" />
+      <root url="file://$USER_HOME$/.gradle/caches/8.10/transforms/80a5834ac6fa4e684ddb137c0a98d813/transformed/fragment-1.6.0/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/8.10/transforms/80a5834ac6fa4e684ddb137c0a98d813/transformed/fragment-1.6.0/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/8.10/transforms/80a5834ac6fa4e684ddb137c0a98d813/transformed/fragment-1.6.0/res" />
     </CLASSES>
     <JAVADOC />
     <SOURCES>
