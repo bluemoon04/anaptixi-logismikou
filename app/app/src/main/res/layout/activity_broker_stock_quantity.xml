@@ -68,5 +68,11 @@
         android:layout_height="wrap_content"
         android:text="Show Wallet Balance"
         android:layout_marginBottom="8dp" />
+    <Button
+        android:id="@+id/btn_display_broker_stocks"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Display Stocks"
+        android:layout_marginBottom="8dp" />
 
 </LinearLayout>

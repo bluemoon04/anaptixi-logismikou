@@ -26,6 +26,8 @@ public class BrokerStockQuantityActivity extends AppCompatActivity {
     private Broker currentBroker;
     private String currentUsername;
     private StockDatabaseHelper stockDatabaseHelper;
+    private WalletDatabaseHelper walletDatabaseHelper;
+    private Button btn_display_broker_stocks;
 
     // Available stocks (replace with dynamic retrieval if needed)
     private final Map<String, Double> availableStocks = new HashMap<String, Double>() {{
@@ -47,6 +49,9 @@ public class BrokerStockQuantityActivity extends AppCompatActivity {
         Button removeStockButton = findViewById(R.id.btn_remove_stock);
         Button displayTotalValueButton = findViewById(R.id.btn_display_total_value);
         Button showBalanceButton = findViewById(R.id.btn_show_balance);
+        Button btnDisplayBrokerStocks = findViewById(R.id.btn_display_broker_stocks);
+
+        walletDatabaseHelper = new WalletDatabaseHelper(this);
 
         stockDatabaseHelper = new StockDatabaseHelper(this);
 
@@ -69,6 +74,7 @@ public class BrokerStockQuantityActivity extends AppCompatActivity {
         removeStockButton.setOnClickListener(v -> selectInvestorForTrade("SELL"));
         displayTotalValueButton.setOnClickListener(v -> displayTotalValue());
         showBalanceButton.setOnClickListener(v -> showBalance());
+        btnDisplayBrokerStocks.setOnClickListener(v -> displayBrokerStocks(currentUsername));
     }
 
     private void displayStocks() {
@@ -149,6 +155,8 @@ public class BrokerStockQuantityActivity extends AppCompatActivity {
 
                     // Update the client's investment
                     investor client = currentBroker.getClientByUsername(clientUsername);
+                    Double balance = walletDatabaseHelper.getBalance(currentUsername);
+                    currentBroker.getWallet().setBalance(balance);
                     if (client == null) {
                         Log.e("BrokerActivity", "Client is null for username: " + clientUsername);
                         Toast.makeText(this, "Client not found.", Toast.LENGTH_SHORT).show();
@@ -161,7 +169,8 @@ public class BrokerStockQuantityActivity extends AppCompatActivity {
                         // Log the transaction
                         BrokerTransaction brokerTransaction = new BrokerTransaction("BUY", new Stock(stockName, stockPrice), quantity, client.getId());
                         currentBroker.executeTransaction(brokerTransaction);
-
+                        walletDatabaseHelper.withdraw(currentUsername,quantity*stockPrice);
+                        stockDatabaseHelper.addStockTransaction(currentUsername,stockName,"BUY",quantity,stockPrice);
                         Toast.makeText(this, "Bought " + quantity + " shares of " + stockName + " for client: " + clientUsername, Toast.LENGTH_SHORT).show();
                     }
                 } else {
@@ -182,14 +191,79 @@ public class BrokerStockQuantityActivity extends AppCompatActivity {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Select Stock to Sell");
 
-        String[] stockNames = availableStocks.keySet().toArray(new String[0]);
+        // Ανάκτηση μετοχών από τη βάση δεδομένων
+        Map<String, Integer> userStocks = stockDatabaseHelper.getUserStockHoldings(currentUsername);
+
+        if (userStocks.isEmpty()) {
+            Toast.makeText(this, "No stocks available to sell.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String[] stockNames = userStocks.keySet().toArray(new String[0]);
         builder.setItems(stockNames, (dialog, which) -> {
             String selectedStock = stockNames[which];
-            showQuantityDialog("SELL", selectedStock, clientUsername);
+
+            // Έλεγχος ποσότητας που είναι διαθέσιμη
+            int availableQuantity = userStocks.getOrDefault(selectedStock, 0);
+            if (availableQuantity <= 0) {
+                Toast.makeText(this, "No available shares to sell for " + selectedStock, Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            showSellQuantityDialog(selectedStock, clientUsername, availableQuantity);
         });
 
         builder.show();
     }
+
+    private void showSellQuantityDialog(String stockName, String clientUsername, int availableQuantity) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Enter Quantity to Sell for " + stockName + " (Available: " + availableQuantity + ")");
+
+        final EditText quantityInput = new EditText(this);
+        quantityInput.setInputType(InputType.TYPE_CLASS_NUMBER);
+        builder.setView(quantityInput);
+
+        builder.setPositiveButton("SELL", (dialog, which) -> {
+            String quantityText = quantityInput.getText().toString().trim();
+            if (!quantityText.isEmpty()) {
+                int sellQuantity = Integer.parseInt(quantityText);
+
+                if (sellQuantity > availableQuantity) {
+                    Toast.makeText(this, "Not enough shares available to sell.", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                double stockPrice = availableStocks.getOrDefault(stockName, 0.0);
+                double totalRevenue = stockPrice * sellQuantity;
+
+                // Επικαιροποίηση μετοχών στη βάση δεδομένων
+                stockDatabaseHelper.addStockTransaction(currentUsername, stockName, "SELL", sellQuantity, stockPrice);
+
+                // Προσθήκη των χρημάτων στο πορτοφόλι
+                walletDatabaseHelper.deposit(currentUsername, totalRevenue);
+
+                // Ενημέρωση της επένδυσης του πελάτη
+                investor client = currentBroker.getClientByUsername(clientUsername);
+                if (client != null) {
+                    double newInvestment = currentBroker.getInvestments().getOrDefault(client, 0.0) + totalRevenue;
+                    currentBroker.getInvestments().put(client, newInvestment);
+
+                    Toast.makeText(this, "Sold " + sellQuantity + " shares of " + stockName + " for client: " + clientUsername, Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(this, "Client not found.", Toast.LENGTH_SHORT).show();
+                }
+
+                displayStocks();
+            } else {
+                Toast.makeText(this, "Quantity is required.", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());
+        builder.show();
+    }
+
 
     private void displayTotalValue() {
         double totalInvestments = currentBroker.getInvestments().values().stream()
@@ -202,5 +276,19 @@ public class BrokerStockQuantityActivity extends AppCompatActivity {
     private void showBalance() {
         double balance = currentBroker.getWallet().getBalance();
         resultsTextView.setText("Current Balance: $" + balance);
+    }
+    public void displayBrokerStocks(String username) {
+        Map<String, Integer> stockHoldings = stockDatabaseHelper.getUserStockHoldings(username);
+        StringBuilder result = new StringBuilder("Current Stock Portfolio:\n");
+
+        if (stockHoldings.isEmpty()) {
+            result.append("No stocks available.");
+        } else {
+            for (Map.Entry<String, Integer> entry : stockHoldings.entrySet()) {
+                result.append("Stock: ").append(entry.getKey())
+                        .append(", Quantity: ").append(entry.getValue()).append("\n");
+            }
+        }
+        resultsTextView.setText(result.toString());
     }
 }

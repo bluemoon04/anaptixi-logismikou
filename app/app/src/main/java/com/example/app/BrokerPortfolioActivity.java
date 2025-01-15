@@ -15,6 +15,7 @@ import com.example.app.domain.StockQuantity;
 import com.example.app.domain.investor;
 
 import java.util.List;
+import java.util.Map;
 
 public class BrokerPortfolioActivity extends AppCompatActivity {
 
@@ -26,9 +27,12 @@ public class BrokerPortfolioActivity extends AppCompatActivity {
     private Button btnViewInvestments;
     private Button btnLogout;
     private Button btnMoneyTransfer;
+    private Button btn_display_stocks;
+
     private Broker currentBroker;
 
     private String username;
+    private WalletDatabaseHelper walletDatabaseHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,6 +58,8 @@ public class BrokerPortfolioActivity extends AppCompatActivity {
         btnViewInvestments = findViewById(R.id.btnViewInvestments);
         btnTrade = findViewById(R.id.btnTrade);
         btnMoneyTransfer = findViewById(R.id.btnMoneyTransfer );
+        WalletDatabaseHelper walletDatabaseHelper = new WalletDatabaseHelper(this);
+
 
         btnLogout = findViewById(R.id.btnLogout);
 
@@ -145,4 +151,5 @@ public class BrokerPortfolioActivity extends AppCompatActivity {
         builder.setPositiveButton("OK", null);
         builder.show();
     }
+
 }
