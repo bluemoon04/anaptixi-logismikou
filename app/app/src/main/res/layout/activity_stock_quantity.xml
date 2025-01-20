@@ -15,7 +15,7 @@
         android:textSize="24sp"
         android:textStyle="bold"
         android:layout_gravity="center_horizontal"
-        android:paddingBottom="16dp"
+        android:paddingBottom="48dp"
         android:textColor="#FFFFFF" />
 
     <!-- Κουμπιά σε δύο στήλες -->
@@ -24,7 +24,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center"
-        android:layout_marginBottom="16dp">
+        android:layout_marginBottom="48dp">
 
         <Button
             android:id="@+id/btn_display_stocks"
@@ -32,9 +32,10 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Display Stocks"
-            android:background="@android:color/transparent"
+
             android:textColor="#FFFFFF"
-            android:padding="12dp" />
+            android:padding="16dp"
+            android:layout_marginRight="8dp" />
 
         <Button
             android:id="@+id/btn_add_stock"
@@ -42,9 +43,10 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Add Stock"
-            android:background="@android:color/transparent"
+
             android:textColor="#FFFFFF"
-            android:padding="12dp" />
+            android:padding="16dp"
+            android:layout_marginLeft="8dp" />
     </LinearLayout>
 
     <LinearLayout
@@ -52,7 +54,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center"
-        android:layout_marginBottom="16dp">
+        android:layout_marginBottom="48dp">
 
         <Button
             android:id="@+id/btn_remove_stock"
@@ -60,9 +62,10 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Remove Stock"
-            android:background="@android:color/transparent"
+
             android:textColor="#FFFFFF"
-            android:padding="12dp" />
+            android:padding="16dp"
+            android:layout_marginRight="8dp" />
 
         <Button
             android:id="@+id/btn_display_total_value"
@@ -70,9 +73,10 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Display Total Value"
-            android:background="@android:color/transparent"
+
             android:textColor="#FFFFFF"
-            android:padding="12dp" />
+            android:padding="16dp"
+            android:layout_marginLeft="8dp" />
     </LinearLayout>
 
     <LinearLayout
@@ -80,7 +84,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center"
-        android:layout_marginBottom="16dp">
+        android:layout_marginBottom="48dp">
 
         <Button
             android:id="@+id/btn_show_balance"
@@ -88,9 +92,10 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Show Balance"
-            android:background="@android:color/transparent"
+
             android:textColor="#FFFFFF"
-            android:padding="12dp" />
+            android:padding="16dp"
+            android:layout_marginRight="8dp" />
 
         <Button
             android:id="@+id/btn_portofolio"
@@ -98,16 +103,17 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Portfolio"
-            android:background="@android:color/transparent"
+
             android:textColor="#FFFFFF"
-            android:padding="12dp" />
+            android:padding="16dp"
+            android:layout_marginLeft="8dp" />
     </LinearLayout>
 
     <!-- Περιοχή Κειμένου για Αποτελέσματα -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingTop="16dp">
+        android:paddingTop="48dp">
         <TextView
             android:id="@+id/tv_results"
             android:layout_width="wrap_content"

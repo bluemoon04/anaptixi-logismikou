@@ -9,9 +9,9 @@ import org.junit.Before;
 import com.example.app.domain.Broker;
 import com.example.app.domain.GeneralAccount;
 
-public class WalletPresenterTest {
+class WalletPresenterTest {
 
-    private WalletPresenter walletPresenter;
+     WalletPresenter walletPresenter;
     private WalletViewStub walletView;
     private WalletDAO walletDAO;
     private GeneralAccount account;

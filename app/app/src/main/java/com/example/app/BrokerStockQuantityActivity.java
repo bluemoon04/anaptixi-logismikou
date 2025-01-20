@@ -148,14 +148,15 @@ public class BrokerStockQuantityActivity extends AppCompatActivity {
                 int quantity = Integer.parseInt(quantityText);
                 double stockPrice = availableStocks.get(stockName);
                 double totalPrice = stockPrice * quantity;
-
+                Double balance = walletDatabaseHelper.getBalance(currentUsername);
+                currentBroker.getWallet().setBalance(balance);
                 if (transactionType.equals("BUY") && currentBroker.getWallet().getBalance() >= totalPrice) {
                     // Broker buys the stock for their portfoli
                     stockDatabaseHelper.addStockTransaction(currentUsername, stockName, "BUY", quantity, stockPrice);
 
                     // Update the client's investment
                     investor client = currentBroker.getClientByUsername(clientUsername);
-                    Double balance = walletDatabaseHelper.getBalance(currentUsername);
+                    balance = walletDatabaseHelper.getBalance(currentUsername);
                     currentBroker.getWallet().setBalance(balance);
                     if (client == null) {
                         Log.e("BrokerActivity", "Client is null for username: " + clientUsername);
@@ -274,7 +275,9 @@ public class BrokerStockQuantityActivity extends AppCompatActivity {
     }
 
     private void showBalance() {
-        double balance = currentBroker.getWallet().getBalance();
+        Double balance = walletDatabaseHelper.getBalance(currentUsername);
+        currentBroker.getWallet().setBalance(balance);
+        balance = currentBroker.getWallet().getBalance();
         resultsTextView.setText("Current Balance: $" + balance);
     }
     public void displayBrokerStocks(String username) {
