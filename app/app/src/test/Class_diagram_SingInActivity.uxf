@@ -1,0 +1,24 @@
+<diagram program="umletino" version="15.1"><zoom_level>10</zoom_level><help_text>Space for diagram notes</help_text><element><id>UMLClass</id><coordinates><x>180</x><y>120</y><w>240</w><h>140</h></coordinates><panel_attributes>_SignInActivity_
+--
+ - presenter: SignInPresenter
+ - etUsername: EditText
+ - etPassword: EditText
+--
+  + onCreate(bundle: Bundle)
+  + showSignInSuccess(username: String)
+  + showSignInError(message: String)
+  + navigateToRegister()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>570</x><y>290</y><w>300</w><h>110</h></coordinates><panel_attributes>_SignInPresenter_
+--
+- view: SignInView
+--
++ handleSignIn(username: String, password: String)
++ navigateToRegister()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>170</x><y>440</y><w>250</w><h>80</h></coordinates><panel_attributes>_SignInView_
+--
+  + showSignInSuccess(username: String)
+  + showSignInError(message: String)
+  + navigateToRegister()
+
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>270</x><y>250</y><w>30</w><h>210</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;190;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>410</x><y>190</y><w>240</w><h>120</h></coordinates><panel_attributes>lt=&lt;&lt;-
+   uses</panel_attributes><additional_attributes>220;100;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>410</x><y>390</y><w>240</w><h>120</h></coordinates><panel_attributes>lt=&lt;&lt;-
+ depends</panel_attributes><additional_attributes>10;100;220;10</additional_attributes></element></diagram>

@@ -58,7 +58,8 @@ public class BrokerPortfolioActivity extends AppCompatActivity {
         btnViewInvestments = findViewById(R.id.btnViewInvestments);
         btnTrade = findViewById(R.id.btnTrade);
         btnMoneyTransfer = findViewById(R.id.btnMoneyTransfer );
-        WalletDatabaseHelper walletDatabaseHelper = new WalletDatabaseHelper(this);
+        walletDatabaseHelper = new WalletDatabaseHelper(this);
+        currentBroker.getWallet().setBalance(walletDatabaseHelper.getBalance(username));
 
 
         btnLogout = findViewById(R.id.btnLogout);
