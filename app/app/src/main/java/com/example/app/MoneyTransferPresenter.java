@@ -33,12 +33,6 @@ public class MoneyTransferPresenter {
                 accounts.add(entry.getKey().getUsername());
             }
 
-            List<String> brokers = databaseHelper.getBrokers();
-            for (String brokerUsername : brokers) {
-                if (!brokerUsername.equals(currentAccount.getUsername())) {
-                    accounts.add(brokerUsername);
-                }
-            }
         } else if (currentAccount instanceof investor) {
             accounts = databaseHelper.getBrokers();
         }
